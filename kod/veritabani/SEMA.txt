@@ -1,0 +1,106 @@
+HAZIR ŞEMASI: ajanın göreceği 12 görünüm
+Yazıldı 31.12.2026, kaynağı beş ülkeyle kurulan kornokta veritabanı (2.589 bölge).
+Her sütunun tam açıklaması veritabanında: SELECT sutun, tur, aciklama FROM hazir.sozluk WHERE gorunum = 'bolge_ozet' ORDER BY sira
+
+BAĞLANMA
+  adres 127.0.0.1, port 5439, veritabanı kornokta (Turkana dilimi: kornokta_deneme), kullanıcı kornokta_ajan
+  parola: kod/veritabani/.env dosyasındaki KORNOKTA_AJAN_PAROLA değişkeni. KORNOKTA_PAROLA yöneticinindir, ajana verilmez.
+  Python'da hazır yol: kod/veritabani/kur.py içindeki baglan("kornokta", ajan=True), psycopg 3 bağlantısı döner.
+  Kap: kornokta-pg. Ajan yalnız hazir şemasını okur, search_path hazir olduğu için görünüm adı tek başına yazılabilir.
+  Sorgu 30 saniyede kesilir, işlem salt okunur, aynı anda en çok 10 bağlantı. Kurulum bitince açık bağlantılar kapanır, yeniden bağlanılır.
+  PostGIS işlevleri ajana kapalı, görünümlerde geometri yok: sorgu yalnız metin, sayı, tarihle yapılır.
+
+ORTAK ANAHTAR
+  bolge_no (metin, FEWS NET fnid). bolge_ozet, veri_durumu, su_kaydi, kuraklik_aylik, aktarma, pazar_fiyati bununla birleşir.
+  ilce_kuraklik OCHA ilçesidir (ilce_kodu), ipc_aclik IPC alanıdır, su_fiyati il düzeyindedir: bunlarda bolge_no yok. Adla birleştirmek güvenli değil.
+  ulke her görünümde Türkçe ad: Kenya, Etiyopya, Somali, Uganda, Nijerya. ulke_kodu (KEN ETH SOM UGA NGA) yalnız bolge_ozet, kaynak_durumu ve veri_uyarisi'nda.
+
+OLASI DEĞERLER
+  hal, *_hali     : taze, eski, yok, çelişkili
+  su_yasi         : 0-3 yıl, 3-5 yıl, 5+ yıl, tarihsiz, yok   (su_yasi_toplu_haric ve su_yasi_izni_acik de aynı)
+  konu            : açlık, su, fiyat, kuraklık   (kaynak_durumu'nda ayrıca: su fiyatı)
+  aclik_duzeyi    : 1 asgari, 2 sıkıntılı, 3 kriz, 4 acil durum, 5 kıtlık
+  izin            : açık, bekliyor. Bekliyor olan değer yayımlanamaz
+  su kaynağı      : WPdx, GRID3 (gizli depodaki tam kurulumda ayar/bekleyen.toml'dakiler de)
+  fiyat kaynağı   : WFP, FEWS NET
+  urun_grubu      : beyaz mısır, kırmızı sorgum, sorgum, boş (öteki ürünler)
+  tur             : perakende, toptan.   birim: kg, litre.   mense: yerel, ithal, yerel ya da ithal
+  ipc donem       : şimdiki, birinci tahmin, ikinci tahmin
+
+EN SIK YANILINACAK YERLER
+  1. "yok" sıfır demek değil, veri yok demek. Sayı sütunu boş (NULL) olur, 0 yazılmaz. "Su kaydı yok" orada su yok demek değildir. coalesce(...,0) yapma.
+  2. su_hali ve su_yasi suyun olup olmadığını değil kaydın yaşını anlatır. Su var / su yok bilgisi yalnız su_kaydi'ndaki su_var_yazan, su_yok_yazan sütunlarında, o da kaynak yazmışsa.
+  3. "Son üç yılda kaydı olan bölge" için su_yasi = '0-3 yıl' kullan, su_hali = 'taze' değil: iki kurum çelişiyorsa su_hali "çelişkili" olur, kayıt yine tazedir.
+  4. Kriz sayarken krizde sütununu kullan. Yalnız yardım hesaba katılarak verilmiş düzey (yardim_dahil) krizde sayılmaz. Bugünkü veride böyle 30 bölge var, hepsi düzey 2.
+  5. Açlıkta "taze" ülkenin en yeni gözlemi demektir, bugün demek değildir. Her zaman gozlem_ayi ile birlikte söyle. tahmin_duzeyi gözlem değildir.
+  6. Fiyatta hal 12 aya kadar taze, 36 aya kadar eski, sonrası yok. Pazar bölgenin içinde olmayabilir (fiyat_pazar_km, en çok 100). Taze fiyat da 12 aylık olabilir: fiyat_ayi'nı söyle.
+  7. pazar_fiyati'nda aynı pazar, ürün ve ay birden çok satır olabilir (kaynak, kurum, tur, mense, satis_birimi ayrı). Süzmeden ortalama alma, perakende ile toptanı karıştırma.
+  8. bolge_ozet'teki fiyat ülkenin kendi parasıyla ve kilogram başına. Ülkeler arasında kıyaslanamaz.
+  9. su_kaydi'nda bölge başına kaynak sayısı kadar satır var. Bölge saymak için count(DISTINCT bolge_no) ya da bolge_ozet. İki kaynağın noktalarını toplarken ortak_nokta kadarını çıkar.
+ 10. Aylar ayın ilk günüyle yazılır: 2026-09-01, Eylül 2026. SPEI-3'te bu, Temmuz-Eylül 2026 demektir. SPEI eksi olunca kurak. Yağışın ortalamanın yüzde kaçı olduğunu söylemez.
+ 11. "Bugün" 2026-12-30'dur (kaynak_durumu.olcu_gunu). current_date kullanma.
+ 12. Hiçbir görünüm açlığın nedenini ya da çatışmayı yazmaz. Sorulursa cevap "bu veriden söylenemez".
+ 13. su_fiyati'nda kır ve kent ayrımı yok, "kırsal su fiyatı" denemez.
+ 14. Bir ilçe geçim kuşaklarına bölünüp birkaç bölge olabilir (Etiyopya dışında hepsinde). Bölge ilçe demek değildir, bölgeyi ilce ile değil bolge_adi ya da bolge_no ile göster.
+ 15. Nijerya'da veritabanı GRID3'ü de sayar, harita saymaz: 6 bölgede en yeni kaydın günü haritadakinden yenidir, su_yasi değişmez.
+ 16. il FEWS NET'in yazışıdır (Bakool), Uganda'da dört büyük bölgedir. Karamoja il değil yore sütunudur. ilce_kuraklik'taki il OCHA'nın yazışıdır.
+ 17. veri_uyarisi kaynak verinin kusurlarını yazar. uyari_turu = 'bilinen' incelenmiş ve olağan kusurdur, soruya bakarken WHERE uyari_turu <> 'bilinen' ile süz. Bir bölge sorulunca üç yere bak: bolge_no o bölge,
+     bolge_no boş ve il o il, il de boş ve ulke o ülke. Satır olmaması verinin kusursuz olduğunu kanıtlamaz. Bir kaynağın izin durumu bu görünümde yazmaz, kaynak_durumu'na bakılır.
+
+GÖRÜNÜMLER (sütun ve türü, sırasıyla)
+
+1. bolge_ozet   (bir satır: bir FEWS NET bölgesi, 45 sütun)
+   bolge_no text, ulke text, ulke_kodu text, il text, ilce text, ara_birim text, yore text, gecim_kusagi text, bolge_adi text, aclik_duzeyi integer,
+   krizde boolean, yardim_dahil boolean, gozlem_ayi date, aclik_hali text, tahmin_duzeyi integer, tahmin_baslangic date, tahmin_bitis date,
+   su_hali text, su_yasi text, su_son_tarih date, su_nokta_sayisi integer, su_kurum_sayisi integer, su_yasi_toplu_haric text, su_yasi_izni_acik text,
+   su_son_tarih_izni_acik date, su_izin text, sinir_notu text, fiyat_hali text, fiyat_urunu text, fiyat_kg numeric, fiyat_para text, fiyat_ayi date,
+   fiyat_yasi_ay integer, fiyat_yillik_degisim numeric, fiyat_pazari text, fiyat_pazar_km numeric, fiyat_kaynagi text, fiyat_kurumu text,
+   fiyat_izin text, fiyat_son_bilinen_ay date, fiyat_notu text, kuraklik_hali text, kuraklik_ayi date, spei3 numeric, spei12 numeric
+
+2. veri_durumu   (bir satır: bölge x konu (her bölgede 4 satır), 11 sütun)
+   bolge_no text, ulke text, il text, bolge_adi text, konu text, hal text, neden text, tarih date, son_bilinen_tarih date, kurum_sayisi integer,
+   izin text
+
+3. su_kaydi   (bir satır: bölge x su kaynağı, 22 sütun)
+   bolge_no text, ulke text, il text, ilce text, yore text, bolge_adi text, kaynak text, su_yasi text, kayit_sayisi integer, nokta_sayisi integer,
+   en_eski_tarih date, en_yeni_tarih date, en_yeni_tarih_toplu_haric date, tarihsiz_kayit integer, toplu_kayit integer, ortak_nokta integer,
+   su_var_yazan integer, su_yok_yazan integer, durumu_bilinmeyen integer, kurum_sayisi integer, kurumlar text, izin text
+
+4. aktarma   (bir satır: bölge x konu, değeri olanlar, 9 sütun)
+   bolge_no text, ulke text, il text, bolge_adi text, konu text, yontem text, uzaklik_km integer, alan_payi integer, uyari text
+
+5. kuraklik_aylik   (bir satır: bölge x ay, 15 sütun)
+   bolge_no text, ulke text, il text, ilce text, yore text, bolge_adi text, ay date, hal text, spei3 numeric, spei12 numeric, yagis_mm numeric,
+   sicaklik_c numeric, iklim_ilcesi_sayisi integer, alan_payi numeric, neden text
+
+6. ilce_kuraklik   (bir satır: OCHA ilçesi x ay, 14 sütun)
+   ilce_kodu text, ulke text, il text, ilce text, yore text, ay date, hal text, spei3 numeric, spei12 numeric, yagis_mm numeric, sicaklik_c numeric,
+   iklim_ilcesi_sayisi integer, alan_payi numeric, neden text
+
+7. pazar_fiyati   (bir satır: pazar x ürün x ay (kaynak, kurum, menşe, tür, satış birimi ayrı satır), son 36 ay, 23 sütun)
+   ulke text, il text, pazar text, pazar_no text, bolge_no text, kaynak text, kurum text, urun text, urun_grubu text, mense text, tur text,
+   birim text, satis_birimi text, para text, hal text, en_yeni boolean, ay date, fiyat numeric, gecen_yil_fiyati numeric, yillik_degisim numeric,
+   son_fiyat_ayi date, neden text, izin text
+
+8. su_fiyati   (bir satır: il x çeyrek, 14 sütun)
+   ulke text, il text, hal text, ceyrek date, ceyrek_adi text, kuyu_sayisi integer, fiyat_dolar_200l numeric, kiyaslanan_kuyu integer,
+   artan_kuyu integer, azalan_kuyu integer, ceyreklik_degisim numeric, yillik_degisim numeric, neden text, izin text
+
+9. ipc_aclik   (bir satır: IPC alanı x analiz ayı x dönem, 18 sütun)
+   ulke text, ust_alan text, alan text, analiz_ayi date, donem text, baslangic date, bitis date, hal text, kisi_sayisi bigint, duzey1_kisi bigint,
+   duzey2_kisi bigint, duzey3_kisi bigint, duzey4_kisi bigint, duzey5_kisi bigint, duzey3_ustu_kisi bigint, duzey3_ustu_yuzde numeric, neden text,
+   izin text
+
+10. kaynak_durumu   (bir satır: ülke x konu x kaynak, 15 sütun)
+   ulke text, ulke_kodu text, konu text, kaynak text, hal text, kayit_sayisi integer, en_eski_tarih date, en_yeni_tarih date, tarihsiz_kayit integer,
+   bolgeye_dusmeyen_kayit integer, su_durumu_yazan_kayit integer, indirme_gunu date, olcu_gunu date, neden text, izin text
+
+11. sozluk   (bir satır: görünüm x sütun, 5 sütun)
+   gorunum text, sutun text, sira integer, tur text, aciklama text
+
+12. veri_uyarisi   (bir satır: kusur türü x yer x kaynak, fiyatta ayrıca pazar x ürün x ay, 10 sütun)
+   ulke text, ulke_kodu text, il text (yoksa boş), bolge_no text (yalnız tek bölge etkilenmişse), konu text (açlık, su, kuraklık, fiyat, sınır), kaynak text, donem date (yoksa boş), uyari_turu text, aciklama text,
+   satir_sayisi integer
+   uyari_turu: bilinen, gelecek tarih, olmayacak tarih, toplu tarih, toplu değişiklik, boş tarih, boş değer, ani boş değer, sıfır değer, aynı değer, olmayacak değer, aşırı değer, ani sıçrama, geçersiz kod, eksik bölge,
+     boş konum, ülke dışı konum, bölgeye düşmeyen konum, konum kayması, aynı konuma yığılma, sınır ötesi kuyu, iki kaynakta ortak kayıt, olası kopya, çelişen kayıt, çelişen değer, dönem uyumsuzluğu,
+     birim tutarsızlığı, çevrilemeyen birim, para birimi tutarsızlığı, fiyat sıçraması, ani fiyat değişimi, yetersiz örtüşme, onarılan çokgen, kullanılmayan kaynak

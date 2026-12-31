@@ -1,0 +1,165 @@
+{
+ "dosya": "ken_admin_boundaries.geojson.zip",
+ "kaynak": "OCHA idari sınırları (COD-AB), HDX",
+ "ulke": "KEN",
+ "adres": "https://data.humdata.org/dataset/2c0b7571-4bef-4347-9b81-b2174c13f9ef/resource/ca8be64b-a1cc-435e-827e-61f329ed66d8/download/ken_admin_boundaries.geojson.zip",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Evet",
+  "sart": "Kaynak göster"
+ },
+ "indirme_zamani": "2026-12-30T23:24:16+03:00",
+ "sha256": "d5c801f6f383569c050d080fd1bc453c3ee0082fd4317370f0eff1d8ef824286",
+ "boyut": 6063088,
+ "satir": 341,
+ "en_yeni_veri": {
+  "tarih": "2019-10-31",
+  "sutun": "valid_from",
+  "tarihi_okunamayan_satir": 3,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Yılda bir gözden geçirme",
+ "birim": "Alan (çokgen), derece (WGS84). area_sqkm kilometrekare",
+ "bilinen_kusur": [
+  "valid_from sınırların geçerlilik başlangıcı, dosyanın yenilendiği gün değil. O gün kaynakta_guncelleme alanında",
+  "Satır sayısı bütün idari düzeylerin toplamı, düzey düzey sayı duzeyler alanında",
+  "Resmi ulusal katman değil. Dosyada 47 il yerine 48, 290 ilçe yerine 291 öğe var"
+ ],
+ "kaynakta_guncelleme": "2026-12-18",
+ "duzeyler": {
+  "ken_admin0.geojson": 2,
+  "ken_admin1.geojson": 48,
+  "ken_admin2.geojson": 291
+ },
+ "sutunlar": {
+  "adm0_pcode": {
+   "tur": "str",
+   "dolu": 341
+  },
+  "adm0_name": {
+   "tur": "str",
+   "dolu": 341
+  },
+  "adm0_name1": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm0_name2": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm0_name3": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm0_type": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm0_srcid": {
+   "tur": "str",
+   "dolu": 341
+  },
+  "version": {
+   "tur": "int64",
+   "dolu": 341
+  },
+  "updated": {
+   "tur": "str",
+   "dolu": 341
+  },
+  "valid_from": {
+   "tur": "str",
+   "dolu": 338
+  },
+  "valid_to": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "lang": {
+   "tur": "str",
+   "dolu": 341
+  },
+  "lang1": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "lang2": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "lang3": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "area_sqkm": {
+   "tur": "float64",
+   "dolu": 341
+  },
+  "level": {
+   "tur": "int64",
+   "dolu": 341
+  },
+  "geometry": {
+   "tur": "str",
+   "dolu": 341
+  },
+  "adm1_pcode": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "adm1_name": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "adm1_name1": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm1_name2": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm1_name3": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm1_type": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm1_srcid": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "adm2_pcode": {
+   "tur": "str",
+   "dolu": 291
+  },
+  "adm2_name": {
+   "tur": "str",
+   "dolu": 291
+  },
+  "adm2_name1": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm2_name2": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm2_name3": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm2_type": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "adm2_srcid": {
+   "tur": "str",
+   "dolu": 291
+  }
+ }
+}

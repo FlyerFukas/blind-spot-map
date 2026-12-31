@@ -1,0 +1,95 @@
+{
+ "dosya": "wfp_food_prices_ken.csv",
+ "kaynak": "WFP gıda fiyatları, HDX",
+ "ulke": "KEN",
+ "adres": "https://data.humdata.org/dataset/e0d3fba6-f9a2-45d7-b949-140c455197ff/resource/517ee1bf-2437-4f8c-aa1b-cb9925b9d437/download/wfp_food_prices_ken.csv",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Evet",
+  "sart": "Kaynak göster (CC BY IGO)"
+ },
+ "indirme_zamani": "2026-12-30T23:14:54+03:00",
+ "sha256": "b0fdd2232c0477c4ce958aab016c1d0c3fdd35568b08cb7fc7a2dbf441eaf996",
+ "boyut": 3896808,
+ "satir": 30107,
+ "en_yeni_veri": {
+  "tarih": "2026-11-15",
+  "sutun": "date",
+  "tarihi_okunamayan_satir": 0,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Aylık",
+ "birim": "Yerel para, unit sütunundaki birim başına. usdprice dolar karşılığı",
+ "bilinen_kusur": [
+  "Perakende ve toptan aynı dosyada (pricetype), karıştırılmaz",
+  "Adet ve demetle satılan ürünler var, kilograma çevrilemez"
+ ],
+ "kaynakta_guncelleme": "2026-12-27",
+ "sutunlar": {
+  "date": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "admin1": {
+   "tur": "str",
+   "dolu": 30039
+  },
+  "admin2": {
+   "tur": "str",
+   "dolu": 30039
+  },
+  "market": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "market_id": {
+   "tur": "int64",
+   "dolu": 30107
+  },
+  "latitude": {
+   "tur": "float64",
+   "dolu": 30039
+  },
+  "longitude": {
+   "tur": "float64",
+   "dolu": 30039
+  },
+  "category": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "commodity": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "commodity_id": {
+   "tur": "int64",
+   "dolu": 30107
+  },
+  "unit": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "priceflag": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "pricetype": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "currency": {
+   "tur": "str",
+   "dolu": 30107
+  },
+  "price": {
+   "tur": "float64",
+   "dolu": 30107
+  },
+  "usdprice": {
+   "tur": "float64",
+   "dolu": 30107
+  }
+ }
+}

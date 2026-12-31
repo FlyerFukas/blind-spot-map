@@ -1,0 +1,25 @@
+# Ajan ekibinin bütün ayarı burada. sinav/ kilidi ve onay kilidi ayar değildir, ekip/kapi.py içindedir.
+
+[model]
+ad = "qwen3.5:4b"
+adres = "http://127.0.0.1:11434"   # yalnız bu bilgisayar
+sicaklik = 0
+baglam = 8192                       # modelin bir seferde okuyabildiği token
+en_cok_cikti = 700                  # tek çağrıda yazabileceği token
+bellekte_kal = "2m"
+
+[sinir]
+sure_sn = 300                       # soru başına, insanın onay için düşündüğü süre sayılmaz
+elestirmen_tur = 2                  # kod 2'den büyüğünü kabul etmez
+sql_tur = 5                         # kod 5'ten büyüğünü kabul etmez
+satir = 200                         # bir aracın döndürebileceği en çok satır
+arac = 12                           # soru başına en çok araç çağrısı
+soru_harf = 1000
+
+[veritabani]
+ad = "kornokta"                     # toplu çıkışta --vt ile değiştirilebilir. Adres ve kullanıcı ayar değildir, ekip/vt.py içindedir
+sorgu_sn = 15                       # tek sorgunun süre sınırı
+
+[belge]
+gomme = "bge-m3"                    # anlam araması, çok dilli. Değişirse belge_dizini_kur.py yeniden çalıştırılır
+benzerlik = 0.38                    # bundan uzak bölüm aday olmaz. Asıl elemeyi kavram denetimi yapar, bu yalnız konu dışını keser

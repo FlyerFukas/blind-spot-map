@@ -1,0 +1,4 @@
+[
+ {"id": "1", "soru": "Uganda'da kaç bölge krizde?", "alanlar": [{"ad": "bolge_sayisi", "tip": "sayı"}]},
+ {"id": "2", "soru": "Kenya'nın Turkana ilinde kaç su noktası kaydı var, en yenisi hangi tarihli?", "alanlar": ["kayit_sayisi", "en_yeni_tarih"]}
+]

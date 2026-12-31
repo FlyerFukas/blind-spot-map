@@ -1,0 +1,32 @@
+# Raw data stays out: it is large, can be downloaded again, and has its own terms.
+# The download records (.kunye.json) are kept.
+veri/**/ham/**
+!veri/**/ham/**/
+!veri/**/ham/**/*.kunye.json
+!veri/**/ham/**/BENIOKU.txt
+# Sources without permission: nothing, not even the download records
+veri/izin_bekleyen/
+veri/ipc/ham/*.json
+
+# Your own builds. The published site is in docs/
+yayin/
+
+# Settings, text and figures of sources without permission (everything builds without it)
+ayar/bekleyen.toml
+
+# Agent team: other people's documents, and your own questions and answers
+ajanlar/belge/metin/
+ajanlar/belge/dizin.json
+ajanlar/kayit/
+ajanlar/cikti/
+ajanlar/toplu/
+
+# Passwords and keys
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/

@@ -1,0 +1,22 @@
+name: Bug
+description: Something in the map or the code does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you see, and what did you expect? A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: Browser and device, or operating system and Python version if it is the code
+  - type: textarea
+    id: output
+    attributes:
+      label: Error message
+      description: Remove personal folder names and anything private before pasting
+      render: text

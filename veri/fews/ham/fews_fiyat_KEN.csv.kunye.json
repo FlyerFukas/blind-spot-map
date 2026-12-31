@@ -1,0 +1,289 @@
+{
+ "dosya": "fews_fiyat_KEN.csv",
+ "kaynak": "FEWS NET pazar fiyatları",
+ "ulke": "KEN",
+ "adres": "https://fdw.fews.net/api/marketpricefacts.csv?country_code=KE&start_date=2020-01-01",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet, bu dosyada yalnız source_organization FEWS NET olan satırlar var",
+  "ticari": "Belirtilmemiş",
+  "sart": "Kaynak ve bağlantı, onaylıyorlarmış gibi göstermek yok"
+ },
+ "indirme_zamani": "2026-12-30T23:18:12+03:00",
+ "sha256": "cb0e2b117a01fef946e5ba918d613a34afab5feea0d619392aacc7dd630b1db7",
+ "boyut": 417097,
+ "satir": 498,
+ "en_yeni_veri": {
+  "tarih": "2026-11-30",
+  "sutun": "period_date",
+  "tarihi_okunamayan_satir": 0,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Aylık",
+ "birim": "Yerel para, unit sütunundaki birim başına. common_unit_price kilogram ya da litreye çevrilmişi",
+ "bilinen_kusur": [
+  "Değeri boş satırlar var (status: Not Collected, No Data). En yeni tarih yalnız değeri dolu satırdan okunur",
+  "Pazar listesinde kent ve kır etiketi zayıf: servis neredeyse bütün pazarları Urban yazıyor"
+ ],
+ "derleyenler": {
+  "FEWS NET": 498
+ },
+ "suzgec": "source_organization FEWS NET olan satırlar",
+ "sutunlar": {
+  "geographic_group": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "fewsnet_region": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "fewsnet_region_code": {
+   "tur": "int64",
+   "dolu": 498
+  },
+  "country": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "country_code": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "admin_1": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "admin_2": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "fnid": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "market": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "cpcv2": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "cpcv2_description": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "product": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "source_organization": {
+   "tur": "str",
+   "dolu": 498,
+   "aciklama": "Fiyatı derleyen kurum. FEWS NET değilse satır üçüncü taraftır"
+  },
+  "source_document": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "collection_status": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "period_date": {
+   "tur": "str",
+   "dolu": 498,
+   "aciklama": "Fiyatın ait olduğu dönemin son günü"
+  },
+  "price_type": {
+   "tur": "str",
+   "dolu": 498,
+   "aciklama": "Retail perakende, Wholesale toptan. Karıştırılmaz"
+  },
+  "product_source": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "unit": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "unit_type": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "currency": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "status": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "value": {
+   "tur": "float64",
+   "dolu": 444
+  },
+  "availability": {
+   "tur": "float64",
+   "dolu": 0
+  },
+  "availability_description": {
+   "tur": "float64",
+   "dolu": 0
+  },
+  "common_unit": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "common_currency": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "exchange_rate": {
+   "tur": "float64",
+   "dolu": 444
+  },
+  "common_unit_price": {
+   "tur": "float64",
+   "dolu": 444
+  },
+  "common_currency_price": {
+   "tur": "float64",
+   "dolu": 444
+  },
+  "value_one_month_ago": {
+   "tur": "float64",
+   "dolu": 426
+  },
+  "value_one_year_ago": {
+   "tur": "float64",
+   "dolu": 390
+  },
+  "value_two_years_ago": {
+   "tur": "float64",
+   "dolu": 438
+  },
+  "value_three_years_ago": {
+   "tur": "float64",
+   "dolu": 436
+  },
+  "value_four_years_ago": {
+   "tur": "float64",
+   "dolu": 436
+  },
+  "value_five_years_ago": {
+   "tur": "float64",
+   "dolu": 430
+  },
+  "value_one_year_ahead": {
+   "tur": "float64",
+   "dolu": 318
+  },
+  "two_year_average": {
+   "tur": "float64",
+   "dolu": 384
+  },
+  "five_year_average": {
+   "tur": "float64",
+   "dolu": 367
+  },
+  "pct_change_from_one_month_ago": {
+   "tur": "float64",
+   "dolu": 426
+  },
+  "pct_change_from_one_year_ago": {
+   "tur": "float64",
+   "dolu": 390
+  },
+  "pct_change_from_two_year_average": {
+   "tur": "float64",
+   "dolu": 384
+  },
+  "pct_change_from_five_year_average": {
+   "tur": "float64",
+   "dolu": 367
+  },
+  "start_date": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "id": {
+   "tur": "float64",
+   "dolu": 444
+  },
+  "datacollectionperiod": {
+   "tur": "float64",
+   "dolu": 444
+  },
+  "datacollection": {
+   "tur": "float64",
+   "dolu": 444
+  },
+  "datasourcedocument": {
+   "tur": "int64",
+   "dolu": 498
+  },
+  "datasourceorganization": {
+   "tur": "int64",
+   "dolu": 498
+  },
+  "market_id": {
+   "tur": "int64",
+   "dolu": 498
+  },
+  "dataseries": {
+   "tur": "int64",
+   "dolu": 498
+  },
+  "dataseries_name": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "dataseries_specialization_type": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "specialization_type": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "data_usage_policy": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "created": {
+   "tur": "str",
+   "dolu": 444
+  },
+  "modified": {
+   "tur": "str",
+   "dolu": 444
+  },
+  "status_changed": {
+   "tur": "str",
+   "dolu": 444
+  },
+  "collection_status_changed": {
+   "tur": "str",
+   "dolu": 444
+  },
+  "collection_schedule": {
+   "tur": "str",
+   "dolu": 498
+  },
+  "longitude": {
+   "tur": "float64",
+   "dolu": 498
+  },
+  "latitude": {
+   "tur": "float64",
+   "dolu": 498
+  },
+  "is_staple_food": {
+   "tur": "bool",
+   "dolu": 498
+  }
+ }
+}

@@ -1,0 +1,13 @@
+# Yayın ayarı. Site buradan üretilir: python -X utf8 kod/birlestir/uret.py          (eldeki bütün sürümler)
+#                                              python -X utf8 kod/birlestir/uret.py izinli   (yalnız biri)
+
+adres = "https://flyerfukas.github.io/blind-spot-map/"   # yalnız paylaşım görseli ve arama motoru satırlarında geçer
+taslak = false              # doğruysa sayfada "Taslak" satırı durur ve arama motorlarına kapalıdır. Yayın onayı 31.12.2026
+tazelik = [1, 2, 3, 5]      # sayfada seçilebilen sınırlar, yıl. Varsayılanı ve "çok eski" sınırı kod/birlestir/kaynaklar.py içinde
+
+cikan_sorular = ["Q10"]      # izinli sürüme konmayan onaylı sorular. Q10: Nijerya'nın IPC verisi için ayrı izin gerekip gerekmediği belirsiz
+
+# Bir sürüme hangi su kaynakları girer. Listede olmayan kaynağın dosyası hiç açılmaz, ona dayanan metin ve soru sayfaya konmaz.
+# İzin gelen kaynağın adı "izinli" satırına eklenir. İzni netleşmemiş kaynakları da içeren "tam" sürüm ayar/bekleyen.toml içinde, açık depoda yoktur.
+[surum]
+izinli = ["wpdx"]

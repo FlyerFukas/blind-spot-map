@@ -1,0 +1,217 @@
+# Kaynaklar: nereden iner, nereye konur, sağlam sayılması için ne lazım, künyesine ne yazılır.
+# Yayın izni olmayan kaynaklar burada değil, ayar/bekleyen.toml içinde. O dosya açık depoda yoktur, indirici onlarsız çalışır.
+#   beklenen     : bu sütunlardan biri yoksa ya da tamamen boşsa indirme başarısız sayılır, eski dosya kalır
+#   tarih_sutunu : verinin kendi en yeni tarihi buradan okunur. tarih_bicimi yazılmamışsa YYYY-AA-GG
+
+[genel]
+deneme = 4                 # hata ya da boş cevapta en çok kaç kez istenir
+bekle_sn = 5               # ilk yeniden denemeden önce beklenen süre, her seferinde ikiye katlanır
+zaman_asimi_sn = 400
+en_az_oran = 0.5           # satır sayısı öncekinin bu oranının altına düşerse dosya yarım inmiş sayılır
+yasak_sunucular = ["mwater.co"]   # izinsiz yeniden yayımı ve sık otomatik erişimi yasaklıyor, bu sunucuya hiç istek atılmaz
+
+# Aynı sunucuya aynı anda en çok kaç istek gider ve her istekten sonra kaç saniye beklenir
+[sunucu]
+"fdw.fews.net" = { es_zamanli = 2, bekle_sn = 0 }
+"data.humdata.org" = { es_zamanli = 3, bekle_sn = 0 }
+"data.waterpointdata.org" = { es_zamanli = 2, bekle_sn = 0 }
+varsayilan = { es_zamanli = 1, bekle_sn = 0 }
+
+[kaynak.wpdx]
+ad = "WPdx+ su noktaları"
+adres = "https://data.waterpointdata.org/resource/eqje-vguj.csv"
+sutun_listesi = "https://data.waterpointdata.org/api/views/eqje-vguj.json"
+klasor = "veri/acik/ham/wpdx"
+atilan_on_ek = ["clean_adm"]   # GADM sınırlarından geliyor, GADM yeniden dağıtımı yasaklıyor
+beklenen = ["row_id", "source", "lat_deg", "lon_deg", "report_date", "status_id", "clean_country_id"]
+tarih_sutunu = "report_date"
+tarih_bicimi = "ISO8601"
+yenilenme = "Düzensiz, kurum yolladıkça"
+birim = "Satır başına bir su noktası kaydı. Koordinat derece (WGS84)"
+kusur = [
+  "status_clean tek başına kullanılmaz: ham status boşsa 'çalışmıyor' yazıyor. Su var mı sorusu için status_id",
+  "is_latest neredeyse her kayıtta doğru yazıyor, işe yaramıyor",
+  "is_duplicate işaretli kayıtlar olabilir, silinmez, elle bakılır",
+]
+[kaynak.wpdx.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet, GADM sütunları hariç"
+ticari = "Evet"
+sart = "Kaynak göster. Kendi sayfası CC BY 4.0, HDX ise BY-SA diyor: netleşene kadar BY-SA gibi davranılır, yani türev aynı izinle"
+[kaynak.wpdx.sutun_aciklamasi]
+status_id = "Kayıt gününde su var mı: Yes, No, Unknown"
+report_date = "Kaydın sahada tutulduğu gün"
+source = "Kaydı bildiren kurum"
+
+[kaynak.fews_aclik]
+ad = "FEWS NET açlık düzeyleri ve bölge sınırları"
+adres = "https://fdw.fews.net/api/ipcphase"
+baslangic = "2025-10-01"
+klasor = "veri/fews/ham"
+beklenen = ["fnid", "geographic_unit_full_name", "unit_type", "scenario", "value", "reporting_date", "is_allowing_for_assistance", "source_organization"]
+tarih_sutunu = "reporting_date"
+yenilenme = "Yılda birkaç değerlendirme, arada güncelleme"
+birim = "Açlık düzeyi 1-5 (IPC ölçeği). Satır başına bir bölge, bir dönem, bir senaryo"
+kusur = [
+  "88, 99 ve boş değer 'düzey yok' demek, 1. düzey değil",
+  "CS gözlem, ML1 ve ML2 tahmin. En yeni tarih yalnız gözlemden okunur",
+  "is_allowing_for_assistance doğru olan satır yardım hesaba katılmış düzeydir, ötekiyle karıştırılmaz",
+  "Kamplar (idp_camp) ve ülke geneli (admin0) satırları da var, bölge sayımına girmez",
+]
+[kaynak.fews_aclik.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet. Üçüncü taraf satırlar hariç: source_organization FEWS NET değilse sahibinin izni gerekebilir"
+ticari = "Belirtilmemiş"
+sart = "Kaynak ve bağlantı, onaylıyorlarmış gibi göstermek yok"
+[kaynak.fews_aclik.sutun_aciklamasi]
+fnid = "FEWS NET bölge kodu, projenin temel birimi"
+scenario = "CS gözlem, ML1 yakın tahmin, ML2 uzak tahmin, ML ülke geneli"
+value = "Açlık düzeyi 1-5"
+unit_type = "fsc ile başlayan bölge, idp_camp kamp, admin0 ülke geneli"
+reporting_date = "Değerlendirmenin ait olduğu ay"
+
+[kaynak.fews_fiyat]
+ad = "FEWS NET pazar fiyatları"
+adres = "https://fdw.fews.net/api/marketpricefacts.csv"
+pazar_adresi = "https://fdw.fews.net/api/market.csv"
+baslangic = "2020-01-01"
+klasor = "veri/fews/ham"
+klasor_ucuncu_taraf = "veri/izin_bekleyen/ham/fews_fiyat"
+beklenen = ["market", "market_id", "product", "source_organization", "period_date", "price_type", "unit", "currency", "value"]
+beklenen_pazar = ["id", "name", "urban_rural", "latitude", "longitude"]
+tarih_sutunu = "period_date"
+yenilenme = "Aylık"
+birim = "Yerel para, unit sütunundaki birim başına. common_unit_price kilogram ya da litreye çevrilmişi"
+kusur = [
+  "Değeri boş satırlar var (status: Not Collected, No Data). En yeni tarih yalnız değeri dolu satırdan okunur",
+  "Pazar listesinde kent ve kır etiketi zayıf: servis neredeyse bütün pazarları Urban yazıyor",
+]
+kusur_pazar = ["Listede güncellik tarihi yok, en_yeni_veri bu yüzden boş"]
+[kaynak.fews_fiyat.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet, bu dosyada yalnız source_organization FEWS NET olan satırlar var"
+ticari = "Belirtilmemiş"
+sart = "Kaynak ve bağlantı, onaylıyorlarmış gibi göstermek yok"
+[kaynak.fews_fiyat.izin_ucuncu_taraf]
+harita_ve_tablo = "Sorulacak"
+ham_satirlar = "Hayır. source_organization FEWS NET değil, sahibinin izni gerekebilir"
+ticari = "Belirtilmemiş"
+sart = "Sahibinin izni netleşmeden yayımlanmaz"
+[kaynak.fews_fiyat.sutun_aciklamasi]
+source_organization = "Fiyatı derleyen kurum. FEWS NET değilse satır üçüncü taraftır"
+period_date = "Fiyatın ait olduğu dönemin son günü"
+price_type = "Retail perakende, Wholesale toptan. Karıştırılmaz"
+
+[kaynak.wfp]
+ad = "WFP gıda fiyatları, HDX"
+paket = "https://data.humdata.org/api/3/action/package_show"
+klasor = "veri/acik/ham/wfp"
+beklenen = ["date", "market", "latitude", "longitude", "commodity", "unit", "pricetype", "currency", "price"]
+tarih_sutunu = "date"
+yenilenme = "Aylık"
+birim = "Yerel para, unit sütunundaki birim başına. usdprice dolar karşılığı"
+kusur = [
+  "Perakende ve toptan aynı dosyada (pricetype), karıştırılmaz",
+  "Adet ve demetle satılan ürünler var, kilograma çevrilemez",
+]
+[kaynak.wfp.kusur_ulke]
+SOM = ["Seri 2021'de bitiyor, güncel fiyat için kullanılmaz"]
+[kaynak.wfp.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet"
+ticari = "Evet"
+sart = "Kaynak göster (CC BY IGO)"
+
+[kaynak.ipc]
+ad = "IPC açlık analizleri, HDX"
+paket = "https://data.humdata.org/api/3/action/package_show"
+klasor = "veri/ipc/ham"
+beklenen = ["Date of analysis", "Country", "Area", "Validity period", "From", "To", "Phase", "Number", "Percentage"]
+beklenen_sekil = ["title", "ipc_period", "overall_phase", "geometry"]
+tarih_sutunu = "Date of analysis"
+tarih_bicimi = "%b %Y"
+yenilenme = "Ülkeye göre yılda 1-2"
+birim = "Kişi sayısı ve pay (0-1), alan ve açlık düzeyi başına"
+kusur = [
+  "3, 4, 5 ve 3+ toplanmaz, 3+ ötekileri zaten içeriyor",
+  "current, first projection ve second projection ayrı durur",
+  "Dosyada olmayan il incelenmemiştir, sorunsuz demek değildir",
+]
+kusur_sekil = ["Şekil dosyasında tarih sütunu yok, tarih aynı paketteki tablodan alındı"]
+[kaynak.ipc.kusur_ulke]
+ETH = ["Son analiz 2021'den, güncel durum için FEWS NET kullanılır"]
+NGA = ["Cadre Harmonisé analizi, üçüncü taraf sayılır"]
+[kaynak.ipc.izin]
+harita_ve_tablo = "Evet, ticari olmayan izinle"
+ham_satirlar = "Hayır"
+ticari = "Hayır say"
+sart = "HDX'te serbest yazıyor, IPC kendi şartında kısıtlı diyor. IPC'nin metni CC BY-NC-SA 3.0 IGO. Yazıp soracağız"
+
+[kaynak.ocha]
+ad = "OCHA idari sınırları (COD-AB), HDX"
+paket = "https://data.humdata.org/api/3/action/package_show"
+klasor = "veri/acik/ham/ocha"
+beklenen = ["adm0_pcode", "adm1_pcode", "adm1_name", "adm2_pcode", "adm2_name", "valid_from", "geometry"]
+tarih_sutunu = "valid_from"
+yenilenme = "Yılda bir gözden geçirme"
+birim = "Alan (çokgen), derece (WGS84). area_sqkm kilometrekare"
+kusur = [
+  "valid_from sınırların geçerlilik başlangıcı, dosyanın yenilendiği gün değil. O gün kaynakta_guncelleme alanında",
+  "Satır sayısı bütün idari düzeylerin toplamı, düzey düzey sayı duzeyler alanında",
+]
+[kaynak.ocha.kusur_ulke]
+KEN = ["Resmi ulusal katman değil. Dosyada 47 il yerine 48, 290 ilçe yerine 291 öğe var"]
+SOM = ["Çizgiler 1984 öncesi düzene dayanıyor"]
+[kaynak.ocha.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet"
+ticari = "Evet"
+sart = "Kaynak göster"
+
+[kaynak.grid3]
+ad = "GRID3 su noktaları"
+klasor = "veri/acik/ham/grid3"
+alinan = ["FID", "globalid", "uniq_id", "timestamp", "wardname", "wardcode", "lganame", "lgacode", "statename", "statecode", "water_typ", "alt_name", "name", "source"]
+atilan = ["editor", "scdy_edtor"]   # kaydı giren kişilerin adı, hiç istenmez
+beklenen = ["FID", "timestamp", "statename", "lganame", "water_typ", "x", "y"]
+tarih_sutunu = "timestamp"
+tarih_bicimi = "ms"
+yenilenme = "Yenilenmiyor, 2020 derlemesi"
+birim = "Satır başına bir su noktası. Koordinat derece (WGS84)"
+kusur = [
+  "Suyun olup olmadığını söyleyen sütun yok",
+  "name sütununda kişi adı geçen su noktaları var, tek tek yayımlanmaz",
+]
+[kaynak.grid3.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet"
+ticari = "Evet"
+sart = "Kaynak göster. İzin veri setinin ArcGIS sayfasındaki metinden"
+[kaynak.grid3.sutun_aciklamasi]
+timestamp = "Kaydın tutulduğu an, 1970'ten beri milisaniye"
+water_typ = "Su noktasının türü"
+x = "Boylam"
+y = "Enlem"
+
+[kaynak.iklim]
+ad = "Kağıttaki Orman iklim tabloları"
+orman = "../../KagittakiOrman"      # yalnız okunur
+ulke_tablosu = "veri/islenmis/dunya/izgara_adm2.csv"
+tablolar = "9_Otomatik_Guncelleme/sonuc"
+klasor = "veri/acik/ham/iklim"
+gostergeler = ["spei3", "spei12"]   # her ay bir sütun
+beklenen_hava = ["k", "ay", "sicaklik", "yagis", "toprak"]
+yenilenme = "Aylık, Kağıttaki Orman'ın işi ayın 12'sinde"
+birim = "Kuraklık değeri birimsiz (SPEI), ilçe ortalaması"
+birim_hava = "sicaklik °C, nem %, ruzgar m/sn, yagis mm (ayın toplamı), toprak 0-1 (üst 7 cm'deki su payı), ilçe ortalaması"
+kusur = [
+  "Aylık tabloda eksi değer kurak demek, yıllık haritada işaret ters",
+  "k geoBoundaries ilçe kodu. Sınır dosyasının izni ülkeye göre değiştiği için kopyalanmadı, ilçe adı ve şekli Kağıttaki Orman'da",
+]
+[kaynak.iklim.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet"
+ticari = "Evet"
+sart = "Kaynağı Copernicus, 'değiştirilmiş Copernicus bilgisi içerir' ve 'Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir' yazılır"
+[kaynak.iklim.sutun_aciklamasi]
+k = "geoBoundaries ilçe kodu (shapeID)"

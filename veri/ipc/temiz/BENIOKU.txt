@@ -1,0 +1,1 @@
+IPC'nin ayrı harita katmanı. Başka veriyle aynı tabloda birleşmez, ana göstergeye girmez.

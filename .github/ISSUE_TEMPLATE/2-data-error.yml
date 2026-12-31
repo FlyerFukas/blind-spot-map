@@ -1,0 +1,27 @@
+name: Data error
+description: The map shows something wrong about a place
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not post names, phone numbers or other personal details of people.
+  - type: input
+    id: area
+    attributes:
+      label: Which area?
+      description: Country and district, or the page address after you click the area
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does the map say, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: A link, a report, or your own knowledge of the place. If it comes from a dataset, link to it and do not paste the data unless its licence allows that.
+    validations:
+      required: true

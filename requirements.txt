@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+# Harita ve veritabanı betiklerinin paketleri. Python 3.12 ya da üstü, 3.14.6 ile denendi.
+
+# Veriyi indirmek ve haritayı üretmek
+geopandas==1.2.1
+matplotlib==3.11.1
+numpy==2.5.0
+pandas==3.0.3
+pillow==13.0.0
+pydantic==2.13.4
+requests==2.34.2
+shapely==2.1.2
+fonttools==4.63.0
+
+# Kodda adı geçmez, yukarıdakiler çalışırken ister
+brotli==1.2.0       # fonttools: sitenin woff2 yazı tipi
+pyogrio==0.13.0     # geopandas: sınır dosyalarını okumak
+pyproj==3.8.0       # geopandas: koordinat dönüşümü
+
+# Veritabanı
+psycopg[binary]==3.3.6
+
+# Testler
+pytest==9.2.0

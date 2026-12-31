@@ -1,0 +1,209 @@
+{
+ "dosya": "fews_aclik_UGA.geojson",
+ "kaynak": "FEWS NET açlık düzeyleri ve bölge sınırları",
+ "ulke": "UGA",
+ "adres": "https://fdw.fews.net/api/ipcphase.geojson?country_code=UG&scenario=CS&preference=best&start_date=2026-10-01",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet. Üçüncü taraf satırlar hariç: source_organization FEWS NET değilse sahibinin izni gerekebilir",
+  "ticari": "Belirtilmemiş",
+  "sart": "Kaynak ve bağlantı, onaylıyorlarmış gibi göstermek yok"
+ },
+ "indirme_zamani": "2026-12-30T23:28:16+03:00",
+ "sha256": "d55328f96746ce2ff199f3d172d9015f222af233c2d942efe1dc6c0fb5ae0804",
+ "boyut": 21651820,
+ "satir": 339,
+ "en_yeni_veri": {
+  "tarih": "2026-10-01",
+  "sutun": "reporting_date",
+  "tarihi_okunamayan_satir": 0,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Yılda birkaç değerlendirme, arada güncelleme",
+ "birim": "Açlık düzeyi 1-5 (IPC ölçeği). Satır başına bir bölge, bir dönem, bir senaryo",
+ "bilinen_kusur": [
+  "88, 99 ve boş değer 'düzey yok' demek, 1. düzey değil",
+  "CS gözlem, ML1 ve ML2 tahmin. En yeni tarih yalnız gözlemden okunur",
+  "is_allowing_for_assistance doğru olan satır yardım hesaba katılmış düzeydir, ötekiyle karıştırılmaz",
+  "Kamplar (idp_camp) ve ülke geneli (admin0) satırları da var, bölge sayımına girmez"
+ ],
+ "sutunlar": {
+  "source_organization": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "source_document": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "country": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "country_code": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "geographic_group": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "fewsnet_region": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "geographic_unit_full_name": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "geographic_unit_name": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "unit_type": {
+   "tur": "str",
+   "dolu": 339,
+   "aciklama": "fsc ile başlayan bölge, idp_camp kamp, admin0 ülke geneli"
+  },
+  "fnid": {
+   "tur": "str",
+   "dolu": 339,
+   "aciklama": "FEWS NET bölge kodu, projenin temel birimi"
+  },
+  "classification_scale": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "scenario_name": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "preference_rating": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "is_allowing_for_assistance": {
+   "tur": "bool",
+   "dolu": 339
+  },
+  "projection_start": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "projection_end": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "status": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "value": {
+   "tur": "float64",
+   "dolu": 338,
+   "aciklama": "Açlık düzeyi 1-5"
+  },
+  "pct_phase3": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "pct_phase4": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "pct_phase5": {
+   "tur": "object",
+   "dolu": 0
+  },
+  "description": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "id": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "datacollectionperiod": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "datacollection": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "scenario": {
+   "tur": "str",
+   "dolu": 339,
+   "aciklama": "CS gözlem, ML1 yakın tahmin, ML2 uzak tahmin, ML ülke geneli"
+  },
+  "geographic_unit": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "datasourceorganization": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "datasourcedocument": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "document_type": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "dataseries": {
+   "tur": "int64",
+   "dolu": 339
+  },
+  "dataseries_name": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "specialization_type": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "dataseries_specialization_type": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "data_usage_policy": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "created": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "modified": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "status_changed": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "collection_status": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "collection_status_changed": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "collection_schedule": {
+   "tur": "str",
+   "dolu": 339
+  },
+  "reporting_date": {
+   "tur": "str",
+   "dolu": 339,
+   "aciklama": "Değerlendirmenin ait olduğu ay"
+  },
+  "geometry": {
+   "tur": "str",
+   "dolu": 339
+  }
+ }
+}

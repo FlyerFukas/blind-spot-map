@@ -1,0 +1,1 @@
+Veri ve kod testleri. Test kalırsa eski veri yerinde durur.

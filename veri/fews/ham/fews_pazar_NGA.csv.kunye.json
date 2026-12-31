@@ -1,0 +1,93 @@
+{
+ "dosya": "fews_pazar_NGA.csv",
+ "kaynak": "FEWS NET pazar listesi",
+ "ulke": "NGA",
+ "adres": "https://fdw.fews.net/api/market.csv?country_code=NG",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Belirtilmemiş",
+  "sart": "Kaynak ve bağlantı, onaylıyorlarmış gibi göstermek yok"
+ },
+ "indirme_zamani": "2026-12-30T23:32:34+03:00",
+ "sha256": "9ebc9e612e500981337c3343d2a8f17efe64b32d214b01377d3ad81da4397854",
+ "boyut": 18982,
+ "satir": 161,
+ "en_yeni_veri": null,
+ "yenilenme": "Aylık",
+ "birim": "Satır başına bir pazar. Koordinat derece (WGS84)",
+ "bilinen_kusur": [
+  "Listede güncellik tarihi yok, en_yeni_veri bu yüzden boş",
+  "Pazar listesinde kent ve kır etiketi zayıf: servis neredeyse bütün pazarları Urban yazıyor"
+ ],
+ "sutunlar": {
+  "id": {
+   "tur": "int64",
+   "dolu": 161
+  },
+  "fnid": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "name": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "country": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "admin_1": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "admin_2": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "fewsnet_region": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "geographic_group": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "description": {
+   "tur": "float64",
+   "dolu": 0
+  },
+  "aliases": {
+   "tur": "str",
+   "dolu": 37
+  },
+  "urban_rural": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "start_month": {
+   "tur": "int64",
+   "dolu": 161
+  },
+  "latitude": {
+   "tur": "float64",
+   "dolu": 161
+  },
+  "longitude": {
+   "tur": "float64",
+   "dolu": 161
+  },
+  "geographic_group_id": {
+   "tur": "int64",
+   "dolu": 161
+  },
+  "country_code": {
+   "tur": "str",
+   "dolu": 161
+  },
+  "fewsnet_region_id": {
+   "tur": "int64",
+   "dolu": 161
+  }
+ }
+}

@@ -1,0 +1,1 @@
+Herkese açık harita sitesi. Yapay zeka olmadan çalışır.

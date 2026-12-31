@@ -1,0 +1,1 @@
+Yalnız geçerli gözlemler ve ayrı sütunda tahminler. Kamplar ayrı.

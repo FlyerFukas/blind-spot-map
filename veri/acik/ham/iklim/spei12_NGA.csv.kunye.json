@@ -1,0 +1,99 @@
+{
+ "dosya": "spei12_NGA.csv",
+ "kaynak": "Kağıttaki Orman iklim tabloları",
+ "ulke": "NGA",
+ "adres": "Copernicus verisinden türetilmiş ilçe tablosu, bu depoda yok",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Evet",
+  "sart": "Kaynağı Copernicus, 'değiştirilmiş Copernicus bilgisi içerir' ve 'Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir' yazılır"
+ },
+ "indirme_zamani": "2026-12-30T23:14:50+03:00",
+ "sha256": "1f7fa0d2806d1607617973726c420977d8f6a73263ba7606033f6bdbc2122668",
+ "boyut": 112110,
+ "satir": 774,
+ "en_yeni_veri": {
+  "tarih": "2026-09-30",
+  "sutun": "sütun adları (YYYY-AA), ayın son günü",
+  "tarihi_okunamayan_satir": 0,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Aylık",
+ "birim": "Kuraklık değeri birimsiz (SPEI), ilçe ortalaması",
+ "bilinen_kusur": [
+  "Aylık tabloda eksi değer kurak demek, yıllık haritada işaret ters",
+  "k geoBoundaries ilçe kodu. Sınır dosyasının izni ülkeye göre değiştiği için kopyalanmadı, ilçe adı ve şekli Kağıttaki Orman'da"
+ ],
+ "sutunlar": {
+  "k": {
+   "tur": "str",
+   "dolu": 774,
+   "aciklama": "geoBoundaries ilçe kodu (shapeID)"
+  },
+  "2019-12": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2020-12": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2021-12": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2022-12": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2023-12": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2024-12": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2025-12": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-01": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-02": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-03": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-04": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-05": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-06": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-07": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-08": {
+   "tur": "float64",
+   "dolu": 774
+  },
+  "2026-09": {
+   "tur": "float64",
+   "dolu": 774
+  }
+ }
+}

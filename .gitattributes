@@ -1,0 +1,3 @@
+# These are compared byte by byte with a fresh build, so git must not change line endings
+docs/** -text
+harita/** -text

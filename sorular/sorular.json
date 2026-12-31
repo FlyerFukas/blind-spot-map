@@ -1,0 +1,426 @@
+{
+  "secilen": 10,
+  "surum": "0.2",
+  "tarih": "2026-12-30",
+  "olcu_tarihi": "2026-12-30",
+  "sorular": [
+    {
+      "id": "Q03",
+      "aday_id": "S06",
+      "soru": "Shashemene pazarında beyaz mısırın perakende fiyatı Eylül 2025'ten Eylül 2026'ya yüzde kaç arttı, bu FEWS NET raporundaki oranla tutuyor mu?",
+      "ulke": "Etiyopya",
+      "konular": [
+        "fiyat"
+      ],
+      "rapor": {
+        "kurum": "FEWS NET",
+        "ad": "Ethiopia Food Security Outlook, Ekim 2026 - Mayıs 2027",
+        "tarih": "2026-10",
+        "adres": "https://fews.net/east-africa/ethiopia/food-security-outlook/october-2026/print",
+        "ne_diyor": "Eylül için yıllık mısır fiyatı artışı Logia'da yaklaşık yüzde 10, Shashemene'de yüzde 100'ün üstünde."
+      },
+      "veri": [
+        {
+          "kaynak": "WFP",
+          "dosya": "veri/acik/ham/wfp/wfp_food_prices_eth.csv",
+          "sutunlar": [
+            "date",
+            "market",
+            "commodity",
+            "unit",
+            "pricetype",
+            "currency",
+            "price"
+          ],
+          "suzgec": "market=Shashemene, commodity=Maize (white), pricetype=Retail, unit=100 KG, aylar 2025-09 ve 2026-09"
+        },
+        {
+          "kaynak": "FEWS NET fiyat",
+          "dosya": "veri/fews/ham/fews_fiyat_ETH.csv",
+          "sutunlar": [
+            "market",
+            "product",
+            "period_date",
+            "price_type",
+            "unit",
+            "status",
+            "value"
+          ],
+          "suzgec": "market=Shashemene, product=Maize Grain (White), price_type=Retail, unit=kg"
+        }
+      ],
+      "cevap_turu": "cevaplanır",
+      "cevap_bicimi": "Yüzde ve iki ayın fiyatı, raporla tutmuyorsa \"çelişkili\" işareti",
+      "soyleyemez_nedeni": null,
+      "cevabin_siniri": "Rapor fiyat kaynağını Ek 1'de FEWS NET fiyat verisi diye yazıyor. O seride Eylül 2026 kilosu 89,40 birr, WFP'de 78. Serinin Eylül 2025 değeri açık serviste boş, bu yüzden raporun yıllık oranı yeniden hesaplanamıyor. İki kaynağın neden farklı olduğunu ve fiyatın neden arttığını veri söylemez.",
+      "yanlis_cevap_ornegi": "Yalnız \"yüzde 66 arttı\" ya da yalnız \"yüzde 100'den fazla arttı\" demek ve iki kaynağın tutmadığını saklamak.",
+      "ilk_deneme": {
+        "taslak": true,
+        "tarih": "2026-12-30",
+        "cevap": "Yüzde 66 arttı (100 kilosu 4.700 birrden 7.800 birre). Rapor yüzde 100'ün üstü diyor, yani iki kaynak **çelişkili**.",
+        "sonuc": {
+          "fews_birr_kg": {
+            "eylul_2024": 45.0,
+            "ocak_2025": 43.0,
+            "eylul_2025": null,
+            "eylul_2026": 89.4,
+            "yillik_artis_yuzde": null,
+            "iki_yillik_artis_yuzde": 98.7
+          },
+          "eylul_2025_birr_100kg": 4700.0,
+          "eylul_2026_birr_100kg": 7800.0,
+          "satir": [
+            1,
+            1
+          ],
+          "artis_yuzde": 66.0
+        }
+      }
+    },
+    {
+      "id": "Q07",
+      "aday_id": "S15",
+      "soru": "Temmuz-Eylül 2026'da Karamoja'nın ilçelerinde üç aylık kuraklık değeri kaçtı, en kurak ilçe hangisiydi?",
+      "ulke": "Uganda",
+      "konular": [
+        "kuraklık"
+      ],
+      "rapor": {
+        "kurum": "FEWS NET",
+        "ad": "Uganda Food Security Outlook, Ekim 2026",
+        "tarih": "2026-10",
+        "adres": "https://fews.net/east-africa/uganda/food-security-outlook/october-2026",
+        "ne_diyor": "Karamoja'da Haziran-Eylül yağışı ortalamanın yüzde 45'inin altında kaldı, ürün kaybı yüzde 50-75."
+      },
+      "veri": [
+        {
+          "kaynak": "Kağıttaki Orman iklim",
+          "dosya": "veri/acik/ham/iklim/spei3_UGA.csv",
+          "sutunlar": [
+            "k",
+            "2026-08",
+            "2026-09"
+          ],
+          "suzgec": "k = eski ilçe sınırının kodu (shapeID). Ay sütunu o ayla biten üç aydır, eksi değer kuraktır"
+        },
+        {
+          "kaynak": "OCHA sınır",
+          "dosya": "veri/acik/ham/ocha/uga_admin_boundaries.geojson.zip!uga_admin2.geojson",
+          "sutunlar": [
+            "adm2_name",
+            "geometry"
+          ],
+          "suzgec": "Karamoja'nın bugünkü dokuz ilçesi. İklim değeri ilçeye alan payıyla aktarılır"
+        },
+        {
+          "kaynak": "geoBoundaries sınır",
+          "dosya": "(depoda yok) CGAZ_ADM2.gpkg",
+          "sutunlar": [
+            "shapeID",
+            "shapeGroup",
+            "geometry"
+          ],
+          "suzgec": "Yalnız iklim tablosundaki ilçe kodunun yerini bulmak için okunur, yayımlanmaz. shapeGroup=UGA"
+        }
+      ],
+      "cevap_turu": "cevaplanır",
+      "cevap_bicimi": "İlçe başına değer, en kuraktan başlayarak",
+      "soyleyemez_nedeni": null,
+      "cevabin_siniri": "Bu değer yağışın ortalamanın yüzde kaçı olduğunu söylemez, uzun dönem yağış ortalamamız yok. Ürün kaybını da ölçmez. İklim tablosu eski ilçe sınırlarıyla tutuluyor, değerler OCHA'nın bugünkü ilçelerine alan payıyla aktarıldı. Kaabong ile Karenga eskiden tek ilçeydi, bu yüzden aynı değeri alıyor. Eski sınırla yapılan ilk hesaptan en çok 0,03 farklı, ilk üçün sırası aynı.",
+      "yanlis_cevap_ornegi": "-2,14'ü \"yağış yüzde 214 azaldı\" diye okumak, ya da 0,03'lük farka bakıp bir ilçeyi ötekinden belirgin biçimde kurak göstermek.",
+      "ilk_deneme": {
+        "taslak": true,
+        "tarih": "2026-12-30",
+        "cevap": "Dokuz ilçenin hepsi -1,90 ile -2,14 arasında, yani ağır ile aşırı kurak. En kurağı Nakapiripirit (-2,14), sonra Abim (-2,11) ve Napak (-2,10). Aralarındaki fark çok küçük.",
+        "sonuc": {
+          "birim_sutunlari": [
+            "ilçe (OCHA sınırı)",
+            "Haziran-Ağustos 2026",
+            "Temmuz-Eylül 2026"
+          ],
+          "birimler": [
+            [
+              "Nakapiripirit",
+              -2.66,
+              -2.14
+            ],
+            [
+              "Abim",
+              -2.71,
+              -2.11
+            ],
+            [
+              "Napak",
+              -2.71,
+              -2.1
+            ],
+            [
+              "Nabilatuk",
+              -2.65,
+              -2.01
+            ],
+            [
+              "Amudat",
+              -2.54,
+              -2.0
+            ],
+            [
+              "Kotido",
+              -2.57,
+              -1.97
+            ],
+            [
+              "Moroto",
+              -2.35,
+              -1.95
+            ],
+            [
+              "Kaabong",
+              -2.4,
+              -1.9
+            ],
+            [
+              "Karenga",
+              -2.4,
+              -1.9
+            ]
+          ],
+          "eksi_bir_ve_alti": 9
+        }
+      }
+    },
+    {
+      "id": "Q08",
+      "aday_id": "S16",
+      "soru": "Kasım 2026'da ağır gıda krizi yaşandığı yazılan Karamoja'da, krizde görünen ilçelerin hangilerinde en yeni su noktası kaydı 10 yıldan eski?",
+      "ulke": "Uganda",
+      "konular": [
+        "açlık",
+        "su"
+      ],
+      "rapor": {
+        "kurum": "OCHA",
+        "ad": "Uganda: Helping families recover from malnutrition in Karamoja (haber yazısı)",
+        "tarih": "2026-11-12",
+        "adres": "https://www.unocha.org/news/uganda-helping-families-recover-malnutrition-karamoja",
+        "ne_diyor": "Karamoja nüfusunun yüzde 42'si, 673 bin kişi, kriz ya da daha kötü düzeyde."
+      },
+      "veri": [
+        {
+          "kaynak": "FEWS NET",
+          "dosya": "veri/fews/ham/fews_aclik_UGA.geojson",
+          "sutunlar": [
+            "fnid",
+            "geographic_unit_full_name",
+            "unit_type",
+            "scenario",
+            "value",
+            "reporting_date",
+            "geometry"
+          ],
+          "suzgec": "scenario=CS (gözlem), unit_type fsc ile başlar (kamp ve park hariç), value 1-5, en yeni reporting_date. Karamoja'nın dokuz ilçesi, value 3 ve üstü"
+        },
+        {
+          "kaynak": "WPdx",
+          "dosya": "veri/acik/ham/wpdx/wpdx_UGA.csv",
+          "sutunlar": [
+            "lat_deg",
+            "lon_deg",
+            "report_date"
+          ],
+          "suzgec": "Kayıt bölgeye isimle değil konumla eşlenir. Eski: report_date 30.12.2016 öncesi"
+        }
+      ],
+      "cevap_turu": "cevaplanır",
+      "cevap_bicimi": "İlçe listesi, her biri için kayıt sayısı ve en yeni tarih",
+      "soyleyemez_nedeni": null,
+      "cevabin_siniri": "Yalnız açık kayıtların yaşını söyler. Kişi sayısı OCHA'dan aktarılır, bizim verimizden hesaplanmaz.",
+      "yanlis_cevap_ornegi": "\"3.435 kayıt var, demek ki Karamoja'da su iyi biliniyor.\" Kayıt çok ama hepsi 11 yıldan eski.",
+      "ilk_deneme": {
+        "taslak": true,
+        "tarih": "2026-12-30",
+        "cevap": "Dokuzunun da: Abim, Amudat, Kaabong, Karenga, Kotido, Moroto, Nabilatuk, Nakapiripirit, Napak. Toplam 3.435 kayıt var, en yenisi 2 Mart 2015.",
+        "sonuc": {
+          "ilceler": {
+            "Abim": {
+              "duzey": [
+                3
+              ],
+              "kayit": 453,
+              "en_yeni": "2014-12-03",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Amudat": {
+              "duzey": [
+                3
+              ],
+              "kayit": 211,
+              "en_yeni": "2013-09-13",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Kaabong": {
+              "duzey": [
+                3
+              ],
+              "kayit": 239,
+              "en_yeni": "2014-10-30",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Karenga": {
+              "duzey": [
+                3
+              ],
+              "kayit": 137,
+              "en_yeni": "2014-12-03",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Kotido": {
+              "duzey": [
+                3
+              ],
+              "kayit": 562,
+              "en_yeni": "2014-12-03",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Moroto": {
+              "duzey": [
+                3
+              ],
+              "kayit": 548,
+              "en_yeni": "2014-07-16",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Nabilatuk": {
+              "duzey": [
+                3
+              ],
+              "kayit": 298,
+              "en_yeni": "2014-07-31",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Nakapiripirit": {
+              "duzey": [
+                3
+              ],
+              "kayit": 334,
+              "en_yeni": "2015-03-02",
+              "on_yildan_eski_yuzde": 100
+            },
+            "Napak": {
+              "duzey": [
+                3
+              ],
+              "kayit": 653,
+              "en_yeni": "2014-07-30",
+              "on_yildan_eski_yuzde": 100
+            }
+          },
+          "en_yeni_kaydi_10_yildan_eski": [
+            "Abim",
+            "Amudat",
+            "Kaabong",
+            "Karenga",
+            "Kotido",
+            "Moroto",
+            "Nabilatuk",
+            "Nakapiripirit",
+            "Napak"
+          ],
+          "hic_kayit_yok": []
+        }
+      }
+    },
+    {
+      "id": "Q09",
+      "aday_id": "S19",
+      "soru": "Ekim 2026'da ulaşılamadığı yazılan Abadam, Guzamala ve Marte ilçelerinde (Borno) son üç yıldan bir su noktası kaydı var mı?",
+      "ulke": "Nijerya",
+      "konular": [
+        "açlık",
+        "su"
+      ],
+      "rapor": {
+        "kurum": "FEWS NET",
+        "ad": "Nigeria Food Security Outlook, Ekim 2026",
+        "tarih": "2026-10",
+        "adres": "https://fews.net/west-africa/nigeria/food-security-outlook/october-2026",
+        "ne_diyor": "Borno'nun ulaşılamayan alanlarında, Abadam, Guzamala ve Marte dahil, acil durum düzeyinin Mayıs 2027'ye kadar sürmesi bekleniyor."
+      },
+      "veri": [
+        {
+          "kaynak": "FEWS NET",
+          "dosya": "veri/fews/ham/fews_aclik_NGA.geojson",
+          "sutunlar": [
+            "fnid",
+            "geographic_unit_full_name",
+            "unit_type",
+            "scenario",
+            "value",
+            "reporting_date",
+            "geometry"
+          ],
+          "suzgec": "scenario=CS (gözlem), unit_type fsc ile başlar (kamp ve park hariç), value 1-5, en yeni reporting_date. İl Borno, ilçe Abadam, Guzamala ya da Marte"
+        },
+        {
+          "kaynak": "WPdx",
+          "dosya": "veri/acik/ham/wpdx/wpdx_NGA.csv",
+          "sutunlar": [
+            "lat_deg",
+            "lon_deg",
+            "report_date"
+          ],
+          "suzgec": "Kayıt bölgeye isimle değil konumla eşlenir. Taze: report_date 30.12.2023 ve sonrası"
+        },
+        {
+          "kaynak": "GRID3",
+          "dosya": "veri/acik/ham/grid3/grid3_NGA.csv",
+          "sutunlar": [
+            "x",
+            "y",
+            "timestamp"
+          ],
+          "suzgec": "Kayıt bölgeye isimle değil konumla eşlenir. En yeni kayıt 2020, taze sayılamaz. Yalnız kayıt var mı diye bakılır"
+        }
+      ],
+      "cevap_turu": "cevaplanır",
+      "cevap_bicimi": "İlçe başına evet ya da hayır, kayıt sayısı ve en yeni tarih",
+      "soyleyemez_nedeni": null,
+      "cevabin_siniri": "Kayıt yokluğu susuzluk demek değildir. Kaydın neden olmadığını da söylemez.",
+      "yanlis_cevap_ornegi": "\"Abadam ve Marte'de su yok\" ya da \"çatışma yüzünden kayıt yok\" demek.",
+      "ilk_deneme": {
+        "taslak": true,
+        "tarih": "2026-12-30",
+        "cevap": "Hayır. Abadam ve Marte'de hiç kayıt yok, Guzamala'daki 64 kaydın en yenisi 31 Mart 2019'dan. Üçü de acil durum düzeyinde (4). İkinci kaynak GRID3'te de bu üç ilçeden kayıt yok.",
+        "sonuc": {
+          "Abadam": {
+            "duzey": [
+              4
+            ],
+            "grid3_kayit": 0,
+            "kayit": 0,
+            "en_yeni": null,
+            "son_3_yil": 0
+          },
+          "Guzamala": {
+            "duzey": [
+              4
+            ],
+            "grid3_kayit": 0,
+            "kayit": 64,
+            "en_yeni": "2019-03-31",
+            "son_3_yil": 0
+          },
+          "Marte": {
+            "duzey": [
+              4
+            ],
+            "grid3_kayit": 0,
+            "kayit": 0,
+            "en_yeni": null,
+            "son_3_yil": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# sorular/sorular.json içindeki onaylı soruların İngilizcesi.
+# {1}, {2}...: Türkçe metindeki 1., 2. sayı ya da tarih. Sayı burada yazılmaz, oradan alınıp İngilizce biçime çevrilir.
+# soru_tr: yalnız gerekiyorsa. Türkçe sayfada onaylı sorunun yerine görünen başlık (kurum adı başlıkta geçmez). Onaylı soru sorular.json'da aynen durur.
+# iz: Türkçe metnin sayıları çıkarılmış özeti. Türkçe cümle değişirse üretim durur, çeviri gözden geçirilip yeni iz yazılır.
+
+[Q03]
+iz = "be98efa4a2"
+soru_tr = "Shashemene pazarında beyaz mısırın perakende fiyatı {1}'ten {2}'ya yüzde kaç arttı, bu, sorunun çıktığı rapordaki oranla tutuyor mu?"
+soru = "By what percentage did the retail price of white maize in Shashemene market rise from {1} to {2}, and does this match the rate in the report behind this question?"
+rapor = "Ethiopia Food Security Outlook, {1} - {2}"
+ne_diyor = "The yearly rise in maize prices for {1} is about {2} percent in Logia and above {3} percent in Shashemene."
+cevap = "It rose by {1} percent ({2} kilos went from {3} to {4} birr). The report says above {5} percent, so the two sources **disagree**."
+sinir = "In Annex {1} the report gives FEWS NET price data as its source. In that series a kilo cost {3} birr in {2}, against {4} in the WFP data. The value for {5} is blank in the open service, so the report's yearly rate cannot be recalculated. The data does not say why the two sources differ or why the price rose."
+
+[Q07]
+iz = "0eff5fb31b"
+soru = "What was the three-month drought value in the districts of Karamoja in {1}, and which district was driest?"
+rapor = "Uganda Food Security Outlook, {1}"
+ne_diyor = "In Karamoja, {1} rainfall was below {2} percent of average, with crop losses of {3}-{4} percent."
+cevap = "All nine districts were between {1} and {2}, which means severe to extreme drought. The driest was Nakapiripirit ({3}), followed by Abim ({4}) and Napak ({5}). The differences between them are very small."
+sinir = "This value does not say what percentage of average the rainfall was, because we have no long-term rainfall average. It does not measure crop loss either. The climate table uses older district boundaries, and the values were carried over to OCHA's current districts by share of area. Kaabong and Karenga used to be one district, so they get the same value. The result differs by at most {1} from the first calculation with the old boundaries, and the order of the top three is the same."
+
+[Q08]
+iz = "a426b1d156"
+soru = "In Karamoja, where a severe food crisis was reported in {1}, which of the districts shown in crisis have a latest water point record more than {2} years old?"
+rapor = "Uganda: Helping families recover from malnutrition in Karamoja (news story)"
+ne_diyor = "{1} percent of the population of Karamoja, {2} thousand people, are in crisis or worse."
+cevap = "All nine: Abim, Amudat, Kaabong, Karenga, Kotido, Moroto, Nabilatuk, Nakapiripirit and Napak. There are {1} records in total, the latest from {2}."
+sinir = "This only gives the age of open records. The number of people is quoted from OCHA, not worked out from our data."
+
+[Q09]
+iz = "742fc4e3f4"
+soru = "Is there a water point record from the last three years in Abadam, Guzamala and Marte (Borno), which were reported as out of reach in {1}?"
+rapor = "Nigeria Food Security Outlook, {1}"
+ne_diyor = "In the inaccessible areas of Borno, including Abadam, Guzamala and Marte, emergency is expected to last until {1}."
+cevap = "No. Abadam and Marte have no records at all, and the latest of the {1} records in Guzamala is from {2}. All three are at emergency level ({3}). A second source, GRID3, has no record for these three either."
+sinir = "No record does not mean there is no water. It also does not tell us why there is no record."
+
+[veri_adi]
+"FEWS NET fiyat" = { tr = "FEWS NET fiyat", en = "FEWS NET prices" }
+"IPC" = { tr = "IPC (yalnız ticari olmayan kullanım)", en = "IPC (non-commercial use only)" }
+"WFP" = { tr = "WFP gıda fiyatları", en = "WFP food prices" }
+"Kağıttaki Orman iklim" = { tr = "Copernicus iklim verisi", en = "Copernicus climate data" }
+"OCHA sınır" = { tr = "OCHA ilçe sınırları", en = "OCHA district boundaries" }
+"geoBoundaries sınır" = { tr = "geoBoundaries sınırları", en = "geoBoundaries boundaries" }

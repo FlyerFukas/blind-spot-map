@@ -1,0 +1,46 @@
+# Projenin ülkeleri. Veriyi indirmek için buraya bir blok eklemek yeter. Haritaya eklemek için koda da dokunulur, adımlar CONTRIBUTING.md içinde.
+#   ad      : raporlarda görünen ad        hdx : HDX'in paket adında kullandığı İngilizce ad        iso2 : FEWS NET kodu
+#   yok     : bu ülkede bulunmayan kaynak ve nedeni (o kaynak bu ülke için istenmez)
+#   adres   : yalnız bazı ülkelerde olan kaynakların adresi ya da paket adı (yazılmayan kaynak o ülke için istenmez)
+#   temel_urun : bölge özetine yazılacak temel tahıl, sırayla denenir (adları veritabani.toml'daki urun_esi)
+#   pazar_notu : fiyat pazarı uzaklık sınırının gerekçesi bu ülkede zayıfsa nedeni, veritabanında her fiyat satırına yazılır
+#   yore       : birden çok ilçeyi kapsayan, kaynaklarda ayrı sütunu olmayan yöre adı ve ilçeleri
+#   il_esi     : bir kaynağın ili başka yazışı ve FEWS NET'teki yazılışı
+#   Yayın izni olmayan kaynakların adresi ve il_esi satırları ayar/bekleyen.toml içinde ([ulke]), açık depoda yoktur.
+#   kullanma   : inen ama kalite raporunda "kullanma" denen kaynak ve nedeni, veritabanına alınmaz
+
+[KEN]
+ad = "Kenya"
+hdx = "kenya"
+iso2 = "KE"
+temel_urun = ["beyaz mısır"]
+
+[ETH]
+ad = "Etiyopya"
+hdx = "ethiopia"
+iso2 = "ET"
+temel_urun = ["beyaz mısır"]
+kullanma.ipc = "Son analiz 2021'den, FEWS NET kullanılır"
+
+[SOM]
+ad = "Somali"
+hdx = "somalia"
+iso2 = "SO"
+temel_urun = ["beyaz mısır", "kırmızı sorgum"]
+kullanma.wfp = "Seri 2021'de bitiyor"
+yok.wpdx = "WPdx'te bu ülkeden kayıt yok (30.12.2026)"
+
+[UGA]
+ad = "Uganda"
+hdx = "uganda"
+iso2 = "UG"
+temel_urun = ["beyaz mısır"]
+yore.Karamoja = ["Abim", "Amudat", "Kaabong", "Karenga", "Kotido", "Moroto", "Nabilatuk", "Nakapiripirit", "Napak"]
+yok.fews_fiyat = "FEWS NET fiyat servisi bu ülke için satır vermiyor (30.12.2026)"
+
+[NGA]
+ad = "Nijerya"
+hdx = "nigeria"
+iso2 = "NG"
+temel_urun = ["beyaz mısır", "sorgum"]
+adres.grid3 = "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Water_points_in_Nigeria/FeatureServer/0/query"

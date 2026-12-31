@@ -1,0 +1,1 @@
+Temiz tabloları birleştirir, taze, eski, yok, çelişkili işaretini koyar. Hazır'a yazar.

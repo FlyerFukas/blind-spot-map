@@ -1,0 +1,146 @@
+3. VERİ KUSURLARI
+Kör Nokta Haritası. Ölçü günü: 30 Aralık 2026.
+
+Kullandığımız her kaynakta bir kusur ya da yanlış okunabilecek bir yer bulduk. Bu belge onları ve
+ne yaptığımızı sayar. Sayılar o gün elimizdeki dosyalardan çıktı, kaynak yenilenince değişir.
+
+Genel kural: bozuk görünen kayıt sessizce düzeltilmez. Ya işaretlenir ya hesaba katılmaz. Boş değer
+sıfıra çevrilmez.
+
+
+SU NOKTALARI: WPdx
+
+1. Boş duruma "çalışmıyor" yazılmış. Kaynakta durumu boş olan kayıtların neredeyse hepsi
+   status_clean sütununda "çalışmıyor" görünüyor. Aynı kayıtların status_id sütunu ise üç ülkede
+   çoğu için su olduğunu söylüyor:
+
+     Ülke       Durumu boş   Bunlardan "çalışmıyor"   Bunlardan "su var"
+                             (status_clean)           (status_id)
+     Kenya        11.601       11.601                   10.975
+     Etiyopya     23.288       23.288                   21.336
+     Uganda       10.387       10.386                    7.747
+     Nijerya      13.423       13.423                      594
+
+   Nijerya'da status_id çoğu için "bilinmiyor" diyor.
+   Ne yaptık: status_clean kullanılmaz, status_id kullanılır.
+
+2. is_latest sütunu işe yaramıyor. Neredeyse her kayıtta "doğru" yazıyor.
+   Ne yaptık: kullanılmaz.
+
+3. Olası kopyalar var: Kenya 666, Etiyopya 258, Uganda 853, Nijerya 4.221.
+   Ne yaptık: silinmedi, haritada sayılmaya devam ediyor. Elle bakılmadı.
+
+4. Kayıtlar düzensiz geliyor. En yeni kayıt Kenya'da 1 Aralık 2024, Etiyopya'da 7 Aralık 2022,
+   Uganda'da 7 Aralık 2025, Nijerya'da 21 Haziran 2025. Somali'den hiç kayıt yok.
+   Ne yaptık: haritanın konusu bu, yaş olduğu gibi gösterilir.
+
+5. Bazı noktalar ülke sınırının dışına düşüyor: Kenya 82, Etiyopya 2, Uganda 237, Nijerya 6.
+   Hepsi sınıra 5 kilometreden yakın.
+   Ne yaptık: dosyadan atılmadı. Harita noktayı konumuyla sayar, hiçbir bölgenin içine düşmeyen
+   nokta bölge sayısına girmez.
+
+6. İl ve ilçe sütunlarının bir kısmı, yeniden dağıtımı yasak bir sınır dosyasından (GADM) geliyor.
+   Ne yaptık: bu sütunlar hiç indirilmez. Bölge, noktanın konumundan bulunur.
+
+
+AÇLIK: FEWS NET
+
+7. Bazı düzeyler yardım hesaba katılarak verilmiş. En yeni gözlemde Etiyopya'nın 30 bölgesi böyle,
+   hepsi 2. düzeyde. Yardım olmasa kaç olacakları dosyada yok.
+   Ne yaptık: krizde sayılmazlar, haritada bölgenin karnesinde yazar.
+
+8. Gözlem ve tahmin aynı dosyada.
+   Ne yaptık: harita yalnız gözlemi kullanır.
+
+9. 88, 99 ve boş değer "düzey yok" demek, 1. düzey değil.
+   Ne yaptık: bu satırlar bölge sayımına girmez.
+
+10. Kamplar da dosyada, nokta olarak.
+    Ne yaptık: bölge sayılmaz.
+
+11. Etiyopya'da geçim bölgesi adı yok. O sütun bu ülkede boştur.
+
+
+FİYAT: FEWS NET (yalnız kendi derlediği satırlar)
+
+12. Fiyatı boş çok satır var: Etiyopya'da yüzde 30, Kenya'da yüzde 11, Nijerya'da yüzde 7. Bu
+    yüzden geçen yılla kıyas her pazarda kurulamaz. Uganda için hiç satır yok.
+
+13. Etiyopya'da benzin ve rafine şeker iki ayrı belgeden geliyor, bazen fiyatları farklı.
+
+14. Nijerya'da palm yağının 372 satırında birim ile kaynağın kendi litre fiyatı birbirini tutmuyor.
+    Ne yaptık: şüpheli diye işaretlendi, hazır tablolara geçmez.
+
+15. Pazarların kent mi kır mı olduğunu söyleyen etiket güvenilmez, neredeyse hepsine kent yazılmış.
+    Ne yaptık: kullanılmaz.
+
+
+FİYAT: WFP
+
+16. Perakende ve toptan fiyat aynı dosyada.
+    Ne yaptık: ayrı tutulur, hiç karıştırılmaz.
+
+17. Adet, demet, gündelik gibi kilograma çevrilemeyen birimler var.
+    Ne yaptık: bu satırlar atılır.
+
+18. Birimi yanlış girilmiş görünen 135 fiyat var. Çoğunda "100 KG" yazıp bir kilonun fiyatı ya da
+    tersi girilmiş.
+    Ne yaptık: aynı ayın ortancasından on kattan fazla ayrılan fiyat işaretlenir, kullanılmaz.
+
+19. Listedeki pazarların hepsi güncel değil. Eylül ile Kasım 2026 arasında fiyatı olan pazar:
+    Kenya'da 230'un 59'u, Etiyopya'da 129'un 83'ü, Uganda'da 43'ün 22'si, Nijerya'da 68'in 24'ü.
+
+20. Somali serisi 2021'de bitiyor.
+    Ne yaptık: Somali için kullanılmaz.
+
+21. Üç pazarın konumu yok: Hola (Kenya, 68 satır), Bichena (Etiyopya, 5 satır) ve Wadajir (Somali,
+    228 satır). Bölgeye bağlanamazlar. Somali serisi zaten kullanılmıyor (20. madde).
+
+
+AÇLIK: IPC (ayrı kaynak, haritanın renklerine girmez)
+
+IPC'nin ham satırları yayımlanmaz. IPC'den çıkan sonuç yalnız ticari olmayan kullanımla, kaynak
+gösterilerek ve aynı izinle (CC BY-NC-SA 3.0 IGO) yayımlanır, ayrıntısı 1-izinler.txt madde 2'de.
+
+22. "3+" satırı 3, 4 ve 5. düzeylerin toplamıdır. Bir daha toplanırsa aynı kişiler iki kez sayılır.
+
+23. Dosyada olmayan alan incelenmemiştir, sorunsuz demek değildir. Analizler her ülkenin tamamını
+    kapsamıyor.
+
+24. Bazı ülkelerin son analizi bugünü kapsamıyor.
+    Ne yaptık: Etiyopya'nınki çok eski olduğu için kullanılmaz.
+
+
+KURAKLIK (Copernicus verisinden türetilmiş tablolar)
+
+25. Üç aylık kuraklık değeri yalnız Aralık 2025'ten başlıyor, geçen yılla kıyas yapılamaz. On iki
+    aylık değerin 2019 ile 2025 arası yalnız Aralık ayları.
+
+26. Tablolar eski ilçe sınırlarıyla tutuluyor.
+    Ne yaptık: değer, bugünkü ilçeye ve bölgeye alan payıyla aktarılır.
+
+27. Eksi değer kurak demektir. Somali ve Nijerya'da yağışla kıyaslayınca bunu görebildik. Kenya,
+    Etiyopya ve Uganda'da eldeki altı aylık veri göstermeye yetmedi, kaynağın tanımına dayanıyoruz.
+
+
+SINIRLAR: OCHA
+
+28. Kenya dosyasında 47 il yerine 48 öğe var, fazlası Ilemi Üçgeni. Üç çokgen bozuk, okunurken
+    onarılıyor.
+
+29. Somali'nin çizgileri 1984 öncesi düzene dayanıyor.
+
+
+SU NOKTALARI: GRID3 (yalnız Nijerya, yalnız bir sorunun cevabında kullanıldı)
+
+30. 28.967 nokta, en yenisi 13 Mayıs 2020. Suyun olup olmadığını söyleyen sütun yok. Su noktasının
+    türü 11 farklı biçimde yazılmış.
+
+31. Bazı su noktalarının adında kişi adı geçiyor.
+    Ne yaptık: noktalar tek tek yayımlanmaz.
+
+
+BAŞKA SU KAYNAKLARI
+
+Bazı kurumların verisi izin verilmediği ya da izin beklendiği için yok. Onların kusurları da burada
+yazılmaz.

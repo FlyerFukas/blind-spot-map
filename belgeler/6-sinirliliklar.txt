@@ -1,0 +1,70 @@
+6. SINIRLILIKLAR: HARİTA NEYİ SÖYLEYEMEZ
+Kör Nokta Haritası. Ölçü günü: 30 Aralık 2026.
+
+Harita iki şeyi yan yana koyar: bir bölgede açlığın düzeyi ve oradaki su noktası kaydının yaşı.
+Açlığın kriz düzeyinde olduğu, kaydın ise eski olduğu ya da hiç bulunmadığı yere "kör nokta" diyor.
+Söylediği yalnız budur. Aşağıdakileri söyleyemez.
+
+
+SU HAKKINDA
+
+- "Orada su yok" diyemez. Kaydın olmaması, suyun olmaması değildir. Yalnız bilmediğimizi gösterir.
+- "Orada su var" da diyemez. Taze kayıt, birinin yakın zamanda baktığını gösterir. Bugün musluğun
+  ya da pompanın çalıştığını göstermez.
+- İnsanların suya erişip erişemediğini, suyun temizliğini, yeterli olup olmadığını ölçmez.
+- Bir bölgede gerçekte kaç su noktası olduğunu bilmez, yalnız kaydı olanları sayar.
+- Su için yalnız WPdx'e bakar. Bazı kurumların verisi izin verilmediği ya da izin beklendiği için
+  yok. Yani buradaki bir kör noktanın başka yerde kaydı bulunabilir.
+- WPdx'te Somali'den hiç kayıt yok. Somali'nin tamamının kayıtsız görünmesi, orada kimsenin kayıt
+  tutmadığı anlamına gelmez.
+
+
+AÇLIK HAKKINDA
+
+- Açlığın nedenini söylemez. Açlık ile eski su kaydının aynı yerde görülmesi, birinin ötekine yol
+  açtığını göstermez.
+- Kaç kişinin aç olduğunu söylemez. Düzey bölgeye verilir, bölgedeki herkesin aynı durumda olduğu
+  anlamına gelmez. Bölgelerin nüfusu da birbirinden farklıdır: "772 bölge" bir insan sayısı değildir.
+- Bugünü değil Ekim 2026'yı gösterir. Açlık düzeyi o ayın gözlemidir. Gelecek için tahmin yapmaz.
+- Etiyopya'nın 30 bölgesinde düzey, dağıtılan yardım hesaba katılarak verilmiş. Bunlar öteki
+  bölgelerle doğrudan kıyaslanamaz.
+- 5. düzeyin adı Kıtlık'tır, ama harita kıtlık ilan etmez. Ölçü gününde bu düzeyde bölge yoktu.
+- Kamplar bölge sayılmaz, oradaki durum haritada görünmez.
+- Krizin altındaki bir yerde kayıt yoksa "orada sorun yok" denemez.
+
+
+KAPSAM HAKKINDA
+
+- Yalnız beş ülkeyi gösterir: Kenya, Etiyopya, Somali, Uganda, Nijerya. Afrika'nın geneli için sonuç
+  çıkarılamaz. Ülkeleri biz seçtik, rastgele seçilmediler.
+- Gri ülkeler incelenmedi. Orada sorun olmadığı anlamına gelmez.
+
+
+SAYILAR VE SINIRLAR HAKKINDA
+
+- "Taze" için 3 yıl, "çok eski" için 5 yıl bizim önerimizdir, resmi bir ölçü değildir. Sınır
+  değişince kör nokta sayısı da değişir. Sayfada 1, 2, 3 ve 5 yıl seçilebilir.
+- Bir bölgenin rengini tek bir kayıt belirleyebilir: en yeni kaydın tarihine bakılır, kaç kaydın
+  yeni olduğuna değil.
+- Yaşlar 30 Aralık 2026'ya göre hesaplandı. O günden sonra gelen kayıtlar görünmez.
+- Haritadaki sınırlar sadeleştirilmiştir, ölçüm için uygun değildir ve hiçbir sınır konusunda görüş
+  bildirmez.
+
+
+SORULARIN CEVAPLARI HAKKINDA
+
+- Sayfadaki her cevabın altında kendi sınırı yazar.
+- Bazı sorulara verilen cevap "veri bunu söyleyemez"dir. Bu bir eksik değil, cevabın kendisidir.
+- Kuraklık değeri, yağışın ortalamanın yüzde kaçı olduğunu ve ürün kaybını söylemez.
+- Fiyat, bir pazarın fiyatıdır. Bölgenin tamamında o fiyatın geçerli olduğunu göstermez.
+
+
+NE İÇİN KULLANILABİLİR, NE İÇİN KULLANILAMAZ
+
+Kullanılabilir: nerede yeni bilgi toplamak gerektiğini tartışmak, eldeki kaydın yaşını görmek,
+hangi kaynağa bakılacağını seçmek.
+
+Tek başına kullanılamaz: yardımın nereye gideceğine karar vermek, bir yerde su olduğunu ya da
+olmadığını söylemek, kurumları ya da ülkeleri birbiriyle yarıştırmak.
+
+Verilerin bilinen kusurları 3-veri-kusurlari.txt içindedir.

@@ -1,0 +1,61 @@
+2. KAYNAK GÖSTERİMİ VE KURUM ADLARI
+Kör Nokta Haritası. Son bakış: 31 Aralık 2026.
+
+Bu belge iki soruya cevap verir: haritayı ya da tablosunu kullanırken ne yazmalısınız, ve bu
+projede kurum adları nasıl kullanılır. Sahiplerin ve izinlerin tam listesi KAYNAKLAR.md içinde.
+
+
+HARİTAYI YA DA TABLOYU KULLANIRSANIZ
+
+Şu satırları yazın:
+
+  Açlık düzeyi ve bölge sınırları: FEWS NET, https://fews.net/
+  Su noktaları: WPdx, https://www.waterpointdata.org/ (CC BY-SA 4.0)
+  Haritadaki sınırlar sadeleştirilmiştir, ölçüm için uygun değildir.
+
+İngilizcesi:
+
+  Hunger phases and area boundaries: FEWS NET, https://fews.net/
+  Water points: WPdx, https://www.waterpointdata.org/ (CC BY-SA 4.0)
+  Boundaries are simplified and not suitable for measurement.
+
+WPdx'in izni iki yerde iki türlü yazıyor. CC BY-SA 4.0, netleşene kadar uyduğumuz sıkı olanıdır.
+
+Sayfadaki soruların cevaplarını aktarırsanız, o cevabın altında "Bakılan veri" satırındaki
+kaynakları da yazın. Kuraklık değeri geçiyorsa şu cümle gerekir:
+
+  Değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu
+  değildir.
+
+  Contains modified Copernicus information. Neither the European Commission nor ECMWF is
+  responsible for this use.
+
+
+KURUM ADLARINI NASIL KULLANIYORUZ
+
+- Hiçbir kurumun logosu kullanılmaz.
+- "Onaylı", "destekli", "ortak" gibi, kurumun projeye katıldığını düşündüren söz yazılmaz.
+  Kurumlar yalnız verinin kaynağı olarak anılır.
+- FEWS NET adı sayfa başlığında ve bölüm başlıklarında geçmez.
+- Copernicus cümlesi sayfada durur.
+
+Bu kurumların hiçbiri projeyi onaylamış ya da desteklemiş değildir.
+
+
+DENETİM SONUCU
+
+31 Aralık 2026'da sayfanın kaynak dosyaları (harita/) ile üretilen Türkçe ve İngilizce sayfalar
+arandı. Türkçe sayfa ayrıca tarayıcıda açılıp bakıldı.
+
+  Ölçüt                              Sonuç
+  Logo yok                           Tuttu. Sayfada hiç resim öğesi yok. Paylaşım görselinde de logo
+                                     yok. Harita kitaplığının stil dosyasında kendi logosunun tanımı
+                                     var, sayfada gösterilmiyor.
+  "Onaylı", "destekli" sözü yok      Tuttu. Bu anlamdaki tek cümle, kurumların haritayı
+                                     onaylamadığını söyleyen cümledir.
+  FEWS NET adı başlıkta yok          Tuttu. Sekme adı, paylaşım başlığı ve bütün bölüm başlıkları
+                                     arandı.
+  Copernicus cümlesi var             Tuttu. "Sayılar nereden geliyor?" bölümünde, iki dilde de var.
+
+FEWS NET ölçütünü test/test_yayin.py de sınar. Öteki ölçütler elle arandı. Sayfanın metni
+değişirse hepsine yeniden bakılmalıdır.

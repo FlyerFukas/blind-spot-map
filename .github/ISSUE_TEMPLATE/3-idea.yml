@@ -1,0 +1,25 @@
+name: Idea
+description: A new feature, country or data source
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you add or change?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who would it help, and how?
+  - type: input
+    id: licence
+    attributes:
+      label: If it is a data source, where is its licence?
+      description: A link. We can only publish data when permission is clear.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Working on it
+      options:
+        - label: I would like to work on this myself

@@ -1,0 +1,102 @@
+{
+ "dosya": "grid3_NGA.csv",
+ "kaynak": "GRID3 su noktaları",
+ "ulke": "NGA",
+ "adres": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Water_points_in_Nigeria/FeatureServer/0/query?where=1=1&outFields=FID,globalid,uniq_id,timestamp,wardname,wardcode,lganame,lgacode,statename,statecode,water_typ,alt_name,name,source&outSR=4326&f=json",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Evet",
+  "sart": "Kaynak göster. İzin veri setinin ArcGIS sayfasındaki metinden"
+ },
+ "indirme_zamani": "2026-12-30T23:25:59+03:00",
+ "sha256": "301d5aabb0c72a1068851026e4e54760b85b694e42b06314f1df1a458ac3d08c",
+ "boyut": 5186214,
+ "satir": 28967,
+ "en_yeni_veri": {
+  "tarih": "2020-05-13",
+  "sutun": "timestamp",
+  "tarihi_okunamayan_satir": 0,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Yenilenmiyor, 2020 derlemesi",
+ "birim": "Satır başına bir su noktası. Koordinat derece (WGS84)",
+ "bilinen_kusur": [
+  "Suyun olup olmadığını söyleyen sütun yok",
+  "name sütununda kişi adı geçen su noktaları var, tek tek yayımlanmaz"
+ ],
+ "atilan_sutunlar": [
+  "editor",
+  "scdy_edtor"
+ ],
+ "sutunlar": {
+  "FID": {
+   "tur": "int64",
+   "dolu": 28967
+  },
+  "globalid": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "uniq_id": {
+   "tur": "int64",
+   "dolu": 28967
+  },
+  "timestamp": {
+   "tur": "int64",
+   "dolu": 28967,
+   "aciklama": "Kaydın tutulduğu an, 1970'ten beri milisaniye"
+  },
+  "wardname": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "wardcode": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "lganame": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "lgacode": {
+   "tur": "int64",
+   "dolu": 28967
+  },
+  "statename": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "statecode": {
+   "tur": "str",
+   "dolu": 28886
+  },
+  "water_typ": {
+   "tur": "str",
+   "dolu": 28967,
+   "aciklama": "Su noktasının türü"
+  },
+  "alt_name": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "name": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "source": {
+   "tur": "str",
+   "dolu": 28967
+  },
+  "x": {
+   "tur": "float64",
+   "dolu": 28967,
+   "aciklama": "Boylam"
+  },
+  "y": {
+   "tur": "float64",
+   "dolu": 28967,
+   "aciklama": "Enlem"
+  }
+ }
+}

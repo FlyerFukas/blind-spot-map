@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      # No raw data here: tests that need it are skipped, the rest run on docs/
+      - run: python -X utf8 -m pytest test -q -rs
+
+  agents:
+    # The agent tests use Windows paths and links. No model and no database here: tests that need them are skipped
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ajanlar
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: ajanlar/requirements*.txt
+      - run: python -m pip install -r requirements.txt -c requirements-kilit.txt
+      - run: python -X utf8 -m pytest -q -rs

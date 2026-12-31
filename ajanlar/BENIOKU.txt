@@ -1,0 +1,51 @@
+Yönlendirici, veri denetçisi, SQL, belge, eleştirmen, onay. Yalnız hazır tabloları okur.
+
+KURULUM (bir kez, bu klasörde; Python 3.11 ya da üstü, Ollama ve qwen3.5:4b gerekir)
+  python -m venv .venv-ajan
+  .venv-ajan\Scripts\python -m pip install -r requirements.txt -c requirements-kilit.txt
+  ollama pull qwen3.5:4b
+Belge soruları için ayrıca (isteğe bağlı): belgeyi kendin indirip belge\metin altına koyarsın, nasıl olduğu belge\izinler.txt içinde. Sonra
+  ollama pull bge-m3                                       belgelerde anlam araması, 1,2 GB
+  .venv-ajan\Scripts\python belge_dizini_kur.py            belge dizini. belge\metin ya da gömme modeli değişince yeniden
+
+SORU SORMA
+  .\sor.bat "Turkana'da en son su kaydı ne zaman?"
+Taslak gösterilir. Yalnız "evet" yazılırsa cevap cikti\onayli_cevaplar.jsonl dosyasına eklenir, başka her yanıt reddir.
+Sorunun numarası varsa: .\sor.bat "..." --no D01
+Veri soruları için kornokta veritabanı açık olmalı (kod\veritabani). Yalnız salt okunur kornokta_ajan kullanıcısıyla bağlanılır.
+İş bitince belleği boşaltmak için: ollama stop qwen3.5:4b ve ollama stop bge-m3
+
+TOPLU SORU (onay sormaz, yayın yapmaz, yalnız yerel dosyaya yazar)
+  .\toplu.bat sorular.json --ad deneme            cevaplar: toplu\deneme.json
+  .\toplu.bat sorular.json --ad deneme2 --vt kornokta_deneme     başka veritabanıyla
+Soru dosyası: [{"id": "1", "soru": "...", "alanlar": ["bolge_sayisi", {"ad": "ay", "tip": "tarih", "aciklama": "gözlem ayı"}]}]
+  alanlar isteğe bağlı. Verilirse cevabın "alanlar" bölümü tam olarak bu adları taşır. Bilinmeyen alan ve "söylenemez" cevabın bütün alanları null olur.
+  tip de isteğe bağlı: sayı, ad, tarih (tek değer) ya da liste. Birden çok satırda değerler ayrıysa liste döner. Belgeden gelen cevapta alanlar null kalır.
+  Başka anahtar okunmaz. sinav\ adlı klasör ajanlara kapalıdır: kendi sınav sorularını oraya koyarsan ajan göremez. Örnek: test\ornek_sorular.json
+İzinsiz kaynaklar veritabanında yoksa da çalışır: o yerin ya da kaynağın kaydı olmadığını söyler, alanlar null olur.
+Yarıda kalırsa aynı komut kaldığı yerden sürer. Cevabı alınamayan soru cevap dosyasında olmaz, nedeni toplu\deneme.durum.json içinde.
+
+TEST
+  .venv-ajan\Scripts\python -m pytest               model gerekmez, yaklaşık yarım dakika. Veritabanı kapalıysa ona bakan testler, belge metni yoksa belge testleri atlanır
+  .venv-ajan\Scripts\python test\gercek_model.py    gerçek modelle, yaklaşık 3 dakika
+  .venv-ajan\Scripts\python test\gercek_belge.py    belge soruları, gerçek modelle, yaklaşık 12 dakika
+
+NEREDE NE VAR
+  ayar.toml            model adı ve sınırlar (süre, tur, satır, araç)
+  ekip\akis.py         grafik ve soru_sor
+  ekip\kapi.py         tek dosya kapısı: sinav\ kilidi, onay defteri, çıktı
+  ekip\bicim.py        ajanların ortak dönüşü (AjanSonucu), son cevap biçimi, sayıyı sorguya bağlama
+  ekip\sql.py          SQL ajanı: sorguyu model yazar, en çok 5 tur
+  ekip\sqlkapi.py      SQL'in kod kapısı: yalnız tek SELECT, yalnız hazir görünümleri, izinli işlevler
+  ekip\vt.py           bağlantı, süre ve satır sınırı, SQL kaydı, sorudaki yer ve ürün
+  ekip\denetci.py      veri denetçisi: tazelik, kayıt yokluğu, bozukluk, "veri bunu söyleyemez"
+  ekip\uyari.py        cevabı etkileyen uyarılar: hazir.veri_uyarisi, bir ayda aşırı sıçrama, tutmayan para birimi, boş il, aynı güne yığılma
+                       cevapta "Dikkat:" ile başlar, uyarilar bölümünde de durur. Görünüm yoksa sessizce atlanır
+  toplu.py             toplu çıkış
+  ekip\olcum.py        süre, satır ve araç sınırı, kayıt
+  ekip\belge.py        belge ajanı, ekip\arama.py onun modelsiz kısmı (kelime araması, kavram denetimi)
+  belge\metin\         belgelerin seçilmiş bölümleri, bu depoda yok. belge\izinler.txt adresleri, izinleri ve dosya biçimi
+  belge\sozluk.toml    Türkçe soruyu İngilizce belgeye bağlayan kelimeler. Bulunmayan soru olursa önce buraya bakılır
+  kayit\olcum.jsonl    her sorunun token, süre ve araç kaydı (SQL metinleri dahil)
+  kayit\sql.jsonl      çalışan, reddedilen ve hata veren her SQL
+  kayit\onay.jsonl     insanın kararları

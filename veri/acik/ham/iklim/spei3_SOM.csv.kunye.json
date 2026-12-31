@@ -1,0 +1,75 @@
+{
+ "dosya": "spei3_SOM.csv",
+ "kaynak": "Kağıttaki Orman iklim tabloları",
+ "ulke": "SOM",
+ "adres": "Copernicus verisinden türetilmiş ilçe tablosu, bu depoda yok",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Evet",
+  "sart": "Kaynağı Copernicus, 'değiştirilmiş Copernicus bilgisi içerir' ve 'Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir' yazılır"
+ },
+ "indirme_zamani": "2026-12-30T23:14:48+03:00",
+ "sha256": "ba2da4968eda5b861eecb9b85d11efeb859c807b3784fc08a719896936ae8538",
+ "boyut": 11857,
+ "satir": 118,
+ "en_yeni_veri": {
+  "tarih": "2026-09-30",
+  "sutun": "sütun adları (YYYY-AA), ayın son günü",
+  "tarihi_okunamayan_satir": 0,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Aylık",
+ "birim": "Kuraklık değeri birimsiz (SPEI), ilçe ortalaması",
+ "bilinen_kusur": [
+  "Aylık tabloda eksi değer kurak demek, yıllık haritada işaret ters",
+  "k geoBoundaries ilçe kodu. Sınır dosyasının izni ülkeye göre değiştiği için kopyalanmadı, ilçe adı ve şekli Kağıttaki Orman'da"
+ ],
+ "sutunlar": {
+  "k": {
+   "tur": "str",
+   "dolu": 118,
+   "aciklama": "geoBoundaries ilçe kodu (shapeID)"
+  },
+  "2025-12": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-01": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-02": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-03": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-04": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-05": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-06": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-07": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-08": {
+   "tur": "float64",
+   "dolu": 118
+  },
+  "2026-09": {
+   "tur": "float64",
+   "dolu": 118
+  }
+ }
+}

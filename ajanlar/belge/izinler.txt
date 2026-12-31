@@ -1,0 +1,53 @@
+BELGE AJANININ KAYNAKLARI VE İZİNLERİ
+Son bakış: 31 Aralık 2026. Hukuki görüş değildir, belgelerin kendi izin sayfaları okunarak yazıldı.
+
+Belgelerin metni bu depoda yoktur, herkes kendisi indirir. Belge ajanı metin eklenene kadar kapalıdır, veri soruları etkilenmez.
+Üç belge de yalnız ticari olmayan kullanıma açık. "PDF s." dosyadaki sıra, "s." belgenin üstünde yazan numaradır.
+
+
+KULLANDIĞIMIZ BELGELER
+
+1. WHO ve UNICEF (JMP), Progress on drinking water, sanitation and hygiene: 2017 update and SDG baselines
+   Adres:  https://washdata.org/sites/default/files/documents/reports/2018-01/JMP-2017-report-final.pdf
+   İzin:   CC BY-NC-SA 3.0 IGO (PDF s. 2). Kaynak gösterilir, uyarlama aynı izinle paylaşılır, logo ve onay iması yok.
+   Bölüm:  s. 8, 24 ve 26: su hizmeti basamakları ve ölçütleri
+   Atıf:   Progress on drinking water, sanitation and hygiene: 2017 update and SDG baselines. Geneva: WHO and UNICEF, 2017. Licence: CC BY-NC-SA 3.0 IGO.
+
+2. FAO, Drought risk management guidelines: Western Balkan region (2018)
+   Adres:  https://openknowledge.fao.org/server/api/core/bitstreams/837cc15e-05d5-4702-94f5-a3a45d2dfe65/content
+   İzin:   FAO'nun kendi şartı (PDF s. 3). Özel çalışma, araştırma, öğretim ve ticari olmayan ürün için kopyalanabilir.
+           Çeviri, uyarlama ve ticari kullanım için ayrıca izin istenir: www.fao.org/contact-us/licence-request
+   Bölüm:  s. 2, 3, 9, 16 ve 17: kuraklık türleri, SPI, Palmer endeksi, erken uyarı, ASIS
+   Atıf:   FAO. 2018. Drought risk management guidelines: Western Balkan region. © FAO, 2018.
+
+3. FAO ve WFP, Hunger Hotspots, June to September 2022 Outlook
+   Adres:  https://openknowledge.fao.org/server/api/core/bitstreams/88904bfc-04c8-4723-8003-5754363b05b0/content
+   İzin:   Eğitim ve ticari olmayan kullanım için çoğaltma ve dağıtım serbest (s. 2). Kaynak tam yazılır.
+   Bölüm:  s. 7: açlık düzeyi tablosu ve altındaki kıtlık notu
+   Atıf:   WFP and FAO. 2022. Hunger Hotspots. FAO-WFP early warnings on acute food insecurity: June to September 2022 Outlook. Rome.
+
+
+İZNİ AÇIK OLMAYANLAR, metnini kullanmadıklarımız
+
+4. IPC Technical Manual Version 3.1 (2021): izin sayfası görülemedi
+5. FEWS NET, Scenario Development for Food Security Early Warning (2018): belgede izin cümlesi yok
+6. WPdx, Water Point Data Standard (2021): belgede izin yazmıyor
+
+
+METİN NASIL EKLENİR
+
+Her belge için belge\metin\ altına bir .txt dosyası (UTF-8) açılır. Başta künye, sonra bölümler, her satırda belgeden aynen bir cümle:
+
+  ad: Belgenin cevapta görünecek adı
+  tarih: 2017
+
+  [s. 8 | Bölümün başlığı]
+  Belgeden bir cümle.
+  Belgeden bir cümle daha.
+
+Sonra ajanlar klasöründe:
+  ollama pull bge-m3
+  .venv-ajan\Scripts\python belge_dizini_kur.py
+
+Belge İngilizce, soru Türkçe olabilir. Yeni bir konu eklersen kelimelerini belge\sozluk.toml içine yaz.
+Bu metinleri ve dizin.json'u depoya koyma, .gitignore zaten dışarıda tutar.

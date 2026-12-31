@@ -1,0 +1,96 @@
+# Türkçe soruyu İngilizce belgeye bağlayan sözlük. Yıldız kelimenin devamı serbest demektir, yıldızsız kelime aynen aranır.
+# Yazım: küçük harf, aksansız (ş yerine s, ı yerine i). Virgülle ayrılanlar seçenektir, boşluklu olan arka arkaya gelir.
+# Soruda geçen kavram bölümde yoksa o bölüm cevap sayılmaz. Belgede olmayan kavramlar da (litre, maliyet) bu yüzden burada.
+
+[kavram]
+# açlık düzeyi
+aclik = ["aclik*, acligi*, gida guven*, gida yetersiz*", "food insecurity, food consumption, food"]
+duzey = ["duzey*, asama*, evre*, faz*, seviye*, basamak*, kademe*", "phase*, level*, ladder, stage*, status"]
+kriz = ["kriz*", "crisis"]
+acil_durum = ["acil durum*, acil", "emergency"]
+kitlik = ["kitlik*, kitlig*", "famine"]
+felaket = ["felaket*", "catastrophe"]
+stresli = ["stres*, sikinti*, baski altinda*", "stress*"]
+asgari = ["asgari duzey*, minimal*", "minimal, minimum"]
+olasi = ["kitlik olas*, olasi kitlik*, muhtemel kitlik*", "famine likely"]
+hane = ["hane*, ev halki*", "household*"]
+yetersiz_beslenme = ["yetersiz beslen*, malnutr*, beslenme bozuk*", "malnutrition"]
+olum = ["olum*", "mortality, death*"]
+bas_etme = ["bas etme*, basa cik*", "coping"]
+gecim = ["gecim*", "livelihood*"]
+kanit = ["kanit*", "evidence"]
+# su
+su_noktasi = ["su nokta*", "water point*"]
+su_kaynagi = ["su kayna*", "source*"]
+su = ["su, suyu*, suya, suda, sular*, suyun*, icme su*, icme suyu*", "water"]
+guvenli_yonetilen = ["guvenli yonet*, guvenli bicimde yonet*, guvenli sekilde yonet*, guvenle yonet*", "safely managed"]
+temel = ["temel", "basic"]
+sinirli = ["sinirli", "limited"]
+gelismis = ["gelismis*, iyilestiril*", "improved"]
+gelismemis = ["gelismemis*, iyilestirilmemis*", "unimproved"]
+korumasiz = ["korumasiz*, korunmasiz*, korunmayan*", "unprotected"]
+yuzey_suyu = ["yuzey su*", "surface water"]
+yeralti = ["yeralti su*, yer alti su*", "ground water, groundwater, subsurface"]
+hizmet = ["hizmet*", "service*"]
+kuyu = ["kuyu*", "well*, borehole*, tubewell*"]
+pinar = ["pinar*, kaynak suyu*", "spring*"]
+yagmur_suyu = ["yagmur su*", "rainwater"]
+gidis_donus = ["gidis donus*, gidip gel*, gidis gelis*", "round trip"]
+dakika = ["dakika*, dk", "minute*"]
+saat = ["saat*", "hour*"]
+kuyruk = ["kuyruk*, sira bekle*", "queuing"]
+arsenik = ["arsenik*, arsenig*", "arsenic"]
+florur = ["florur*, flor", "fluoride"]
+diski = ["diski*, fekal*", "faecal"]
+kirlilik = ["kirli*, bulas*", "contamination"]
+bakteri = ["bakteri*, koliform*", "bacteria, coli*"]
+ev_icinde = ["evde, evin, konutta*, bahce*", "premises, dwelling"]
+oncelikli = ["oncelikli*", "priority"]
+# kuraklık
+kuraklik = ["kurak*", "drought*"]
+meteorolojik = ["meteorolojik*", "meteorological"]
+tarimsal = ["tarimsal*", "agricultural, agriculture"]
+hidrolojik = ["hidrolojik*", "hydrological"]
+sosyoekonomik = ["sosyoekonomik*, sosyo ekonomik*", "socio economic"]
+kalici = ["kalici, surekli kurak*", "permanent"]
+mevsimlik = ["mevsimsel*, mevsimlik*", "seasonal"]
+yagis = ["yagis*", "precipitation, rain*"]
+toprak_nemi = ["toprak nem*, topragin nem*", "soil moisture"]
+erken_uyari = ["erken uyari*", "early warning, ews"]
+uydu = ["uydu*", "satellite"]
+bitki = ["bitki*, urun*", "crop*, vegetation"]
+spi = ["spi, standart yagis*, standartlastirilmis yagis*", "spi, standard precipitation index"]
+# ölçü ve belgelerde olmayan yakın kavramlar
+yuzde = ["yuzde*", "percent, per cent"]
+gun = ["gunluk*, gunde, gun", "day, days, daily"]
+ay = ["ay, aylik, aylar*, ayda", "month*"]
+yil = ["yil, yillik, yillar*, yilda", "year*"]
+cocuk = ["cocuk*", "child*"]
+nufus = ["nufus*", "population"]
+kisi_basi = ["kisi bas*, birey bas*", "per person, per capita"]
+litre = ["litre*, lt", "litre*, liter*"]
+mikrogram = ["mikrogram*, miligram*, mg", "microgram*, milligram*, mg"]
+sinir_deger = ["sinir deger*, izin verilen*, ust sinir*", "threshold*, limit, maximum, guideline value"]
+metre = ["metre*, kilometre*, km", "metre*, meter*, kilometre*, km"]
+derinlik = ["derinli*", "depth*, deep"]
+maliyet = ["maliyet*, ucret*, fiyat*, masraf*", "cost*, price*, fee*"]
+kalori = ["kalori*", "calorie*, kcal"]
+bakim = ["bakim, bakimi*, onarim*, tamir*", "maintenance, repair*"]
+sicaklik = ["sicaklik*, sicaklig*", "temperature"]
+# kurumlar
+who = ["dunya saglik orgut*, dso", "who"]
+gida_tarim_orgutu = ["gida ve tarim orgut*, gida tarim orgut*", "fao"]
+
+[bos]
+# aramaya katkısı olmayan soru kelimeleri
+kelime = """ne nedir neler nelerdir demek demektir anlam* anlat* acikla* tanim* nasil hangi hangisi hangileri kac kaci kactir kadar mi midir mu mudur
+bir bu su_an o ve veya ya da de ile icin gore olarak olmasi* olan olmak olur olmali* olmasi* sayil* gerek* gerekir en az cok fazla fazlasi* daha arasinda* fark*
+belge* kilavuz* rapor* standart standard* yontem* kural* olcut* kosul* sart* turu* tur turleri* cesit* arac* var varsa yok soyle* diye* denir denil* deniyor
+ifade* eder ediyor belirle* sinifland* siniflama* bolge* bolgede yer yerde alan* ulke* olc* gosterge* endeks* hesap* kabul* edil* icin* neyi neye nereden kim
+kisa* bana lutfen icinde* gelir geliyor gelen verilen ise sadece yalniz* zaman ayri* iki ortak ilk sonra once kullan* cik* al* sur* gec*"""
+
+[alinmadi]
+# Metni klasöre girmeyen belgeler, neden: izinler.txt
+wpdx = ["wpdx*, su noktasi veri standard*, su noktasi standard*", "WPdx veri standardının metni alınmadı, çünkü belgenin izni yazmıyor."]
+fews = ["fews*", "FEWS NET yöntem belgesinin metni alınmadı, çünkü belgenin izni açık değil."]
+ipc = ["ipc teknik*, ipc kilavuz*", "IPC teknik kılavuzunun metni alınmadı, çünkü izni görülemedi. Açlık düzeyi tanımları FAO ve WFP raporundan geliyor."]

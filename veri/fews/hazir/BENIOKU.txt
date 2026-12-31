@@ -1,0 +1,1 @@
+Harita ve ajanların okuduğu tablolar: bolge_ozet ve veri_durumu. FEWS NET verisi içerdiği için onun şartlarıyla burada durur.

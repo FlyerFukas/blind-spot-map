@@ -1,0 +1,318 @@
+{
+ "dosya": "wpdx_UGA.csv",
+ "kaynak": "WPdx+ su noktaları",
+ "ulke": "UGA",
+ "adres": "https://data.waterpointdata.org/resource/eqje-vguj.csv?%24select=row_id%2Csource%2Clat_deg%2Clon_deg%2Creport_date%2Cstatus_id%2Cwater_source_clean%2Cwater_source_category%2Cwater_tech_clean%2C_water_tech_category%2Cfacility_type%2Cclean_country_name%2Cclean_country_id%2Cinstall_year%2Cinstaller%2Crehab_year%2Crehabilitator%2Cmanagement_clean%2Cstatus_clean%2Cpay_clean%2Cfecal_coliform_presence%2Cfecal_coliform_value%2Csubjective_quality_clean%2Cactivity_id%2Cscheme_id%2Cwpdx_id%2Cnotes%2Corig_lnk%2Cphoto_lnk%2Ccountry_id%2Cdata_lnk%2Cdistance_to_primary%2Cdistance_to_secondary%2Cdistance_to_tertiary%2Cdistance_to_city%2Cdistance_to_town%2Cwater_point_history%2Clocal_population%2Cserved_population%2Crehab_priority%2C_pop_who_would_gain_access%2Ccrucialness%2Cpressure%2Cusage_cap%2Cdays_since_report%2Cstaleness_score%2Cis_latest%2Clocation_id%2Cis_urban%2Ccluster_size%2Ccountry_name%2Cwater_source%2Cwater_tech%2Cstatus%2Cadm1%2Cadm2%2Cadm3%2Cmanagement%2Cpay%2Csubjective_quality%2Cnew_georeferenced_column_%2Clat_lon_deg%2Cpublic_data_source%2Cconverted%2Ccount%2Ccreated_timestamp%2Cupdated%2Cis_duplicate%2Cdataset_title&%24where=clean_country_id%3D%27UGA%27&%24order=row_id&%24limit=5000000",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet, GADM sütunları hariç",
+  "ticari": "Evet",
+  "sart": "Kaynak göster. Kendi sayfası CC BY 4.0, HDX ise BY-SA diyor: netleşene kadar BY-SA gibi davranılır, yani türev aynı izinle"
+ },
+ "indirme_zamani": "2026-12-30T23:15:40+03:00",
+ "sha256": "f7a7969e6fe580ab5ab09b1b14cc47b0f60cc52234d8f250c8051afed918b84b",
+ "boyut": 114477633,
+ "satir": 98767,
+ "en_yeni_veri": {
+  "tarih": "2025-12-07",
+  "sutun": "report_date",
+  "tarihi_okunamayan_satir": 0,
+  "gelecek_tarihli_satir": 0
+ },
+ "yenilenme": "Düzensiz, kurum yolladıkça",
+ "birim": "Satır başına bir su noktası kaydı. Koordinat derece (WGS84)",
+ "bilinen_kusur": [
+  "status_clean tek başına kullanılmaz: ham status boşsa 'çalışmıyor' yazıyor. Su var mı sorusu için status_id",
+  "is_latest neredeyse her kayıtta doğru yazıyor, işe yaramıyor",
+  "is_duplicate işaretli kayıtlar olabilir, silinmez, elle bakılır"
+ ],
+ "atilan_sutunlar": [
+  "clean_adm1",
+  "clean_adm2",
+  "clean_adm3",
+  "clean_adm4",
+  ":@computed_region_7zzf_xi3x"
+ ],
+ "kaynakta_guncelleme": "2026-12-30",
+ "sutunlar": {
+  "row_id": {
+   "tur": "int64",
+   "dolu": 98767
+  },
+  "source": {
+   "tur": "str",
+   "dolu": 98767,
+   "aciklama": "Kaydı bildiren kurum"
+  },
+  "lat_deg": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "lon_deg": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "report_date": {
+   "tur": "str",
+   "dolu": 98767,
+   "aciklama": "Kaydın sahada tutulduğu gün"
+  },
+  "status_id": {
+   "tur": "str",
+   "dolu": 98767,
+   "aciklama": "Kayıt gününde su var mı: Yes, No, Unknown"
+  },
+  "water_source_clean": {
+   "tur": "str",
+   "dolu": 83918
+  },
+  "water_source_category": {
+   "tur": "str",
+   "dolu": 83918
+  },
+  "water_tech_clean": {
+   "tur": "str",
+   "dolu": 52061
+  },
+  "_water_tech_category": {
+   "tur": "str",
+   "dolu": 52060
+  },
+  "facility_type": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "clean_country_name": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "clean_country_id": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "install_year": {
+   "tur": "float64",
+   "dolu": 86195
+  },
+  "installer": {
+   "tur": "str",
+   "dolu": 4137
+  },
+  "rehab_year": {
+   "tur": "float64",
+   "dolu": 88
+  },
+  "rehabilitator": {
+   "tur": "str",
+   "dolu": 11
+  },
+  "management_clean": {
+   "tur": "str",
+   "dolu": 87765
+  },
+  "status_clean": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "pay_clean": {
+   "tur": "str",
+   "dolu": 35042
+  },
+  "fecal_coliform_presence": {
+   "tur": "str",
+   "dolu": 1506
+  },
+  "fecal_coliform_value": {
+   "tur": "float64",
+   "dolu": 493
+  },
+  "subjective_quality_clean": {
+   "tur": "str",
+   "dolu": 3141
+  },
+  "activity_id": {
+   "tur": "str",
+   "dolu": 88416
+  },
+  "scheme_id": {
+   "tur": "str",
+   "dolu": 12243
+  },
+  "wpdx_id": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "notes": {
+   "tur": "str",
+   "dolu": 11128
+  },
+  "orig_lnk": {
+   "tur": "str",
+   "dolu": 1351
+  },
+  "photo_lnk": {
+   "tur": "str",
+   "dolu": 5325
+  },
+  "country_id": {
+   "tur": "str",
+   "dolu": 97285
+  },
+  "data_lnk": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "distance_to_primary": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "distance_to_secondary": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "distance_to_tertiary": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "distance_to_city": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "distance_to_town": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "water_point_history": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "local_population": {
+   "tur": "float64",
+   "dolu": 81905
+  },
+  "served_population": {
+   "tur": "float64",
+   "dolu": 81905
+  },
+  "rehab_priority": {
+   "tur": "float64",
+   "dolu": 15898
+  },
+  "_pop_who_would_gain_access": {
+   "tur": "float64",
+   "dolu": 15479
+  },
+  "crucialness": {
+   "tur": "float64",
+   "dolu": 79715
+  },
+  "pressure": {
+   "tur": "float64",
+   "dolu": 79631
+  },
+  "usage_cap": {
+   "tur": "float64",
+   "dolu": 84661
+  },
+  "days_since_report": {
+   "tur": "int64",
+   "dolu": 98767
+  },
+  "staleness_score": {
+   "tur": "float64",
+   "dolu": 98767
+  },
+  "is_latest": {
+   "tur": "bool",
+   "dolu": 98767
+  },
+  "location_id": {
+   "tur": "int64",
+   "dolu": 98767
+  },
+  "is_urban": {
+   "tur": "bool",
+   "dolu": 98767
+  },
+  "cluster_size": {
+   "tur": "int64",
+   "dolu": 98767
+  },
+  "country_name": {
+   "tur": "str",
+   "dolu": 97285
+  },
+  "water_source": {
+   "tur": "str",
+   "dolu": 97252
+  },
+  "water_tech": {
+   "tur": "str",
+   "dolu": 9553
+  },
+  "status": {
+   "tur": "str",
+   "dolu": 88380
+  },
+  "adm1": {
+   "tur": "str",
+   "dolu": 91692
+  },
+  "adm2": {
+   "tur": "str",
+   "dolu": 93769
+  },
+  "adm3": {
+   "tur": "str",
+   "dolu": 8467
+  },
+  "management": {
+   "tur": "str",
+   "dolu": 88142
+  },
+  "pay": {
+   "tur": "str",
+   "dolu": 32011
+  },
+  "subjective_quality": {
+   "tur": "str",
+   "dolu": 3405
+  },
+  "new_georeferenced_column_": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "lat_lon_deg": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "public_data_source": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "converted": {
+   "tur": "str",
+   "dolu": 86219
+  },
+  "count": {
+   "tur": "int64",
+   "dolu": 98767
+  },
+  "created_timestamp": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "updated": {
+   "tur": "str",
+   "dolu": 98767
+  },
+  "is_duplicate": {
+   "tur": "object",
+   "dolu": 853
+  },
+  "dataset_title": {
+   "tur": "str",
+   "dolu": 98767
+  }
+ }
+}

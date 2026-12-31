@@ -1,0 +1,8 @@
+# Asıl gereksinimler. Tam liste (alt paketler dahil): requirements-kilit.txt
+langgraph==1.3.6
+ollama==0.6.5
+pydantic==2.14.4
+pytest==9.2.0
+psycopg[binary]==3.3.6
+sqlglot==30.41.0
+pytest-xdist==3.9.0

@@ -1,0 +1,1 @@
+Ülke ayarları. Ülke eklemek burada bir satır eklemektir, kod değişmez.

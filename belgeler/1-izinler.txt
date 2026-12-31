@@ -1,0 +1,80 @@
+1. İZİNLER
+Kör Nokta Haritası. Son bakış: 31 Aralık 2026.
+
+Bu belge, projede hangi parçanın hangi izinle kullanılabileceğini anlatır.
+İzin metinlerinin kendisi burada tekrar edilmez, üç dosyaya bakılır:
+
+  LICENSE        projenin kendi kodunun izni (MIT)
+  LICENSE-CONTENT.md   kendi belge ve harita metinlerimizin izni (CC BY-NC 4.0)
+  KAYNAKLAR.md   başkalarına ait her şeyin sahibi ve izin durumu
+
+Bu belge hukuki görüş değildir. Kurumların yayımladığı şartlar okunarak yazıldı.
+
+
+KISACA
+
+- Kod MIT izniyle verilir. MIT yalnız bu projenin yazdığı kodu kapsar.
+- Veri MIT değildir. Her veri kaynağının izni ayrıdır, biri ötekinin yerine geçmez.
+- KAYNAKLAR.md içinde "sorulacak" yazan kaynağın verisi, izin netleşene kadar yayımlanmaz.
+- Ham veri dosyaları depoda yoktur. Depoda yalnız künyeleri vardır: adres, indirme zamanı,
+  izin, özet kodu.
+- Kendi yazdığımız belge ve harita metinleri CC BY-NC 4.0 ile verilir: kaynak gösterilir, ticari kullanılmaz.
+
+
+EN ÇOK KARIŞTIRILAN DÖRT NOKTA
+
+1. WPdx (su noktaları). İki yerde iki ayrı izin yazıyor, hangisinin geçerli olduğu belirsiz.
+   Netleşene kadar daha sıkı olanına uyulur: haritadan indirdiğiniz tablodaki WPdx sütunlarını
+   paylaşırsanız aynı izinle paylaşın (CC BY-SA 4.0).
+
+2. IPC (açlık analizleri). İndirildiği yerde serbest yazıyor, IPC'nin kendi şartı ise CC BY-NC-SA
+   3.0 IGO diyor. Sıkı olanına uyulur: ham satırlar yayımlanmaz, IPC'den çıkan sonuç yalnız ticari
+   olmayan kullanımla, kaynak gösterilerek ve aynı izinle yayımlanır. Bugün sayfada
+   IPC'den çıkan sonuç yoktur. Nijerya verisi Cadre Harmonisé'den geliyor, bunun için AGRHYMET'ten
+   ayrı izin gerekip gerekmediği belirsiz, bu yüzden o soru yayımlanmadı.
+
+3. FEWS NET (açlık düzeyi, bölge sınırı, fiyat). Kaynak ve bağlantı yazılır. Ticari kullanım
+   hakkında bir şey yazmıyor. Fiyat satırlarının bir kısmını başka kurumlar derliyor, o satırlar
+   için sahibinin izni gerekebilir ve yayımlanmazlar.
+
+4. geoBoundaries (eski ilçe sınırları). Sınır dosyası depoda da haritada da yok. Sayfadaki
+   Uganda kuraklık sorusunun hesabında kullanıldı, veritabanı kurulumu da onu alan payı için okuyor.
+   İzni ülkeye göre değişir. Kullandığımız Uganda sınırı (6. sürüm, ADM2, 151 birim) kamu malı.
+   geoBoundaries kullanan herkesten atıf ister, sayfada ikisi de var: geoboundaries.org bağlantısı
+   ve Runfola ve ark. 2020 (https://doi.org/10.1371/journal.pone.0231866).
+   Kaynak, geoBoundaries'in o sürümdeki künyesi: https://github.com/wmgeolab/geoBoundaries/blob/v6.0.0/releaseData/gbOpen/UGA/ADM2/geoBoundaries-UGA-ADM2-metaData.txt
+   Veritabanının okuduğu öteki dört ülkenin sınır iznine bakılmadı.
+
+
+HANGİ KLASÖRDE İZİN DOSYASI VAR
+
+Var:
+  harita/kutuphane/          MAPLIBRE-LISANS.txt
+  harita/yazi/               BARLOW-LISANS.txt
+
+Ayrı dosyası yok, izin metni KAYNAKLAR.md içinde:
+  kod/birlestir/cevre_ulkeler.json   world-atlas (ISC) ve Natural Earth (kamu malı), izin metni kod/birlestir/WORLD-ATLAS-LISANS.txt
+
+Eksik, klasörde ayrı bir izin dosyası yok:
+  veri/acik/ham/wpdx/        WPdx su noktaları
+  veri/acik/ham/wfp/         WFP gıda fiyatları
+  veri/acik/ham/ocha/        OCHA il ve ilçe sınırları
+  veri/acik/ham/grid3/       GRID3 su noktaları
+  veri/acik/ham/iklim/       Copernicus verisinden türetilmiş iklim tabloları
+  veri/fews/ham/             FEWS NET açlık, sınır ve fiyat
+  veri/ipc/ham/              IPC açlık analizleri
+
+Şimdilik boş olan klasörler (temizlenmiş ve hazır tablolar için ayrıldı), izin dosyaları da yok:
+  veri/acik/temiz/   veri/fews/temiz/   veri/fews/hazir/   veri/ipc/temiz/
+
+Eksik olan yerlerde izin bilgisi iki yerden okunur: KAYNAKLAR.md ve her dosyanın yanındaki
+<dosya adı>.kunye.json içindeki "izin" alanı.
+
+"acik" klasörünün adı, içindekilerin aynı izinle geldiği anlamına gelmez. WPdx, WFP, OCHA, GRID3
+ve Copernicus'un şartları birbirinden farklıdır.
+
+
+İZNİ OLMAYAN KAYNAKLAR
+
+Bazı kurumların verisi izin verilmediği ya da izin beklendiği için yok. İzin olmadan ne satırları
+ne özetleri ne de onlardan türeyen sayılar yayımlanır. Bu depoda indirme adresleri de yer almaz.

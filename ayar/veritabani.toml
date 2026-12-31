@@ -1,0 +1,130 @@
+# Veritabanının ayarları. İzni netleşmemiş kaynaklardan çıkan sınır ve sayılar ayar/bekleyen.toml içinde ([veritabani]), yukle.py ikisini birleştirir. O dosya açık depoda yoktur.
+# Ülkeye özgü olanlar ulkeler.toml içinde (temel_urun, kullanma), burada ülke adı geçmez.
+
+olcu_gunu = "2026-12-30"      # yaşlar bu güne göre. kod/birlestir/kaynaklar.py ile aynı olmalı, test bakar
+
+iklim_sinir = "veri/ham/dunya/sinir/CGAZ_ADM2.gpkg"   # Kağıttaki Orman içinde, yalnız okunur (alan payı hesabı için)
+
+[taze]                        # tazelik sınırları
+aclik_en_yeni = true          # ülkenin en yeni FEWS NET gözlemi "taze" sayılır, gözlem ayı satırda yazar. false olursa ayrıca bugünü kapsaması ya da bugünü kapsayan tahmin aranır
+su_yil = 3                    # 3 yıla kadar taze
+su_eski_yil = 5               # 3-5 yıl ve 5 yıldan eski ayrı basamak
+fiyat_ay = 12                 # fiyat 12 aydan eskiyse "eski"
+fiyat_yok_ay = 36             # 3 yıldan eskiyse "yok": fiyat boş kalır, son fiyatın ayı ayrıca yazılır
+fiyat_guncel_ay = 3           # yalnız pazar seçerken: son 3 aydan fiyatı olan pazar, daha yakındaki eskisine yeğlenir
+kuraklik_ay = 4
+
+[kural]
+kriz_duzey = 3                # açlık düzeyi 3 ve üstü kriz. Yalnız yardım hesaba katılarak verilmiş düzey krizde sayılmaz
+pazar_km = 100                # bölgenin ortasına bundan uzak pazarın fiyatı bölgeye yazılmaz, "yok" sayılır. Uzaklaştıkça iki pazarın aynı aydaki
+                              # fiyatı birbirine daha az benziyor. Gerekçenin zayıf olduğu ülkede ulkeler.toml'daki pazar_notu her fiyat satırına yazılır
+ayri_yer_km = 5               # iki kaynağın pazarı bu kadar yakınsa aynı pazar sayılır (çelişki bakılırken)
+iklim_en_az_pay = 0.5         # bölgenin en az yarısı iklim ilçeleriyle örtüşmüyorsa değer yazılmaz
+celiski_puan = 25             # aynı pazarda iki kaynağın yıllık artışı bu kadar yüzde puan ayrıysa çelişkili
+celiski_kat = 1.25            # ya da fiyatları bu kat ayrıysa
+supheli_kat = 10              # aynı ay ve ülkede aynı ürünün ortancasından bu kat ayrı fiyat birim hatası sayılır, kullanılmaz
+atilan_belge = "%(Fuel parallel)%"   # aynı akaryakıtın karaborsa serisi, resmi seriyle aynı anahtarı taşıyor
+atilan_birim = ["Head", "Unit", "Day", "day", "30 pcs", "USD/LCU", "Packet", "100 Tubers", "Pair", "Bunch", "ea", "ea_30", "100_tubers", "60_tubers", "pile", "Plate", "200_kwh"]
+su_oncelik = ["WPdx", "GRID3"]   # iki kaynakta da olan nokta bir kez sayılsın diye: önce yazılan asıl sayılır, sonraki "ortak" işaretlenir
+toplu_en_az = 5               # aynı dakikada en az bu kadar nokta değiştirilmişse toplu kayıt sayılır, "toplu" işareti alır
+
+[konum_km]                    # noktanın ülke sınırının dışına en çok bu kadar düşmesi olağan sayılır
+varsayilan = 5
+
+# Bilinen kusurlar: bu kadarı incelendi ve süzülüyor. Sayı artarsa test kalır, eski veritabanı yerinde durur.
+# Yeni veri inince nedeni bulunur, sonra burası değişir.
+[bilinen.konumsuz]
+WFP = 2                       # Kenya Hola ve Etiyopya Bichena pazarları, bölgeye bağlanamaz
+[bilinen.supheli_fiyat]
+WFP = 135                     # çoğu "100 KG" yazıp kilosunu, ya da tersini girmiş
+"FEWS NET" = 39               # 35'i Etiyopya odunu, demet fiyatı kilo diye girilmiş
+[bilinen.iki_sutun]
+"FEWS NET fiyat" = 372        # Nijerya palm yağı: birim 30 litre diyor, kaynağın kendi litre fiyatı 20 litreye göre
+
+# hazir.veri_uyarisi'nda "bilinen" yazılacak kusurlar: konu, tür = { "KAYNAK ÜLKE" = satır }. 31.12.2026 verisinde sayıldı, küçük ya da belgeler/3-veri-kusurlari.txt'de anlatılmış olanlar.
+# Yalnız uyarının adını değiştirir, testleri gevşetmez. Sayı aşılırsa o kaynak ve ülkedeki uyarılar asıl türüyle görünür. Görünümlerden eski dönemin kusuru sayıya girmez, hep "bilinen"dir.
+# Bilerek yazılmayan dört büyük kusur asıl türüyle görünür: WPdx Etiyopya'da 1 Ocak 2021'e yığılmış tarihler, GRID3'te tek güne yığılmış tarihler, FEWS NET'in Etiyopya fiyatlarında
+# Ekim 2024 ile 2025 sonu arasındaki boşluk, Nijerya'da 5 ile 8 arasındaki kuraklık değerleri.
+[bilinen_uyari]
+"açlık, ani sıçrama" = { "FEWS NET ETH" = 12, "FEWS NET SOM" = 5 }
+"açlık, boş değer" = { "FEWS NET UGA" = 14 }
+"fiyat, ani boş değer" = { "FEWS NET KEN" = 42, "FEWS NET NGA" = 913 }
+"fiyat, ani fiyat değişimi" = { "FEWS NET ETH" = 22, "FEWS NET NGA" = 7, "WFP ETH" = 96, "WFP KEN" = 18, "WFP NGA" = 310, "WFP UGA" = 33 }
+"fiyat, birim tutarsızlığı" = { "FEWS NET NGA" = 308 }
+"fiyat, boş değer" = { "FEWS NET ETH" = 1423, "FEWS NET NGA" = 1802 }
+"fiyat, bölgeye düşmeyen konum" = { "WFP ETH" = 451, "WFP KEN" = 66, "WFP NGA" = 234, "WFP UGA" = 654 }
+"fiyat, fiyat sıçraması" = { "FEWS NET ETH" = 24, "FEWS NET NGA" = 3, "WFP ETH" = 5, "WFP KEN" = 2, "WFP NGA" = 18, "WFP UGA" = 1 }
+"fiyat, kullanılmayan kaynak" = { "WFP SOM" = 19250 }
+"fiyat, para birimi tutarsızlığı" = { "WFP ETH" = 20, "WFP KEN" = 1 }
+"fiyat, çelişen kayıt" = { "FEWS NET ETH" = 334 }
+"fiyat, çevrilemeyen birim" = { "FEWS NET ETH" = 6096, "FEWS NET NGA" = 4634, "WFP ETH" = 12852, "WFP KEN" = 628, "WFP NGA" = 2232, "WFP UGA" = 6125 }
+"kuraklık, ani sıçrama" = { "Kağıttaki Orman iklim ETH" = 1, "Kağıttaki Orman iklim NGA" = 38, "Kağıttaki Orman iklim UGA" = 3 }
+"kuraklık, aynı değer" = { "Kağıttaki Orman iklim KEN" = 228, "Kağıttaki Orman iklim NGA" = 261, "Kağıttaki Orman iklim SOM" = 150 }
+"kuraklık, aşırı değer" = { "Kağıttaki Orman iklim ETH" = 1, "Kağıttaki Orman iklim KEN" = 2, "Kağıttaki Orman iklim UGA" = 16 }
+"kuraklık, yetersiz örtüşme" = { "Kağıttaki Orman iklim KEN" = 3, "Kağıttaki Orman iklim SOM" = 1, "Kağıttaki Orman iklim UGA" = 2 }
+"su, ani boş değer" = { "WPdx ETH" = 221, "WPdx NGA" = 12463, "WPdx UGA" = 1853 }
+"su, boş değer" = { "WPdx ETH" = 597, "WPdx KEN" = 277, "WPdx NGA" = 12560, "WPdx UGA" = 2523 }
+"su, bölgeye düşmeyen konum" = { "GRID3 NGA" = 11, "WPdx ETH" = 22, "WPdx KEN" = 94, "WPdx NGA" = 69, "WPdx UGA" = 2296 }
+"su, iki kaynakta ortak kayıt" = { "GRID3 NGA" = 8462 }
+"su, olası kopya" = { "WPdx ETH" = 258, "WPdx KEN" = 666, "WPdx NGA" = 4221, "WPdx UGA" = 853 }
+"su, toplu tarih" = { "WPdx NGA" = 531, "WPdx UGA" = 294 }
+"sınır, geçersiz kod" = { "OCHA KEN" = 1 }
+"sınır, onarılan çokgen" = { "FEWS NET ETH" = 148, "FEWS NET KEN" = 1, "Kağıttaki Orman iklim ETH" = 2, "Kağıttaki Orman iklim KEN" = 1, "Kağıttaki Orman iklim NGA" = 3, "Kağıttaki Orman iklim SOM" = 3, "OCHA KEN" = 2 }
+"sınır, ülke dışı konum" = { "FEWS NET KEN" = 2 }
+
+# Aynı ürünün kaynaklardaki adları. Temel ürün seçilirken ve iki kaynak kıyaslanırken kullanılır.
+[urun_esi."beyaz mısır"]
+WFP = ["Maize (white)", "Maize (white, dry)"]
+"FEWS NET" = ["Maize Grain (White)"]
+[urun_esi."kırmızı sorgum"]
+WFP = ["Sorghum (red)"]
+"FEWS NET" = ["Sorghum (Red)"]
+[urun_esi.sorgum]             # rengi yazılmamış, renkli olanlarla kıyaslanmaz
+WFP = ["Sorghum"]
+
+# ---- Ham tablolar: dosya başına bir satır. Yayın izni olmayan kaynaklarınki ayar/bekleyen.toml içinde. {KOD} KEN, {kod} ken olur. Sütunlar metin olarak, geldiği gibi alınır. ----
+#   izin           : "açık" ya da "bekliyor" (izni netleşmemiş). Buradan türeyen her değer bu işareti taşır
+#   ozel           : yalnız ulkeler.toml'da adres.<ad> yazan ülkede aranır
+#   bulunmayabilir : dosyanın olmaması hata değil, indirici o ülke için satır bulamamış olabilir
+[[ham]]
+tablo = "wpdx"
+dosya = "veri/acik/ham/wpdx/wpdx_{KOD}.csv"
+izin = "açık"
+sutun = ["row_id", "source", "lat_deg", "lon_deg", "report_date", "status_id", "clean_country_id", "water_source_clean", "water_tech_clean", "status", "is_duplicate"]
+[[ham]]
+tablo = "grid3"
+dosya = "veri/acik/ham/grid3/grid3_{KOD}.csv"
+izin = "açık"
+ozel = true
+sutun = ["FID", "timestamp", "statename", "lganame", "water_typ", "x", "y"]
+[[ham]]
+tablo = "fews_aclik"
+dosya = "veri/fews/ham/fews_aclik_{KOD}.csv"
+izin = "açık"
+sutun = ["fnid", "geographic_unit_full_name", "geographic_unit_name", "unit_type", "country_code", "scenario", "value", "description", "is_allowing_for_assistance", "projection_start", "projection_end", "reporting_date", "source_organization"]
+[[ham]]
+tablo = "fews_fiyat"
+dosya = "veri/fews/ham/fews_fiyat_{KOD}.csv"
+izin = "açık"
+bulunmayabilir = true
+sutun = ["country_code", "market", "market_id", "product", "product_source", "source_organization", "source_document", "period_date", "price_type", "unit", "unit_type", "currency", "value", "common_unit", "common_unit_price", "longitude", "latitude"]
+[[ham]]
+tablo = "fews_fiyat"
+dosya = "veri/izin_bekleyen/ham/fews_fiyat/fews_fiyat_{KOD}.csv"
+izin = "bekliyor"
+bulunmayabilir = true
+sutun = ["country_code", "market", "market_id", "product", "product_source", "source_organization", "source_document", "period_date", "price_type", "unit", "unit_type", "currency", "value", "common_unit", "common_unit_price", "longitude", "latitude"]
+[[ham]]
+tablo = "wfp"
+dosya = "veri/acik/ham/wfp/wfp_food_prices_{kod}.csv"
+izin = "açık"
+sutun = ["date", "market", "market_id", "latitude", "longitude", "category", "commodity", "unit", "priceflag", "pricetype", "currency", "price", "usdprice"]
+[[ham]]
+tablo = "ipc"
+dosya = "veri/ipc/ham/ipc_{kod}_area_long.csv"
+izin = "bekliyor"
+sutun = ["Date of analysis", "Country", "Level 1", "Area", "Validity period", "From", "To", "Phase", "Number", "Percentage"]
+[[ham]]
+tablo = "iklim"                # gösterge başına bir sütun yerine satır: k, gosterge, ay, deger
+dosya = "veri/acik/ham/iklim/{gosterge}_{KOD}.csv"
+izin = "açık"
