@@ -492,6 +492,19 @@ en = "That all is well in areas below crisis."
 tr = "Bölge çok küçük, bu tahmin güvenilir değildir."
 en = "This area is very small, so the estimate is not reliable."
 
+[metin.yapim_baslik]
+tr = "Nasıl yapıldı"
+en = "How it was built"
+[metin.yapim_bag]
+tr = """<a href="https://github.com/FlyerFukas/blind-spot-map/blob/main/BUILT_WITH.md">Ayrıntılı liste GitHub'da (İngilizce)</a>"""
+en = '<a href="https://github.com/FlyerFukas/blind-spot-map/blob/main/BUILT_WITH.md">Full list on GitHub</a>'
+[metin.yapan]
+tr = "Yapan: <b>Furkan Akduman</b>"
+en = "Made by <b>Furkan Akduman</b>"
+[metin.yapan_bag]
+tr = '<li><a href="https://github.com/FlyerFukas/blind-spot-map">GitHub: kod ve veri</a></li><li><a href="https://www.linkedin.com/in/furkanakduman">LinkedIn</a></li><li><a href="https://flyerfukas.github.io/tr/">Portföy</a></li>'
+en = '<li><a href="https://github.com/FlyerFukas/blind-spot-map">GitHub: code and data</a></li><li><a href="https://www.linkedin.com/in/furkanakduman">LinkedIn</a></li><li><a href="https://flyerfukas.github.io/">Portfolio</a></li>'
+
 [ulke]
 KEN = { tr = "Kenya", en = "Kenya" }
 ETH = { tr = "Etiyopya", en = "Ethiopia" }
@@ -639,3 +652,76 @@ dosya = "ana"
 ad = "source"
 tr = "Kaynak yazısı."
 en = "Source credit."
+
+# "Nasıl yapıldı" bölümü (raporlar/vitrin/site-yapim.toml ile aynı, uzun hali BUILT_WITH.md). "Deneysel" notu başlıktan çıkarılmaz.
+[yapim.giris]
+tr = "Haritada yapay zeka modeli yok. Ajanlar ayrı bir denemedir, yöntemlerinin bir kısmını IBM'in Coursera'daki ajan kursundan öğrendik."
+en = "The map uses no AI model. The agents are a separate experiment, and some of their methods come from IBM's agent course on Coursera."
+
+[[yapim.baslik]]
+tr = "Kurstan öğrendiklerimiz"
+en = "What we learned in the course"
+
+[[yapim.baslik.madde]]
+tr = { ad = "LangGraph", aciklama = "Ajanların hangi sırayla çalışacağını belirler." }
+en = { ad = "LangGraph", aciklama = "Sets the order in which the agents work." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Yönlendirme", aciklama = "Soruyu veriye ya da belgelere gönderir." }
+en = { ad = "Routing", aciklama = "Sends a question to the data or to the documents." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Eleştiri turu", aciklama = "Taslak cevap kontrol edilir, en çok iki kez geri gönderilir." }
+en = { ad = "Reflection", aciklama = "A draft answer is checked and sent back at most twice." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "İnsan onayı", aciklama = "Bir kişi evet demeden cevap kaydedilmez." }
+en = { ad = "Human approval", aciklama = "No answer is saved until a person says yes." }
+
+[[yapim.baslik]]
+tr = "Bizim eklediklerimiz"
+en = "What we added"
+
+[[yapim.baslik.madde]]
+tr = { ad = "Coğrafi birleştirme", aciklama = "Her su noktasını içinde bulunduğu bölgeye yerleştirir." }
+en = { ad = "Spatial join", aciklama = "Places each water point in the area it belongs to." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Nüfus ızgarası", aciklama = "Küçük karelerdeki nüfus tahminini bölge bölge toplar." }
+en = { ad = "Population grid", aciklama = "Adds up population estimates from small squares, area by area." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Veri künyesi", aciklama = "Her ham dosyanın adresini, iznini ve tarihini yazar." }
+en = { ad = "Download records", aciklama = "Note the address, licence and date of every raw file." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "PostGIS veritabanı", aciklama = "İsteyen kendi bilgisayarında kurar, harita için gerekmez." }
+en = { ad = "PostGIS database", aciklama = "Optional, on your own computer. The map does not need it." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Sayı denetimi", aciklama = "Ajanın yazdığı her sayıyı kod, sorgu sonucunda arar." }
+en = { ad = "Number check", aciklama = "Code looks for every number an agent writes in the query results." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Yalnız okuma izni", aciklama = "Ajan veritabanını okur, hiçbir şeyi değiştiremez." }
+en = { ad = "Read-only access", aciklama = "The agent can read the database but cannot change anything." }
+
+[[yapim.baslik]]
+tr = "Ajanlar: deneysel, 40 sınav sorusunun 10'unu doğru cevapladı"
+en = "The agents: experimental, 10 of 40 test questions answered correctly"
+
+[[yapim.baslik.madde]]
+tr = { ad = "Veri denetçisi", aciklama = "Verinin ne kadar eski ve eksik olduğuna bakar. Çoğu düz kod." }
+en = { ad = "Data checker", aciklama = "Checks how old and incomplete the data is. Mostly plain code." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "SQL ajanı", aciklama = "Sorguyu model yazar, kod denetler ve çalıştırır." }
+en = { ad = "SQL agent", aciklama = "The model writes the query, code checks and runs it." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Belge ajanı", aciklama = "Cevabı içeren cümleyi bulur ve kaynağıyla aynen aktarır." }
+en = { ad = "Document agent", aciklama = "Finds the sentence with the answer and quotes it with its source." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "Yazar ve eleştirmen", aciklama = "Biri cevabı yazar, öteki kanıtla karşılaştırır." }
+en = { ad = "Writer and critic", aciklama = "One writes the answer, the other compares it with the evidence." }

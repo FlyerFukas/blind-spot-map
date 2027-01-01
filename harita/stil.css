@@ -31,7 +31,7 @@ small{font-size:inherit}
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tanim{position:absolute}
 .hata,.taslak{color:var(--eski);font-weight:650}
-.ust,main>section{padding-inline:max(24px,calc((100vw - 1312px)/2))}
+.ust,.yapan,main>section{padding-inline:max(24px,calc((100vw - 1312px)/2))}
 
 /* İşaretler */
 .m-taze{fill:var(--mavi)} .m-hale{fill:none;stroke:var(--mavi);stroke-width:1.3}
@@ -41,7 +41,18 @@ small{font-size:inherit}
 
 .ust{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
 .ust .ad{font-weight:700;font-size:1.125rem}
-.dil{display:grid;place-items:center;min-height:44px;padding:0 10px;margin-right:-10px}
+.ust-bag{display:flex;margin-right:-10px}
+.ust-bag a,.yapan a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+
+.yapim{padding-block:52px 30px}
+.yapim>p{margin-top:12px;max-width:80ch}
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;margin-top:24px}
+.uc h3{min-height:3.4em;display:flex;align-items:flex-end;padding-bottom:10px;border-bottom:2px solid var(--murekkep)}
+.uc dt{font-weight:700;padding-top:11px} .uc dd{padding-bottom:11px;border-bottom:1px solid var(--cizgi);line-height:1.4}
+.yapim>p:last-child a{display:inline-flex;align-items:center;min-height:44px}
+.yapan{border-top:1px solid var(--cizgi)}
+.yapan{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px;padding-block:22px 28px}
+.yapan ul{display:flex;flex-wrap:wrap;gap:0 12px;margin-inline:-10px}
 
 /* Takvim */
 .takvim{padding-top:14px;padding-bottom:56px}
@@ -185,11 +196,12 @@ code{font:600 0.9375rem/1.4 Consolas,ui-monospace,monospace}
 
 @media (max-width:1080px){.ikili{grid-template-columns:1fr}.liste-kap{height:auto}#liste{overflow:visible}}
 @media (max-width:759px){
-  .ust,main>section{padding-inline:16px}
+  .ust,.yapan,main>section{padding-inline:16px}
   .takvim{padding-top:6px;padding-bottom:40px}
   .altyazi{font-size:1.0625rem;margin-top:10px}
   .yillar{justify-content:space-between;margin:14px 0 10px}
   .yazilar p{font-size:1.0625rem} .yazilar b{font-size:1.1875rem}
+  .uc{grid-template-columns:minmax(0,1fr);gap:26px} .uc h3{min-height:0}
   .isaretler{display:grid;gap:6px}
   #tablolar,.iki,.sorular,.kaynaklar{grid-template-columns:minmax(0,1fr)} .notlar{columns:1}
   #tablolar{overflow-x:auto} #tablolar th,#tablolar td{font-size:0.9375rem;padding-right:9px}

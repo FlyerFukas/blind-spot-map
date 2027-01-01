@@ -44,6 +44,8 @@ Tamamı: [sınırlılıklar](belgeler/6-sinirliliklar.txt), [verinin bilinen kus
 
 ## Nasıl çalışır
 
+Haritanın ve ajanların arkasındaki araçlar, yöntemler ve koddaki yerleri [BUILT_WITH.md](BUILT_WITH.md) içinde (İngilizce).
+
 ### Kaynaktan haritaya
 
 ```mermaid
@@ -86,6 +88,14 @@ flowchart TD
 
 [LangGraph](https://github.com/langchain-ai/langgraph) ile kuruldu, modeller [Ollama](https://ollama.com/) ile kendi bilgisayarında çalışır. Soru dışarı gitmez, API anahtarı gerekmez. [Kurmak için](#ajan-ekibini-dene).
 
+## Üzerine ekle
+
+- **Veriyi kullan.** Sütun adları İngilizce tek bir [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) ya da [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson), kurulum istemez.
+- **Siteyi değiştir.** Metin, renk ve tazelik sınırı için kısa tarifler var. Stil değişikliği ham veri indirmeden denenir.
+- **Yeni ülke ekle.** FEWS NET açlık verisi olan ülkelerde çalışır.
+
+Tarifler ve hangi dosyanın ne yaptığı [DEVELOPERS.md](DEVELOPERS.md) içinde (İngilizce). Katkı göndermek için [CONTRIBUTING.md](CONTRIBUTING.md), başlamak için [kolay işler](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 ## Hızlı başlangıç
 
 Hazır site `docs/` içinde. Python 3.12 ya da üstü yeter, paket, veri indirme ya da anahtar gerekmez:
@@ -98,7 +108,7 @@ python -X utf8 kod/birlestir/uret.py --ac
 
 Tarayıcı kendiliğinden açılır: http://localhost:8765/ (İngilizcesi http://localhost:8765/en/). Kapatmak için Ctrl+C. HTML dosyasına çift tıklamak yetmez, sayfa bir sunucudan açılmalıdır.
 
-Siteyi ham veriden yeniden üretmek için paketler ve yaklaşık 1 GB boş disk de gerekir. Adım adım: [kurulum](belgeler/4-kurulum.md).
+Siteyi ham veriden yeniden üretmek için paketler ve yaklaşık 1,2 GB boş disk de gerekir. Adım adım: [kurulum](belgeler/4-kurulum.md).
 
 ## Ajan ekibini dene
 
@@ -161,7 +171,7 @@ Sıradaki işler: [ROADMAP.md](ROADMAP.md) (İngilizce).
 
 ## Katkı
 
-Düzeltme, çeviri, kod ve yeni fikir göndermekte ya da bunun üstüne kendi sürümünü kurmakta serbestsin. Yolu [CONTRIBUTING.md](CONTRIBUTING.md) anlatıyor (İngilizce), [ilk iş için uygun konular](ROADMAP.md#good-first-tasks) da var. Issue ve PR'ı Türkçe de yazabilirsin. Bu yerlerden birini tanıyorsan ve haritada yanlış bir şey görüyorsan [bildirmen](../../issues/new/choose) çok işe yarar.
+Düzeltme, çeviri, kod ve yeni fikir gönderebilirsin. Yolu [CONTRIBUTING.md](CONTRIBUTING.md) anlatıyor (İngilizce). Issue ve PR'ı Türkçe de yazabilirsin. Bu yerlerden birini tanıyorsan ve haritada yanlış bir şey görüyorsan [bildirmen](../../issues/new/choose) çok işe yarar.
 
 ## Kaynaklar ve izinler
 

@@ -37,7 +37,8 @@
 
 <header class="ust">
   <p class="ad" data-m="baslik"></p>
-  <a class="dil" id="dil" href="{{oteki_yol}}" hreflang="{{oteki_dil}}" lang="{{oteki_dil}}">{{oteki_ad}}</a>
+  <nav class="ust-bag"><a href="https://github.com/FlyerFukas/blind-spot-map">GitHub</a>
+  <a class="dil" id="dil" href="{{oteki_yol}}" hreflang="{{oteki_dil}}" lang="{{oteki_dil}}">{{oteki_ad}}</a></nav>
 </header>
 
 <main>
@@ -109,7 +110,18 @@
       <ul class="notlar" id="notlar"></ul>
     </div>
   </section>
+
+  <section class="yapim" aria-labelledby="yapim-baslik">
+    <h2 id="yapim-baslik" data-m="yapim_baslik"></h2>
+    {{yapim}}
+    <p data-m="yapim_bag"></p>
+  </section>
 </main>
+
+<footer class="yapan">
+  <p data-m="yapan"></p>
+  <ul data-m="yapan_bag"></ul>
+</footer>
 
 <aside id="karne" aria-label="{{karne_ad}}" tabindex="-1" hidden></aside>
 <p id="ipucu" hidden></p>

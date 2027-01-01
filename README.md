@@ -44,6 +44,8 @@ More in Turkish: [limits](belgeler/6-sinirliliklar.txt), [known data problems](b
 
 ## How it works
 
+[BUILT_WITH.md](BUILT_WITH.md) lists the tools and methods behind the map and the agents, and where each one is in the code.
+
 ### From the sources to the map
 
 ```mermaid
@@ -86,6 +88,14 @@ flowchart TD
 
 It is built with [LangGraph](https://github.com/langchain-ai/langgraph) and runs on your own computer with [Ollama](https://ollama.com/). No question leaves your machine and no API key is needed. [Set it up](#try-the-agent-team).
 
+## Build on it
+
+- **Use the data.** One [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) or [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson) with English columns, nothing to install. [Columns and examples](DEVELOPERS.md#use-the-data-in-your-own-project)
+- **Change the site.** Text, colours and the freshness limit each have a short recipe. Styles can be tried without downloading the raw data. [Recipes](DEVELOPERS.md#change-the-text)
+- **Add a country.** It works for countries with FEWS NET hunger data. [Steps](DEVELOPERS.md#add-a-country)
+
+The code has Turkish names. [DEVELOPERS.md](DEVELOPERS.md) explains them in English and shows which file does what. To send something back, read [CONTRIBUTING.md](CONTRIBUTING.md) or pick a [good first issue](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 ## Quick start
 
 The finished site is in `docs/`. You need Python 3.12 or newer, but no packages, no data download and no keys:
@@ -101,7 +111,7 @@ On macOS and Linux you may have to type `python3`. Your browser opens the Turkis
 <details>
 <summary><b>Rebuild the site from the raw data</b></summary>
 
-You also need the packages and about 1 GB of disk:
+You also need the packages and about 1.2 GB of disk:
 
 ```
 python -m pip install -r requirements.txt
@@ -151,7 +161,7 @@ The model name is in `ajanlar/ayar.toml`. Without the database, data questions s
 
 ## What is where
 
-Folder, file and function names are in Turkish. [CONTRIBUTING.md](CONTRIBUTING.md#turkish-names) has a small glossary.
+Folder, file and function names are in Turkish. [DEVELOPERS.md](DEVELOPERS.md#turkish-names) has a small glossary.
 
 | Folder | What is inside |
 |---|---|
@@ -181,7 +191,7 @@ What comes next is in [ROADMAP.md](ROADMAP.md).
 
 ## Contributing
 
-Corrections, translations, code and new ideas are all welcome, and you are free to build your own version on top of this. Start with [CONTRIBUTING.md](CONTRIBUTING.md) or pick one of the [good first tasks](ROADMAP.md#good-first-tasks). If you know one of these places and the map looks wrong, a [data error report](../../issues/new/choose) helps a lot.
+Corrections, translations, code and new ideas are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). If you know one of these places and the map looks wrong, a [data error report](../../issues/new/choose) helps a lot.
 
 ## Sources and licences
 

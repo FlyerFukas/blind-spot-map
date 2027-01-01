@@ -84,6 +84,12 @@ def indir_html(m, dosyalar, kok, dil):
             (f'<ul>{bag(K.CSV_BEKLEYEN, "indir_bekleyen")}</ul><p class="kucuk">{t["indir_bekleyen_not"]}</p>' if tam else "") +
             f'<p class="kucuk">{t["indir_izin"]}</p><details><summary>{t["indir_sutun"]}</summary>{dl("ana")}{f"<p><b>{t["indir_bekleyen"]}</b></p>{dl("bekleyen")}" if tam else ""}</details>')
 
+def yapim_html(dil):
+    """"Nasıl yapıldı" bölümü: giriş cümlesi ve başlık başına ad, açıklama listesi."""
+    y = oku(K.SITE / "metin.toml")["yapim"]; e = lambda x: html.escape(x, quote=False)
+    return f'<p>{e(y["giris"][dil])}</p>\n    <div class="uc">' + "".join(
+        f'<div><h3>{e(b[dil])}</h3><dl>' + "".join(f'<dt>{e(x[dil]["ad"])}</dt><dd>{e(x[dil]["aciklama"])}</dd>' for x in b["madde"]) + "</dl></div>" for b in y["baslik"]) + "</div>"
+
 def sayfalar(surum, m, ayar, dosyalar, kaynaklar):
     """{dosya yolu: içerik}. Kalıptaki {{ad}} yerlerine değer, içi boş data-m="ad" öğelerine metin girer."""
     kalip = (K.SITE / "index.html").read_text(encoding="utf-8")
@@ -98,7 +104,7 @@ def sayfalar(surum, m, ayar, dosyalar, kaynaklar):
         js = m[dil] | dict(metin={a: doldur(v, {x: sabit[x] for x in ("gun", "varsayilan", "fark", "toplam", "kalan")} if a in ("taslak", "soru_not") else {}) for a, v in t.items() if not a.startswith(("s_", "indir_"))}); js.pop("sutun")
         js["metin"]["soru_not"] = doldur(js["metin"]["soru_not"], dict(n=len(liste))); js["metin"]["soru_baslik"] = doldur(t["soru_baslik"], sabit)
         d = dict(dil=dil, kok="../" if en else "", adres=ayar["adres"], dil_yolu="en/" if en else "", yerel="en_GB" if en else "tr_TR", oteki_dil=oteki, oteki_yol="../" if en else "en/", oteki_ad="Türkçe" if en else "English",
-                 metin=json.dumps(js, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"), sorular=soru_html(liste, veri_adi, dil, m[dil], m[dil]["ulke"]), indirmeler=indir_html(m[dil], dosyalar, "../" if en else "", dil),
+                 metin=json.dumps(js, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"), sorular=soru_html(liste, veri_adi, dil, m[dil], m[dil]["ulke"]), yapim=yapim_html(dil), indirmeler=indir_html(m[dil], dosyalar, "../" if en else "", dil),
                  **{a: html.escape(t[a]) for a in ("baslik", "aciklama", "gorsel_aciklama", "harita", "ulkeye_git", "karne_ad")}, taslak_eki=t["taslak_eki"] if ayar["taslak"] else "")
         s = re.sub(r'(data-m="(\w+)"[^>]*>)(?=</)', lambda x: x[1] + doldur(t[x[2]], ilk), kalip)
         s = re.sub(r"\{\{(\w+)\}\}", lambda x: d[x[1]], s)

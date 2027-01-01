@@ -9,10 +9,10 @@ What is open, in no strict order and without dates. If you want to take one, ope
 
 ## Open
 
-- **A sixth country.** South Sudan is the first candidate. Steps are in [CONTRIBUTING.md](CONTRIBUTING.md#add-a-country).
+- **A sixth country.** South Sudan is the first candidate. Steps are in [DEVELOPERS.md](DEVELOPERS.md#add-a-country).
 - **Automatic monthly update.** Download, compare with the previous month, build, and warn when something breaks. Today all of this is started by hand.
 - **Drought data further back.** The three-month drought values we hold start in December 2025, so we cannot compare with the year before.
-- **More water sources.** The map uses only WPdx. Any other source needs clear permission first, see [CONTRIBUTING.md](CONTRIBUTING.md#add-a-water-source).
+- **More water sources.** The map uses only WPdx. Any other source needs clear permission first, see [CONTRIBUTING.md](CONTRIBUTING.md#add-a-country-or-a-water-source).
 
 ## Good first tasks
 

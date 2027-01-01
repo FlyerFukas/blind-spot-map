@@ -41,15 +41,9 @@ They need no model. Tests that read the database are skipped if you have not bui
 
 ## Change the site
 
-Edit the files in `harita/`, never the ones in `docs/`. To see your change, download the three sources once and build. The first build also adds up the population of every area, which takes a few minutes per country and needs the internet:
+[DEVELOPERS.md](DEVELOPERS.md) shows where everything is and has a recipe for text, colours, the freshness limit, a new country and a new water source.
 
-```
-python -X utf8 kod/indir/indir.py wpdx fews_aclik ghs_pop
-python -X utf8 kod/birlestir/uret.py izinli
-python -X utf8 kod/birlestir/uret.py --ac
-```
-
-Your build goes to `yayin/izinli/`, which git ignores. Please leave `docs/` out of your pull request, the maintainer rebuilds it after merging.
+Edit the files in `harita/`, never the ones in `docs/`. Your build goes to `yayin/izinli/`, which git ignores. Please leave `docs/` out of your pull request, the maintainer rebuilds it after merging.
 
 ### When the numbers do not match
 
@@ -57,11 +51,7 @@ The build compares its counts with the ones measured on 30 December 2026 and sto
 
 ## Fix a translation or a sentence
 
-All page text is in `harita/metin.toml`, Turkish (`tr`) and English (`en`) side by side. Words in `{braces}` are filled in by the code, keep them. `izinli_tr` and `izinli_en`, where present, are the ones shown on the published page.
-
-The questions are different: the Turkish original is in `sorular/sorular.json`, the English in `harita/sorular_en.toml`. Numbers there are placeholders (`{1}`, `{2}`) taken from the Turkish text. If you change the Turkish, the build stops and tells you which `iz` value to write after you have checked the English.
-
-Please do not use long dashes, a test checks for them.
+The page text is in `harita/metin.toml`, Turkish and English side by side. How to change it and see the result: [Change the text](DEVELOPERS.md#change-the-text). Please do not use long dashes, a test checks for them.
 
 ## Report a data error
 
@@ -71,31 +61,11 @@ We do not correct source records by hand. If WPdx or FEWS NET has it wrong, the 
 
 Do not post names, phone numbers or other personal details of people at a water point.
 
-## Add a country
+## Add a country or a water source
 
-Only countries with FEWS NET hunger data can work. Please open an issue first, because some page text says "five countries".
+Please open an issue first. The steps are in [DEVELOPERS.md](DEVELOPERS.md#add-a-country).
 
-1. Add a block to `ayar/ulkeler.toml` (name, HDX name, two-letter code).
-2. Add the country to `ULKELER` in `kod/birlestir/kaynaklar.py`, and its name in both languages under `[ulke]` in `harita/metin.toml`.
-3. Download: `python -X utf8 kod/indir/indir.py wpdx fews_aclik XXX` with the three-letter code, and `ghs_pop` once without a code.
-4. Build. It stops because the totals changed. Check the new counts, then update `BEKLENEN`.
-5. Put the country name on the map: add the code with a longitude and latitude to `ETIKET` in `harita/harita.js`.
-6. Update the fixed counts in `test/test_yayin.py` (2589 areas, 772 in crisis), then run the tests on your own build.
-7. Check that the country fits the map view, and look for "five" and "beş" in `harita/metin.toml`. The maintainer remakes the sharing images.
-
-## Add a water source
-
-**Permission comes first.** If a licence sets conditions, or two pages state different ones, we publish only if we can meet the stricter one. If the owner refused, or has not answered yet, we do not publish, and we do not keep a downloader for it here either. Open an issue with the link to the licence before you write code. Until that is settled, do not put its data, counts or summaries in an issue, a pull request or a commit.
-
-After that:
-
-1. Describe the source in `ayar/kaynaklar.toml` and write its downloader in `kod/indir/kaynaklar.py` (add it to `TUM`). Do not save columns with personal information.
-2. Tell the map where the files are (`SU` in `kod/birlestir/kaynaklar.py`) and how to read place and date (`SUTUN` and `noktalar` in `kod/birlestir/karne.py`).
-3. Add its name and description under `[su.<name>]` in `harita/metin.toml`, and its name to `izinli` in `ayar/yayin.toml`.
-4. The published text says that only WPdx is used, so those sentences need to change too. We can do this part together.
-5. Add the owner and licence to `KAYNAKLAR.md`.
-
-What counts is the date someone looked at the water point, not the date a file was uploaded. If a source only has the second, say so.
+**For a water source, permission comes first.** If a licence sets conditions, or two pages state different ones, we publish only if we can meet the stricter one. If the owner refused, or has not answered yet, we do not publish, and we do not keep a downloader for it here either. Open an issue with the link to the licence before you write code. Until that is settled, do not put its data, counts or summaries in an issue, a pull request or a commit.
 
 ## Work on the agent team
 
@@ -115,33 +85,3 @@ What counts is the date someone looked at the water point, not the date a file w
 For anything large, open an issue first so you do not spend time on something that will not fit.
 
 By contributing you agree that your code is shared under [MIT](LICENSE) and your text under [CC BY-NC 4.0](LICENSE-CONTENT.md).
-
-## Turkish names
-
-The project started in Turkish and names in the code stayed that way. New code can follow the names around it. Plain English is fine in comments.
-
-| Turkish | English |
-|---|---|
-| `harita` | map |
-| `kod` | code |
-| `ajanlar`, `ekip` | agents, team |
-| `ayar` | settings |
-| `veri`, `ham`, `temiz` | data, raw, clean |
-| `belgeler` | documents |
-| `sorular` | questions |
-| `kaynak`, `kaynaklar` | source, sources |
-| `indir` | download |
-| `birlestir` | combine |
-| `uret` | build |
-| `yayin`, `izinli` | publication, "permitted" (the version we may publish) |
-| `ulke`, `il`, `ilce`, `bolge` | country, province, district, area |
-| `aclik`, `duzey`, `kriz` | hunger, phase, crisis |
-| `su`, `kuyu`, `nokta` | water, well, point |
-| `kayit` | record |
-| `taze`, `eski`, `cok_eski`, `yok`, `tarihsiz` | fresh, old, very old, none, undated |
-| `hal` | status |
-| `karne` | report card (what you see after clicking an area) |
-| `kunye` | download record: address, time, checksum, licence |
-| `sinir` | boundary, or limit |
-| `beklenen` | expected |
-| `metin`, `sayfa`, `paylasim` | text, page, sharing image |
