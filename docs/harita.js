@@ -131,7 +131,7 @@ async function haritaKur() {
   svg.addEventListener('click', e => { if (surukledi) return; const no = e.target.dataset.no; if (no) karneAc(no); else karneKapat() })
   svg.addEventListener('pointermove', e => { ipucu(e); if (e.pointerType === 'mouse') { const no = e.target.dataset?.no; H.ust[0].setAttribute('d', no ? yer[no].yol : ''); no && H.ust[0].setAttribute('transform', tasi(yer[no].u)) } })
   svg.addEventListener('pointerleave', () => { $('#ipucu').hidden = true; H.ust[0].setAttribute('d', '') })
-  let en = kap.clientWidth; new ResizeObserver(() => { if (kap.clientWidth !== en) { en = kap.clientWidth; yerlestir(); bak(false) } }).observe(kap)
+  let en = kap.clientWidth; new ResizeObserver(() => { if (kap.clientWidth !== en) { en = kap.clientWidth; yerlestir(); if (secili) bolgeyeGit(secili, false); else bak(false) } }).observe(kap)
 }
 const tasi = u => { const [x, y] = kayma(u); return `translate(${x} ${-y})` }
 function yerlestir() {
@@ -194,7 +194,7 @@ $('.ulkeler').innerHTML = `<button type="button" data-ulke="">${M.metin.hepsi}</
 $('.yillar').insertAdjacentHTML('beforeend', `<span class="secim">${Object.keys(ozet.sinirlar).map(y => `<button type="button" data-yil="${y}" aria-label="${t('yil_dugme', { n: +y })}">${y}</button>`).join('')}</span>`)
 $('.ulkeler').onclick = e => { const b = e.target.closest('button'); if (b) ulkeSec(b.dataset.ulke || null) }
 $('.yillar').onclick = e => { const b = e.target.closest('button'); if (!b) return; yil = +b.dataset.yil; hepsiniYaz(); takvimDiz(); if (secili) karneYaz() }
-function ulkeSec(u) { ulke = u; kadar = ILK; $('#ara').value = ''; kesifYaz(); adresYaz(); bak() }
+function ulkeSec(u) { const yeni = u !== ulke; ulke = u; kadar = ILK; $('#ara').value = ''; kesifYaz(); adresYaz(yeni); bak() }
 $('#gruplar').onclick = e => { const b = e.target.closest('button'); if (!b) return; grup = b.dataset.grup; suz = null; kadar = ILK; kesifYaz(b.dataset.grup) }
 $('#haller').onclick = e => { const b = e.target.closest('button'); if (!b) return; const h = b.dataset.hal; suz = suz === h ? null : h; kadar = ILK; kesifYaz(); $(`#haller [data-hal=${h}]`)?.focus() }
 $('#ara').oninput = () => { kadar = ILK; listeYaz() }
@@ -213,7 +213,7 @@ function kesifYaz(odakGrup) {
 function listeYaz() {
   const q = sade($('#ara').value.trim()), l = $('#liste')
   if (!ulke && !q && !suz) {   // ilk bakış: beş ülke yan yana
-    $('#liste-say').textContent = ''
+    $('#liste-say').textContent = t('liste_say', { n: topla(grup) })
     const enCok = Math.max(...Object.keys(ozet.ulkeler).map(u => topla(grup, null, u)))
     l.innerHTML = `<ul class="ulke-liste">${Object.keys(ozet.ulkeler).map(u => {
       const n = topla(grup, null, u), son = HEPSI.filter(b => b.ulke === u && b.grup === grup).map(b => b.gun).sort().at(-1)
@@ -250,7 +250,12 @@ $('#kaynak-liste').innerHTML = `<dt>${M.metin.k_aclik}: <a href="https://fews.ne
 
 /* Adres: #<bölge kodu>&yil=5&ulke=KEN. Eski bağlantılar da çalışır, öteki dilin bağlantısı aynı yeri açar. */
 const oteki = $('#dil').getAttribute('href')
-function adresYaz() { const a = [secili || '', yil !== ozet.varsayilan && `yil=${yil}`, ulke && `ulke=${ulke}`].filter((x, i) => x || !i).join('&'); history.replaceState(null, '', a ? '#' + a : location.pathname + location.search); $('#dil').href = oteki + (a ? '#' + a : '') }
+/* ekle: ülke seçimi ve karne açma geçmişe yazılır, geri tuşu onları geri alır. Ötekiler (yıl) bulunulan adımı günceller. */
+function adresYaz(ekle, durum = null) {
+  const a = [secili || '', yil !== ozet.varsayilan && `yil=${yil}`, ulke && `ulke=${ulke}`].filter((x, i) => x || !i).join('&'), yer = a ? '#' + a : location.pathname + location.search
+  if (ekle) { history.scrollRestoration = 'manual'; history.pushState(durum, '', yer); history.scrollRestoration = 'auto' } else history.replaceState(history.state, '', yer)   // manual: geri gelince sayfa zıplamaz
+  $('#dil').href = oteki + (a ? '#' + a : '')
+}
 function adresOku() {
   const [no, ...d] = decodeURIComponent(location.hash.slice(1)).split('&'), p = new URLSearchParams((no.includes('=') ? [no, ...d] : d).join('&'))
   yil = ozet.sinirlar[p.get('yil')] ? +p.get('yil') : ozet.varsayilan; ulke = ozet.ulkeler[p.get('ulke')] ? p.get('ulke') : null
@@ -260,17 +265,18 @@ function adresOku() {
 /* ---------- Karne ---------- */
 // Nüfus: yuvarlama ve cümleler ortak (hesap.js, metin.toml). Veri gelmemişse satır hiç çıkmaz. Yaşayan ile aç olan karıştırılmaz.
 const nufusYaz = k => { const n = k.nufus; return !ozet.nufus ? '' : `<p class="nufus"><b>${n == null ? t('n_yok') : n === 0 ? t('n_sifir') : n < 100 ? t('n_az') : t('n_kisi', { n: yuvarla(n, dil) })}</b> ${n ? t('n_degil') : ''} ${k.nufus_guvensiz ? t('n_guvensiz') : ''} <span class="k">${n == null ? '' : t('n_kaynak')}</span></p>` }
-function karneAc(no, odak = true) {
-  if ($('#karne').hidden) donus = document.activeElement
+function karneAc(no, odak = true, gecmis = true) {
+  const ilkKez = $('#karne').hidden; if (ilkKez) donus = document.activeElement
   secili = no; vurgula(no, 1); $('#ipucu').hidden = true; $$('.dolu .secili').forEach(e => e.classList.remove('secili')); noktalar.get(no)?.classList.add('secili')
-  karneYaz(); const a = $('#karne'); a.hidden = false; a.scrollTop = 0; if (odak) a.focus({ preventScroll: true }); adresYaz()
+  karneYaz(); const a = $('#karne'); a.hidden = false; a.scrollTop = 0; document.body.classList.add('karneli'); if (odak) a.focus({ preventScroll: true }); adresYaz(gecmis && ilkKez, { karne: 1 })
 }
 function karneYaz() {
   const k = karneler[secili], kriz = k.aclik.duzey >= KRIZ, h = halBul(k), S = M.su, w = k.su.wpdx
   const bas = M.metin[kriz ? (h === 'taze' ? 'h_kriz_taze' : 'h_kor') : (h === 'taze' ? 'h_alti_taze' : 'h_alti')]
   const satir = ([ad, s]) => `<tr><th scope="row">${S[ad]?.ad || ad}</th><td>${s.kayit ? sayi(s.kayit) : M.metin.t_yok}</td><td>${s.kayit ? (s.en_yeni ? gun(s.en_yeni) : M.metin.t_tarihsiz) : ''}</td></tr>`
+  $('#karne').setAttribute('aria-labelledby', 'karne-ad')
   $('#karne').innerHTML = `<button type="button" class="kapat" aria-label="${M.metin.karne_kapat}">×</button>
-    <h2>${kacis(k.ad)}</h2><p class="yer">${kacis([k.ust, M.ulke[k.ulke]].filter(Boolean).join(', '))}</p>${k.kusak ? `<p class="kusak">${t('karne_kusak', { ad: kacis(k.kusak) })}</p>` : ''}
+    <h2 id="karne-ad">${kacis(k.ad)}</h2><p class="yer">${kacis([k.ust, M.ulke[k.ulke]].filter(Boolean).join(', '))}</p>${k.kusak ? `<p class="kusak">${t('karne_kusak', { ad: kacis(k.kusak) })}</p>` : ''}
     <div class="hukum">${isaret(h)}<p><b>${bas}</b><br>${t('b_wpdx', { hal: t('hal_' + h) })}</p></div>
     ${nufusYaz(k)}
     <h3>${M.metin.duzey_baslik}</h3>
@@ -285,13 +291,32 @@ function karneYaz() {
   $('#karne .kapat').onclick = karneKapat
   $('#karne .goster').onclick = () => { const no = secili; if (dar.matches) karneKapat(); $('#harita-kap').scrollIntoView({ behavior: sakin ? 'instant' : 'smooth', block: 'center' }); if (H) { vurgula(no, 1); bolgeyeGit(no) } else { ilkBolge = no } }
 }
-let ilkBolge = null
+let ilkBolge = null, kapaniyor = false
+function karneGizle() {
+  vurgula(null, 0); $$('.dolu .secili').forEach(e => e.classList.remove('secili')); secili = null; $('#karne').hidden = true; document.body.classList.remove('karneli')
+  const d = donus?.isConnected ? donus : donus?.dataset?.no && $(`#liste [data-no="${donus.dataset.no}"]`); if (d && d !== document.body) d.focus({ preventScroll: true }); donus = null
+}
 function karneKapat() {
   if ($('#karne').hidden) return
-  vurgula(secili, 0); noktalar.get(secili)?.classList.remove('secili'); secili = null; $('#karne').hidden = true; adresYaz()
-  if (donus?.isConnected) donus.focus({ preventScroll: true })
+  karneGizle(); if (history.state?.karne) { kapaniyor = true; history.back() } else adresYaz()   // karne için eklenen adım geri alınır, geçmişte boş adım kalmaz
 }
-addEventListener('keydown', e => e.key === 'Escape' && karneKapat())
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#menu').open) { $('#menu').open = false; $('#menu summary').focus() } else karneKapat() })
+
+/* Bölümlere atlama: adres bölge ve ülkeyi taşıdığı için # ile değil, kaydırarak. Odak da oraya gider, klavyeyle oradan sürer. */
+function atla(id) {
+  const e = document.getElementById(id), b = e.matches('h1') ? e : e.querySelector('h2')
+  if (id === 'manset') scrollTo({ top: 0 }); else e.scrollIntoView()
+  b.tabIndex = -1; b.focus({ preventScroll: true })
+}
+for (const a of $$('#menu a, .basa')) a.onclick = e => { e.preventDefault(); $('#menu').open = false; atla(a.hash.slice(1)) }
+addEventListener('click', e => { if (!$('#menu').contains(e.target)) $('#menu').open = false })
+/* Site adı: aynı dilin açılışı, bütün seçimler sıfır. Yeni sekmede açma çalışmaya devam eder. */
+$('#ana').onclick = e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return
+  e.preventDefault(); const degisti = !!(location.hash || suz || grup !== 'k')
+  donus = null; karneGizle(); ulke = suz = null; grup = 'k'; yil = ozet.varsayilan; kadar = ILK; $('#ara').value = ''
+  if (degisti) adresYaz(true); hepsiniYaz(); takvimDiz(); bak(false); scrollTo({ top: 0 })
+}
 
 /* Fareyle üzerine gelince ad ve tarih */
 function ipucu(e) {
@@ -304,11 +329,16 @@ grafik.addEventListener('pointermove', ipucu); grafik.addEventListener('pointerl
 grafik.addEventListener('click', e => { const no = e.target.dataset?.no; if (no) karneAc(no) })
 
 /* ---------- Başla ---------- */
-const ilk = adresOku(); sayim = say(karneler, sinirlar()); secili = ilk
+const capa = document.getElementById(location.hash.slice(1)), ilk = adresOku(); sayim = say(karneler, sinirlar()); secili = ilk
 takvimKur(); hepsiniYaz(); takvimDiz()
-if (ilk) karneAc(ilk, false)
+if (ilk) karneAc(ilk, false, false); else if (capa?.closest('main')) capa.scrollIntoView()
 // 1,8 MB'lık sınır dosyası, harita ekrana yaklaşınca iner
 const basla = () => haritaKur().then(() => { if (ilkBolge) { vurgula(ilkBolge, 1); bolgeyeGit(ilkBolge) } document.documentElement.dataset.hazir = '1' })
 if (ilk || ulke) basla(); else new IntersectionObserver((g, o) => { if (g[0].isIntersecting) { o.disconnect(); basla() } }, { rootMargin: '900px' }).observe($('#kesif'))
 dar.addEventListener('change', () => { takvimDiz(); if (H) { yerlestir(); bak(false) } })
-addEventListener('hashchange', () => { const no = adresOku(); hepsiniYaz(); takvimDiz(); bak(); if (no) { karneAc(no); bolgeyeGit(no) } else karneKapat() })
+addEventListener('popstate', () => {
+  history.scrollRestoration = 'auto'
+  if (kapaniyor) { kapaniyor = false; return adresYaz() }   // karne açıkken değişen yıl ve ülke korunur
+  const eski = ulke, no = secili = adresOku(); if (ulke !== eski) { kadar = ILK; $('#ara').value = '' }
+  hepsiniYaz(); takvimDiz(); if (no) { karneAc(no, true, false); bolgeyeGit(no) } else { if (!$('#karne').hidden) karneGizle(); bak() }
+})

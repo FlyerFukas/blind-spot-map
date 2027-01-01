@@ -36,9 +36,16 @@
 </defs></svg>
 
 <header class="ust">
-  <p class="ad" data-m="baslik"></p>
-  <nav class="ust-bag"><a href="https://github.com/FlyerFukas/blind-spot-map">GitHub</a>
-  <a class="dil" id="dil" href="{{oteki_yol}}" hreflang="{{oteki_dil}}" lang="{{oteki_dil}}">{{oteki_ad}}</a></nav>
+  <a class="ad" id="ana" href="./" data-m="baslik"></a>
+  <div class="ust-bag">
+  <details class="menu" id="menu"><summary data-m="menu"></summary><nav aria-label="{{baslik}}"><ul>
+    <li><a href="#kesif" data-m="m_kesif"></a></li>
+    <li><a href="#sorular" data-m="m_sorular"></a></li>
+    <li><a href="#indir" data-m="indir_baslik"></a></li>
+    <li><a href="#yapim" data-m="yapim_baslik"></a></li>
+  </ul></nav></details>
+  <a href="https://github.com/FlyerFukas/blind-spot-map">GitHub</a>
+  <a class="dil" id="dil" href="{{oteki_yol}}" hreflang="{{oteki_dil}}" lang="{{oteki_dil}}">{{oteki_ad}}</a></div>
 </header>
 
 <main>
@@ -85,7 +92,7 @@
     </div>
   </section>
 
-  <section class="sorular" aria-labelledby="soru-baslik">
+  <section class="sorular" id="sorular" aria-labelledby="soru-baslik">
     <div>
       <h2 id="soru-baslik" data-m="soru_baslik"></h2>
       <p class="kucuk" data-m="soru_not"></p>
@@ -96,7 +103,7 @@
   </section>
 
   <section class="kaynaklar" aria-labelledby="kaynak-baslik">
-    <div class="indir">
+    <div class="indir" id="indir">
       <h2 data-m="indir_baslik"></h2>
       <p class="kucuk" data-m="indir_not"></p>
       {{indirmeler}}
@@ -111,7 +118,7 @@
     </div>
   </section>
 
-  <section class="yapim" aria-labelledby="yapim-baslik">
+  <section class="yapim" id="yapim" aria-labelledby="yapim-baslik">
     <h2 id="yapim-baslik" data-m="yapim_baslik"></h2>
     {{yapim}}
     <p data-m="yapim_bag"></p>
@@ -121,9 +128,10 @@
 <footer class="yapan">
   <p data-m="yapan"></p>
   <ul data-m="yapan_bag"></ul>
+  <a class="basa" href="#manset" data-m="basa"></a>
 </footer>
 
-<aside id="karne" aria-label="{{karne_ad}}" tabindex="-1" hidden></aside>
+<aside id="karne" role="dialog" aria-label="{{karne_ad}}" tabindex="-1" hidden></aside>
 <p id="ipucu" hidden></p>
 <noscript><p class="hata" data-m="js_yok"></p></noscript>
 </body>

@@ -9,7 +9,7 @@
   --kagit:#fff; --zemin:#edf2f5; --murekkep:#13242f; --soluk:#4c5d68; --cizgi:#c9d4da;
   --mavi:#0a69a6; --mavi-acik:#d3e8f4;
   --eski:#8f2a0c; --cok-eski:#d1562b; --yok:#8f2a0c;
-  --alti:#cfd9de; --kriz:#fbd9c6; --acil:#efa684;
+  --alti:#cfd9de; --kriz:#fbd9c6; --acil:#e9956c;
   --kose:6px;
 }
 *{box-sizing:border-box}
@@ -36,12 +36,26 @@ small{font-size:inherit}
 /* İşaretler */
 .m-taze{fill:var(--mavi)} .m-hale{fill:none;stroke:var(--mavi);stroke-width:1.3}
 .m-eski{fill:var(--eski)} .m-cok_eski{fill:var(--cok-eski)}
+/* Haritada dolu nokta renkli zemine oturur: beyaz kenar onu zeminden ayırır. */
+.m-eski,.m-cok_eski{stroke:var(--kenar,none);stroke-width:1.1}
+#harita .dolu{--kenar:#fff}
 .m-yok{fill:var(--kagit);stroke:var(--yok);stroke-width:1.5} .m-orta{fill:var(--yok)}
 .im{width:19px;height:19px;flex:none;overflow:visible}
 
 .ust{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
-.ust .ad{font-weight:700;font-size:1.125rem}
-.ust-bag{display:flex;margin-right:-10px}
+.ust{flex-wrap:wrap;position:relative;z-index:4}
+.ust .ad{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.125rem;color:inherit;text-decoration:none}
+.ust .ad:hover{text-decoration:underline;color:var(--mavi)}
+/* Bölümlere atlama: tek kelime olarak durur, açılınca alta liste iner. */
+.menu{border:0;position:relative}
+.menu summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;color:var(--mavi);list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.menu ul{position:absolute;right:0;top:100%;width:max-content;padding:6px;background:var(--kagit);border-radius:var(--kose);box-shadow:0 0 0 1px var(--cizgi),0 8px 28px rgb(19 36 47/.18)}
+.menu li a{display:flex;width:100%}
+.menu li a:hover{background:var(--mavi-acik)}
+.ust-bag{display:flex;margin-inline:-10px}
 .ust-bag a,.yapan a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
 
 .yapim{padding-block:52px 30px}
@@ -52,6 +66,7 @@ small{font-size:inherit}
 .yapim>p:last-child a{display:inline-flex;align-items:center;min-height:44px}
 .yapan{border-top:1px solid var(--cizgi)}
 .yapan{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px;padding-block:22px 28px}
+.yapan .basa{margin-inline:-10px}
 .yapan ul{display:flex;flex-wrap:wrap;gap:0 12px;margin-inline:-10px}
 
 /* Takvim */
@@ -62,7 +77,11 @@ small{font-size:inherit}
 .secim button{min-width:46px;min-height:44px;padding:0 13px;border:0;background:none;border-radius:var(--kose)}
 .secim button:not([aria-pressed=true]):hover{background:var(--mavi-acik)}
 .secim [aria-pressed=true]{background:var(--murekkep);color:#fff}
+/* Yer baştan ayrılır, grafik ve düğmeler gelince altındaki yazı zıplamaz. */
+.yillar{min-height:44px}
 #grafik{position:relative;min-height:424px}
+@media (max-width:460px){.yillar{min-height:76px}}
+@media (max-width:899px){#grafik{min-height:760px}}
 #grafik svg{display:block;overflow:visible}
 .yazilar p{position:absolute;line-height:1.3;font-size:1.125rem}
 .yazilar b{font-size:1.375rem;font-weight:750}
@@ -168,7 +187,7 @@ th,td{padding:7px 14px 7px 0;text-align:left;font-weight:400;border-bottom:1px s
 .kaynaklar h2{font-size:1.5625rem;margin-bottom:12px}
 .genis{grid-column:1/-1}
 .notlar{columns:2;column-gap:64px} .notlar li{break-inside:avoid;margin-bottom:12px;max-width:66ch}
-.kaynaklar :is(dt,dd) a,.sorular details a{display:inline-block;padding-block:5px;margin-block:-3px}
+.kaynaklar :is(dt,dd,p) a,.sorular details a{display:inline-block;padding-block:5px;margin-block:-3px}
 .kaynaklar dt{font-weight:700;margin-top:12px} .kaynaklar dd{max-width:66ch} .onay{margin-top:12px}
 .indir ul{margin:14px 0} .indir li{margin-bottom:8px}
 .indir li a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:var(--kose);background:var(--kagit);font-weight:650}
@@ -194,9 +213,13 @@ code{font:600 0.9375rem/1.4 Consolas,ui-monospace,monospace}
 .goster{margin-top:20px;min-height:46px;width:100%;border:0;border-radius:var(--kose);background:var(--murekkep);color:#fff}
 #ipucu{position:fixed;z-index:6;max-width:250px;padding:8px 11px;border-radius:var(--kose);background:var(--murekkep);color:#fff;font-size:0.9375rem;line-height:1.35;pointer-events:none}
 
+/* Geniş ekranda karne açılınca harita daralır, liste karnenin altında kalmaz. */
+@media (min-width:760px){.karneli .ust{padding-right:444px} .karneli .yillar{margin-right:calc(440px - max(24px,(100vw - 1312px)/2))}}   /* menü, dil ve yıl düğmeleri de karnenin yanında kalır */
+@media (min-width:1240px){.karneli .ikili{margin-right:calc(440px - max(24px,(100vw - 1312px)/2))}}
 @media (max-width:1080px){.ikili{grid-template-columns:1fr}.liste-kap{height:auto}#liste{overflow:visible}}
 @media (max-width:759px){
   .ust,.yapan,main>section{padding-inline:16px}
+  .menu{position:static} .menu ul{right:16px;max-width:calc(100vw - 32px)}
   .takvim{padding-top:6px;padding-bottom:40px}
   .altyazi{font-size:1.0625rem;margin-top:10px}
   .yillar{justify-content:space-between;margin:14px 0 10px}

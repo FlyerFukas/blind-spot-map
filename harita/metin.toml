@@ -498,6 +498,18 @@ en = "How it was built"
 [metin.yapim_bag]
 tr = """<a href="https://github.com/FlyerFukas/blind-spot-map/blob/main/BUILT_WITH.md">Ayrıntılı liste GitHub'da (İngilizce)</a>"""
 en = '<a href="https://github.com/FlyerFukas/blind-spot-map/blob/main/BUILT_WITH.md">Full list on GitHub</a>'
+[metin.menu]
+tr = "Menü"
+en = "Menu"
+[metin.m_kesif]
+tr = "Harita ve bölge listesi"
+en = "Map and list of areas"
+[metin.m_sorular]
+tr = "Sorular"
+en = "Questions"
+[metin.basa]
+tr = "Başa dön"
+en = "Back to top"
 [metin.yapan]
 tr = "Yapan: <b>Furkan Akduman</b>"
 en = "Made by <b>Furkan Akduman</b>"
