@@ -20,10 +20,10 @@ COLUMNS: blind-spot-regions.csv, blind-spot-regions.geojson
   wpdx_latest_record: Date of the latest WPdx record. Empty if there is none.
   wpdx_organisations: Number of reporting organisations, by the names given in WPdx.
   wpdx_status_3y: Status with the 3-year limit: fresh, old (3-5 years), very_old (over 5 years), no_record, undated.
-  population_estimate: Estimated number of people living in the area (GHS-POP R2023A). Given as an unrounded whole number, which does not mean it is exact: the page rounds it. Not the number of people who are hungry or lack water. Empty means not known, 0 means the estimate shows no one there.
+  population_estimate: Estimated number of people living in the area (GHS-POP R2023A). Given as an unrounded whole number, but it is still an estimate; the page shows it rounded. Not the number of people who are hungry or lack water. Empty means not known, 0 means the estimate shows no one there.
   population_year: Year of the population estimate. A projection, not a count.
   population_unreliable: true if the area is smaller than 25 square kilometres, mostly towns: the population estimate is not reliable.
-  data_date: The day ages are counted back from.
+  data_date: The age of each record is counted back from this day.
   source: Source credit.
 
 
@@ -49,8 +49,8 @@ SÜTUNLAR: blind-spot-regions.csv, blind-spot-regions.geojson
   wpdx_latest_record: En yeni WPdx kaydının tarihi. Kayıt yoksa boş.
   wpdx_organisations: Kaydı bildiren kurum sayısı, WPdx'te yazan adlara göre.
   wpdx_status_3y: Kaydın hali, 3 yıl sınırıyla: fresh (taze), old (3-5 yıl), very_old (5 yıldan eski), no_record (kayıt yok), undated (tarihsiz).
-  population_estimate: Bölgede yaşayan kişi sayısı, tahmin (GHS-POP R2023A). Tam sayıdır, yuvarlanmadı: bu, kişi kişi doğru olduğu anlamına gelmez, sayfada yuvarlanır. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise tahminde yaşayan görünmüyor.
+  population_estimate: Bölgede yaşayan kişi sayısı, tahmin (GHS-POP R2023A). Dosyada yuvarlanmamış tam sayı olarak yer alır, ancak bir tahmindir; sayfada yuvarlanarak gösterilir. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise tahminde yaşayan görünmüyor.
   population_year: Nüfus tahmininin yılı. Gözlem değil, ileriye dönük hesap.
   population_unreliable: true ise bölge 25 kilometrekareden küçük, çoğu kasaba: nüfus tahmini güvenilir değildir.
-  data_date: Yaşların hesaplandığı gün.
+  data_date: Kayıtların yaşı bu tarihe göre hesaplandı.
   source: Kaynak yazısı.

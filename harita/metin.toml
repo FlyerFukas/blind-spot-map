@@ -182,7 +182,7 @@ tr = "Krizin altında, su noktası kaydı taze"
 en = "Below crisis, water point record fresh"
 [metin.h_alti]
 tr = "Krizin altında, taze su noktası kaydı yok"
-en = "Below crisis, no fresh water point record"
+en = "Below crisis, no water point record that counts as fresh"
 [metin.b_tek]
 surum = "tam"
 tr = "Bu ülkede yalnız WPdx'e bakıldı: {hal}"
@@ -233,7 +233,7 @@ en = "Famine"
 tr = "{ay} gözlemi. Kaynak: FEWS NET."
 en = "{ay} assessment of current conditions. Source: FEWS NET."
 [metin.yardim]
-tr = "<b>Yardım hesaba katılmış düzey.</b> Dağıtılan yardım olmasa kaç olacağını dosya söylemiyor, öteki bölgelerin düzeyiyle doğrudan kıyaslanmaz."
+tr = "<b>Yardım hesaba katılmış düzey.</b> Dağıtılan yardım olmasaydı düzeyin kaç olacağı dosyada yazmıyor. Bu nedenle öteki bölgelerin düzeyiyle doğrudan karşılaştırılamaz."
 en = "<b>This phase takes food aid into account.</b> The file does not say what it would be without the aid, so it cannot be compared directly with other areas."
 [metin.su_baslik]
 tr = "Su noktası kayıtları"
@@ -279,7 +279,7 @@ en = "Hunger is at crisis level in {kriz} areas. None has a WPdx water record fr
 tr = "Açlığın krizde olduğu {kriz} bölgenin {n} tanesinde {son_yil}dan WPdx su kaydı var."
 en = "Hunger is at crisis level in {kriz} areas. Only {n} have a WPdx water record from the {son_yil}."
 [metin.altyazi]
-tr = "Her nokta bir bölge. Nokta, bölgenin en yeni su noktası kaydının yılında duruyor. Kayıtlar WPdx'ten geliyor: kurumların su kayıtlarını topladığı ortak arşiv."
+tr = "Her nokta bir bölgeyi gösterir ve o bölgenin en yeni su noktası kaydının yılında durur. Kayıtlar, kurumların su noktası kayıtlarını bir araya getirdiği ortak veritabanı WPdx'ten alındı."
 en = "Each dot is one area, placed at the year of its latest water point record. The records come from WPdx, where organisations pool them."
 [metin.grafik]
 tr = "Krizdeki bölgeler, en yeni su kaydının yılına göre"
@@ -302,7 +302,7 @@ en = "The {son_yil}: <b>{n} areas</b>"
 en_1 = "The {son_yil}: <b>{n} area</b>"
 [metin.yil_soru]
 tr = "Kaç yıla kadar taze sayalım?"
-en = "How many years count as fresh?"
+en = "For how many years does a record count as fresh?"
 [metin.tablo_ac]
 tr = "Bu sayıları tablo olarak göster"
 en = "Show these figures as a table"
@@ -410,7 +410,7 @@ en = "phase {n}"
 tr = "Haritada göster"
 en = "Show on the map"
 [metin.a_nufus]
-tr = "Kriz düzeyindeki bölgelerde yaklaşık {n} kişi yaşıyor: {nufus_yil} tahmini (GHS-POP, Avrupa Komisyonu JRC). Bu, oralarda yaşayan herkestir, aç kişi sayısı değildir."
+tr = "Kriz düzeyindeki bölgelerde yaklaşık {n} kişi yaşıyor ({nufus_yil} tahmini, GHS-POP, Avrupa Komisyonu JRC). Bu sayı oralarda yaşayan herkesi kapsar, aç kişi sayısı değildir."
 en = "About {n} people live in the areas at crisis level: {nufus_yil} estimate (GHS-POP, European Commission JRC). This counts everyone living there, not the number of hungry people."
 [metin.k_nufus]
 tr = "Nüfus"
@@ -473,8 +473,8 @@ en = "How severe hunger is in an area, according to the phases assigned by FEWS 
 tr = '''O bölge için WPdx'e girilmiş en yeni su noktası kaydının tarihini.'''
 en = "The date of the latest water point record in WPdx for that area."
 [metin.soyler_3]
-tr = "Açlığın krizde olduğu, su kaydının ise eski ya da eksik kaldığı yerleri. Bu bölgelere kör nokta diyoruz."
-en = "Where hunger is in crisis while water records are old or missing. We call these areas blind spots."
+tr = "Açlığın krizde olduğu, WPdx'teki su kaydının ise eski ya da eksik kaldığı yerleri. Bu bölgelere kör nokta diyoruz."
+en = "Where hunger is at crisis level and the water records in WPdx are old or missing. We call these areas blind spots."
 [metin.soylemez]
 tr = "Söylemez"
 en = "It cannot tell you"
@@ -556,8 +556,8 @@ en = "In some areas ({yardim_yer}) the hunger phase takes food aid into account.
 tr = "Açlık ölçeğinde 5. düzeyin adı Kıtlık'tır. Bu ad FEWS NET'in ölçeğinden gelir; harita kıtlık ilan etmez. {kitlik}"
 en = "Phase 5 on the hunger scale is called Famine. The name comes from the FEWS NET scale; this map does not declare famine. {kitlik}"
 [[not]]
-tr = "Haritada yalnız incelenen beş ülke yer alır. Nijerya gerçekte daha batıdadır, yer kazanmak için ötekilere yaklaştırıldı. Haritadaki sınırlar bir görüş bildirmez."
-en = "The map shows only the five countries covered. Nigeria lies further west and has been moved closer to the others to save space. The boundaries on this map do not express any opinion."
+tr = "Haritada yalnız incelenen beş ülke yer alır. Nijerya gerçekte daha batıdadır, yer kazanmak için ötekilere yaklaştırıldı. Haritadaki sınırlar, ülkelerin ya da bölgelerin hukuki durumu hakkında bir görüş bildirmez."
+en = "The map covers only five countries. Nigeria lies further west and has been moved closer to the others to save space. The boundaries on this map do not express any opinion on the legal status of a country or area."
 
 [metin.kitlik_yok]
 tr = "Şu an haritada bu düzeyde bölge yok."
@@ -642,8 +642,8 @@ en = "Status with the 3-year limit: fresh, old (3-5 years), very_old (over 5 yea
 [[sutun]]
 dosya = "ana"
 ad = "population_estimate"
-tr = "Bölgede yaşayan kişi sayısı, tahmin (GHS-POP R2023A). Tam sayıdır, yuvarlanmadı: bu, kişi kişi doğru olduğu anlamına gelmez, sayfada yuvarlanır. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise tahminde yaşayan görünmüyor."
-en = "Estimated number of people living in the area (GHS-POP R2023A). Given as an unrounded whole number, which does not mean it is exact: the page rounds it. Not the number of people who are hungry or lack water. Empty means not known, 0 means the estimate shows no one there."
+tr = "Bölgede yaşayan kişi sayısı, tahmin (GHS-POP R2023A). Dosyada yuvarlanmamış tam sayı olarak yer alır, ancak bir tahmindir; sayfada yuvarlanarak gösterilir. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise tahminde yaşayan görünmüyor."
+en = "Estimated number of people living in the area (GHS-POP R2023A). Given as an unrounded whole number, but it is still an estimate; the page shows it rounded. Not the number of people who are hungry or lack water. Empty means not known, 0 means the estimate shows no one there."
 [[sutun]]
 dosya = "ana"
 ad = "population_year"
@@ -657,8 +657,8 @@ en = "true if the area is smaller than 25 square kilometres, mostly towns: the p
 [[sutun]]
 dosya = "ana"
 ad = "data_date"
-tr = "Yaşların hesaplandığı gün."
-en = "The day ages are counted back from."
+tr = "Kayıtların yaşı bu tarihe göre hesaplandı."
+en = "The age of each record is counted back from this day."
 [[sutun]]
 dosya = "ana"
 ad = "source"
@@ -667,8 +667,8 @@ en = "Source credit."
 
 # "Nasıl yapıldı" bölümü (ilk hali raporlar/vitrin/site-yapim.toml, giriş cümlesi burada yeniden yazıldı, uzun hali BUILT_WITH.md). "Deneysel" notu başlıktan çıkarılmaz.
 [yapim.giris]
-tr = "Haritada yapay zeka modeli kullanılmadı. Ajanlar haritadan ayrı bir denemedir; yöntemlerinin bir kısmını IBM'in Coursera'daki ajan kursunda öğrendik."
-en = "The map uses no AI model. The agents are an experiment kept separate from it; we learned some of their methods in IBM's agent course on Coursera."
+tr = "Haritada yapay zeka modeli kullanılmadı. Veriyle ilgili soruları cevaplamaya çalışan yapay zeka ajanları haritadan ayrı bir denemedir; yöntemlerinin bir kısmını IBM'in Coursera'daki ajan kursunda öğrendik."
+en = "The map uses no AI model. The AI agents, which try to answer questions about the data, are an experiment kept separate from the map. We learned some of their methods in IBM's agent course on Coursera."
 
 [[yapim.baslik]]
 tr = "Kurstan öğrendiklerimiz"
@@ -704,15 +704,15 @@ en = { ad = "Population grid", aciklama = "Adds up population estimates from sma
 
 [[yapim.baslik.madde]]
 tr = { ad = "Veri künyesi", aciklama = "Her ham dosyanın adresini, iznini ve tarihini yazar." }
-en = { ad = "Download records", aciklama = "Note the address, licence and date of every raw file." }
+en = { ad = "Source log", aciklama = "Records the address, licence and date of every raw file." }
 
 [[yapim.baslik.madde]]
 tr = { ad = "PostGIS veritabanı", aciklama = "İsteyen kendi bilgisayarında kurar, harita için gerekmez." }
 en = { ad = "PostGIS database", aciklama = "Optional, on your own computer. The map does not need it." }
 
 [[yapim.baslik.madde]]
-tr = { ad = "Sayı denetimi", aciklama = "Ajanın yazdığı her sayıyı kod, sorgu sonucunda arar." }
-en = { ad = "Number check", aciklama = "Code looks for every number an agent writes in the query results." }
+tr = { ad = "Sayı denetimi", aciklama = "Kod, ajanın yazdığı her sayıyı sorgu sonucunda arar." }
+en = { ad = "Number check", aciklama = "For every number an agent writes, code looks for a match in the query results." }
 
 [[yapim.baslik.madde]]
 tr = { ad = "Yalnız okuma izni", aciklama = "Ajan veritabanını okur, hiçbir şeyi değiştiremez." }
@@ -728,7 +728,7 @@ en = { ad = "Data checker", aciklama = "Checks how old and incomplete the data i
 
 [[yapim.baslik.madde]]
 tr = { ad = "SQL ajanı", aciklama = "Sorguyu model yazar, kod denetler ve çalıştırır." }
-en = { ad = "SQL agent", aciklama = "The model writes the query, code checks and runs it." }
+en = { ad = "SQL agent", aciklama = "The model writes the query; code checks it and runs it." }
 
 [[yapim.baslik.madde]]
 tr = { ad = "Belge ajanı", aciklama = "Cevabı içeren cümleyi bulur ve kaynağıyla aynen aktarır." }

@@ -161,7 +161,7 @@ const crisis = areas.features.filter(a => a.properties.hunger_phase >= 3)
 | `wpdx_status_3y` | `fresh`, `old` (3 to 5 years), `very_old`, `no_record` or `undated` |
 | `population_estimate`, `population_year` | People living there, an estimate. Not the number of hungry people |
 | `population_unreliable` | `true` if the area is smaller than 25 square kilometres |
-| `data_date` | The day ages are counted back from |
+| `data_date` | The age of each record is counted back from this day |
 | `source` | Credit line |
 
 Please credit the sources and share the WPdx columns under the same licence, see [Sources and licences](README.md#sources-and-licences). The boundaries are simplified and not suitable for measuring.

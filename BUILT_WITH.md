@@ -31,7 +31,7 @@ The course shows human approval with other frameworks. Here it is built with Lan
 | Approval lock | The decision is written to a log, and code refuses to save an answer that was not approved or was changed afterwards | `ajanlar/ekip/kapi.py` |
 | Query gate (SQLGlot) | Allows a single `SELECT` on a short list of views and rejects everything else | `ajanlar/ekip/sqlkapi.py` |
 | Read-only database user | A second lock behind the gate: the database itself refuses to write | `kod/veritabani/sql/3_yetki.sql` |
-| Download records | Each raw file gets a note with its address, licence, date, checksum and known faults | `kod/indir/ortak.py` |
+| Source log | Each raw file gets a note with its address, licence, date, checksum and known faults | `kod/indir/ortak.py` |
 | Spatial join (GeoPandas) | Places each water point in its hunger area | `kod/birlestir/karne.py` |
 | Population grid | Adds up GHS-POP cells inside each area, using the finer grid along the borders | `kod/temizle/nufus.py` |
 | PostgreSQL and PostGIS | Optional database in Docker, in three layers: raw, cleaned, ready to read | `kod/veritabani/`, `kod/temizle/sql/` |
