@@ -25,8 +25,8 @@ tr = "Taslak, {gun}. Sayılar kontrol ediliyor."
 en = "Draft, {gun}. Still being checked."
 [metin.iz_baska]
 surum = "izinli"
-tr = "<b>Su için burada yalnız WPdx'e bakıldı.</b> Bazı kurumların verisi izin verilmediği ya da izin beklendiği için bu haritada yok. Yani buradaki bir kör nokta için başka yerde kayıt bulunabilir."
-en = "<b>For water, this map looks only at WPdx.</b> Data from some organisations is missing because permission was refused or is still pending. A blind spot here may have records somewhere else."
+tr = '''<b>Su kayıtları yalnız WPdx'ten alındı.</b> Bazı kurumların verisi, izin verilmediği ya da izin beklendiği için kullanılmadı. Bu nedenle haritada kör nokta görünen bir bölgenin başka bir kaynakta kaydı bulunabilir.'''
+en = "<b>Water records come only from WPdx.</b> Data from some organisations was not used, because permission was refused or is still pending. An area shown here as a blind spot may therefore have records in another source."
 
 [metin.bes_ulke]
 tr = "Beş ülke"
@@ -81,8 +81,8 @@ en = "{n} questions put to this data"
 [metin.soru_not]
 tr = "Kurum raporlarından seçildi. Cevaplar {gun} günü eldeki dosyalardan hesaplandı. Buradaki \"taze\", son {varsayilan} yıl demektir ve yukarıdaki yıl seçimiyle değişmez."
 en = "Chosen from reports by aid and early warning organisations. The answers were worked out from the files we held on {gun}. Here \"fresh\" always means the last {varsayilan} years, whatever you choose above."
-izinli_tr = "Kurum raporlarından {toplam} soru seçtik. Burada {n} tanesi var, kalan {kalan} sorunun cevabı yayın izni olmayan ya da izni belirsiz kaynaklara dayanıyor. Cevaplar {gun} günü eldeki dosyalardan hesaplandı. Buradaki \"son üç yıl\" yukarıdaki yıl seçimiyle değişmez."
-izinli_en = "We chose {toplam} questions from reports by aid and early warning organisations. {n} are shown here. The other {kalan} rely on sources we may not have permission to publish. The answers were worked out from the files we held on {gun}. \"The last three years\" here does not change with the choice above."
+izinli_tr = '''Yardım ve erken uyarı kurumlarının raporlarından {toplam} soru seçtik ve bunları eldeki veriyle cevapladık. Burada {n} tanesi yer alıyor; kalan {kalan} sorunun cevabı, yayın izni olmayan ya da izni belirsiz kaynaklara dayanıyor. Cevaplar {gun} günü eldeki dosyalardan hesaplandı. Sorulardaki "son üç yıl", yukarıdaki yıl seçimiyle değişmez.'''
+izinli_en = '''We took {toplam} questions from reports by aid and early warning organisations and answered them with the data we held. {n} are shown here; the other {kalan} rely on sources we may not have permission to publish. The answers were calculated from the files as they stood on {gun}. "The last three years" in these questions does not change with the choice above.'''
 [metin.s_soyleyemez]
 tr = "Veri bunu söyleyemez"
 en = "The data cannot say"
@@ -106,8 +106,8 @@ en = "Files as held on {gun}."
 tr = "Veriyi indirin"
 en = "Download the data"
 [metin.indir_not]
-tr = "Bölge başına bir satır: açlık düzeyi, WPdx'teki kayıt sayısı, en yeni kayıt tarihi ve nüfus tahmini. Sütun adları İngilizce, açıklamaları aşağıda."
-en = "One row per area: hunger phase, number of WPdx records, date of the latest one and estimated population. Columns are explained below."
+tr = '''Tabloda her bölge bir satırdır. Satırda açlık düzeyi, WPdx'teki kayıt sayısı, en yeni kaydın tarihi ve nüfus tahmini yer alır. Sütun adları İngilizcedir, açıklamaları aşağıdadır.'''
+en = "Each row of the table is one area. It gives the hunger phase, the number of WPdx records, the date of the latest one and the estimated population. The columns are explained below."
 [metin.indir_csv]
 tr = "Tablo (CSV)"
 en = "Table (CSV)"
@@ -121,8 +121,8 @@ en = "Column notes and sources (TXT)"
 tr = "Sütunlar ne demek?"
 en = "What do the columns mean?"
 [metin.indir_izin]
-tr = "Kaynak gösterin: açlık düzeyi ve bölge sınırları <a href=\"https://fews.net/\">FEWS NET</a>, su noktaları WPdx, nüfus <a href=\"https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE\">GHS-POP R2023A</a> (Avrupa Komisyonu JRC, CC BY 4.0, bölgelere biz topladık). WPdx'ten gelen sütunları aynı izinle paylaşın (CC BY-SA 4.0). Sınırlar sadeleştirilmiştir, ölçüm için uygun değildir. Bu sayfanın kendi metinleri CC BY-NC 4.0 ile verilir: adımızı yazın, ticari kullanmayın."
-en = "Please credit the sources: <a href=\"https://fews.net/\">FEWS NET</a> for hunger phases and area boundaries, WPdx for water points, <a href=\"https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE\">GHS-POP R2023A</a> (European Commission JRC, CC BY 4.0, added up by area by us) for population. Share the WPdx columns under the same licence (CC BY-SA 4.0). Boundaries are simplified and not suitable for measurement. The text on this page is our own, shared under CC BY-NC 4.0: credit us, no commercial use."
+tr = '''Veriyi kullanırken kaynakları belirtin. Açlık düzeyi ve bölge sınırları <a href="https://fews.net/">FEWS NET</a>'ten, su noktaları WPdx'ten, nüfus <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a>'dan (Avrupa Komisyonu JRC, CC BY 4.0) alındı; nüfusu bölgelere göre biz topladık. WPdx'ten gelen sütunlar aynı izinle paylaşılmalıdır (CC BY-SA 4.0). Sınırlar sadeleştirildiği için ölçüm yapmaya uygun değildir. Bu sayfanın metinleri bize aittir ve CC BY-NC 4.0 ile paylaşılır: adımızı yazarak, ticari olmayan amaçla kullanabilirsiniz.'''
+en = '''Please credit the sources when you use the data. Hunger phases and area boundaries come from <a href="https://fews.net/">FEWS NET</a>, water points from WPdx and population from <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a> (European Commission JRC, CC BY 4.0), which we added up by area. The WPdx columns must be shared under the same licence (CC BY-SA 4.0). The boundaries are simplified, so they are not suitable for measurement. The text on this page is our own and is shared under CC BY-NC 4.0: you may use it with credit, for non-commercial purposes.'''
 
 [metin.kaynak_baslik]
 tr = "Sayılar nereden geliyor?"
@@ -131,8 +131,8 @@ en = "Where do the figures come from?"
 tr = "Açlık düzeyi"
 en = "Hunger phase"
 [metin.k_aclik_ne]
-tr = "{ay} gözlemi, tahmin değil. Bölgeler de bu kurumun bölgeleri."
-en = "{ay} assessment of current conditions, not a projection. The areas are also theirs."
+tr = "Düzeyler {ay} döneminin gözlemidir, geleceğe dönük tahmin değildir. Bölge sınırları da aynı kurumdan alındı."
+en = "The phases describe conditions in {ay}; they are not a projection. The area boundaries come from the same organisation."
 [metin.k_su]
 tr = "Su kaydı"
 en = "Water records"
@@ -145,8 +145,8 @@ tr = "Başka su kaynakları"
 en = "Other water sources"
 [metin.k_baska_ne]
 surum = "izinli"
-tr = "Bazı kurumların verisi izin verilmediği ya da izin beklendiği için burada yok. İçlerindeki hiçbir sayı bu sayfada geçmiyor."
-en = "Data from some organisations is missing because permission was refused or is still pending. None of their figures appear on this page."
+tr = "Bazı kurumların verisi, izin verilmediği ya da izin beklendiği için kullanılmadı. Bu verilerden gelen hiçbir sayı sayfada yer almaz."
+en = "Data from some organisations was not used, because permission was refused or is still pending. No figure from that data appears on this page."
 [metin.k_soru]
 tr = "Yalnız soruların cevaplarında"
 en = "Used only in the answers to questions"
@@ -416,8 +416,8 @@ en = "About {n} people live in the areas at crisis level: {nufus_yil} estimate (
 tr = "Nüfus"
 en = "Population"
 [metin.k_nufus_ne]
-tr = '''Avrupa Komisyonu Ortak Araştırma Merkezi'nin (JRC) {nufus_yil} tahmini. Gözlem değil, ileriye dönük hesap. Nüfus ızgarasını bölge sınırlarına göre biz topladık, yani veriyi değiştirdik. Künye: Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission, Joint Research Centre, <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</a>. İzni <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 31 Aralık 2026'da <a href="https://registry.opendata.aws/ghs-pop/">buradan</a> indirildi.'''
-en = '''The {nufus_yil} estimate by the European Commission Joint Research Centre (JRC). It is a projection, not a count. We added up the population grid within each area boundary, so the data has been changed. Citation: Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission, Joint Research Centre, <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Downloaded <a href="https://registry.opendata.aws/ghs-pop/">from here</a> on 31 December 2026.'''
+tr = '''Avrupa Komisyonu Ortak Araştırma Merkezi'nin (JRC) {nufus_yil} tahminidir; sayım değil, ileriye dönük hesaptır. Nüfus ızgarasını bölge sınırlarına göre biz topladık, yani özgün veriyi değiştirdik. Künye: Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission, Joint Research Centre, <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</a>. İzni <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 31 Aralık 2026'da <a href="https://registry.opendata.aws/ghs-pop/">buradan</a> indirildi.'''
+en = '''The {nufus_yil} estimate by the European Commission Joint Research Centre (JRC). It is a projection, not a count. We added up the population grid within each area boundary, so the original data has been changed. Citation: Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission, Joint Research Centre, <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Downloaded <a href="https://registry.opendata.aws/ghs-pop/">from here</a> on 31 December 2026.'''
 [metin.n_kisi]
 tr = "Bu bölgede yaklaşık {n} kişi yaşıyor."
 en = "About {n} people live in this area."
@@ -467,26 +467,26 @@ en = "What this map can and cannot tell you"
 tr = "Söyler"
 en = "It can tell you"
 [metin.soyler_1]
-tr = "Bir bölgenin FEWS NET'e göre açlık düzeyini."
-en = "The hunger phase FEWS NET gave to an area."
+tr = '''Bir bölgede açlığın hangi düzeyde olduğunu. Düzeyler FEWS NET'in değerlendirmesidir.'''
+en = "How severe hunger is in an area, according to the phases assigned by FEWS NET."
 [metin.soyler_2]
-tr = "O bölgeden WPdx'e girmiş en yeni su noktası kaydının tarihini."
+tr = '''O bölge için WPdx'e girilmiş en yeni su noktası kaydının tarihini.'''
 en = "The date of the latest water point record in WPdx for that area."
 [metin.soyler_3]
-tr = "Açlığın krizde olduğu ama kaydın eski ya da eksik kaldığı yerleri. Bunlara kör nokta diyoruz."
-en = "Where hunger is in crisis but records are old or missing. We call these blind spots."
+tr = "Açlığın krizde olduğu, su kaydının ise eski ya da eksik kaldığı yerleri. Bu bölgelere kör nokta diyoruz."
+en = "Where hunger is in crisis while water records are old or missing. We call these areas blind spots."
 [metin.soylemez]
 tr = "Söylemez"
 en = "It cannot tell you"
 [metin.soylemez_1]
-tr = "Orada su olup olmadığını. Kayıt olmaması su yok demek değildir."
-en = "Whether there is water. No record does not mean no water."
+tr = "Bölgede su olup olmadığını. Kaydın bulunmaması, suyun bulunmadığı anlamına gelmez."
+en = "Whether an area has water. A missing record does not mean that water is missing."
 [metin.soylemez_2]
-tr = "Kaç kişinin aç ya da susuz olduğunu."
-en = "How many people are hungry or without water."
+tr = "Kaç kişinin aç ya da susuz olduğunu. Nüfus tahmini, bölgede yaşayan herkesi sayar."
+en = "How many people are hungry or without water. The population estimate counts everyone who lives in an area."
 [metin.soylemez_3]
-tr = "Krizin altındaki yerlerde sorun olmadığını."
-en = "That all is well in areas below crisis."
+tr = "Krizin altındaki bölgelerde sorun olmadığını. Su kaydı oralarda da eski ya da eksik olabilir."
+en = "That all is well in areas below crisis. Water records can be old or missing there too."
 
 [metin.n_guvensiz]
 tr = "Bölge çok küçük, bu tahmin güvenilir değildir."
@@ -528,36 +528,36 @@ NGA = { tr = "Nijerya", en = "Nigeria" }
 [su.wpdx]
 url = "https://www.waterpointdata.org/"
 ad = "WPdx"
-ne = { tr = "Kurumların su noktası kayıtlarını topladığı ortak veritabanı. Somali için kaydı yok.", en = "A shared database where organisations pool their water point records. It has none for Somalia." }
+ne = { tr = "Kurumların su noktası kayıtlarını bir araya getirdiği ortak veritabanıdır. Somali için kaydı bulunmuyor.", en = "A shared database in which organisations pool their water point records. It holds no records for Somalia." }
 
 [[not]]
-tr = "Nüfus, bölgede yaşayan herkesin tahminidir ({nufus_yil}). Kaç kişinin aç ya da susuz olduğunu söylemez. {kucuk_km2} kilometrekareden küçük {kucuk_bolge} bölgede, çoğu kasaba, bu tahmin güvenilir değildir."
-en = "Population is an estimate of everyone living in an area ({nufus_yil}). It does not say how many people are hungry or lack water. In the {kucuk_bolge} areas smaller than {kucuk_km2} square kilometres, mostly towns, the estimate is not reliable."
+tr = "Nüfus, bölgede yaşayan herkesin {nufus_yil} yılı için tahminidir; kaç kişinin aç ya da susuz olduğunu göstermez. {kucuk_km2} kilometrekareden küçük {kucuk_bolge} bölgede bu tahmin güvenilir değildir. Bu bölgelerin çoğu kasabadır."
+en = "Population is a {nufus_yil} estimate of everyone living in an area; it does not show how many people are hungry or lack water. The estimate is not reliable in the {kucuk_bolge} areas smaller than {kucuk_km2} square kilometres, most of which are towns."
 [[not]]
-tr = "Dosyalar {gun} günü eldeki halleriyle okundu. Kayıtların yaşı o güne göre hesaplandı."
-en = "The files were read as we held them on {gun}. The age of each record is counted back from that day."
+tr = "Bütün dosyalar {gun} günündeki halleriyle okundu ve kayıtların yaşı o güne göre hesaplandı. Bu tarihten sonra eklenen kayıtlar haritada görünmez."
+en = "All files were read as they stood on {gun}, and the age of each record is counted back from that day. Records added later do not appear on the map."
 [[not]]
-tr = "Taze sınırını siz seçiyorsunuz, varsayılanı {varsayilan} yıl. \"Çok eski\" sınırı bundan {fark} yıl sonra başlar. Bunlar bizim önerimiz, resmi bir ölçü değil."
-en = "You choose the limit for \"fresh\". The default is {varsayilan} years, and \"very old\" starts {fark} years after it. These limits are our suggestion, not an official standard."
+tr = "Bir kaydın kaç yıla kadar taze sayılacağını siz seçersiniz; başlangıçta bu sınır {varsayilan} yıldır. Sınırı {fark} yıldan fazla aşan kayıtlar çok eski sayılır. Bu eşikler resmi bir ölçüt değil, bizim kabulümüzdür."
+en = "You choose how many years a record counts as fresh; the limit starts at {varsayilan} years. Records more than {fark} years past that limit count as very old. These thresholds are our own choice, not an official standard."
 [[not]]
-tr = "Burada görünen, su noktası kayıtlarının yaşıdır. İnsanların suya erişip erişemediğini ölçmez."
-en = "The map shows the age of water point records. It does not measure whether people can get water."
+tr = "Harita, su noktası kayıtlarının ne kadar eski olduğunu gösterir. İnsanların suya erişip erişemediğini ölçmez."
+en = "The map shows how old the water point records are. It does not measure whether people have access to water."
 [[not]]
 surum = "tam"
 tr = "Aynı su noktası iki kaynakta birden olabilir, bu yüzden kaynakların kayıt sayıları toplanmaz."
 en = "The same water point can appear in two sources, so record counts are not added up across sources."
 [[not]]
-tr = "Nijerya'nın GRID3 listesi (en yenisi 2020) haritaya henüz eklenmedi. Sığınmacı ve yerinden edilmiş kampları bölge sayılmadı."
-en = "Nigeria's GRID3 list (latest record 2020) has not been added to the map yet. Camps for refugees and displaced people are not counted as areas."
+tr = "Nijerya için GRID3'ün ayrı bir su noktası listesi vardır. En yeni kaydı 2020'den olan bu liste haritaya henüz eklenmedi. Sığınmacı ve yerinden edilmiş insanların kaldığı kamplar bölge sayılmadı."
+en = "GRID3 has a separate list of water points for Nigeria. Its latest record is from 2020, and it has not been added to the map yet. Camps for refugees and displaced people are not counted as areas."
 [[not]]
-tr = "Bazı bölgelerin açlık düzeyi, dağıtılan yardım hesaba katılarak verilmiş ({yardim_yer}). Öteki düzeylerle doğrudan kıyaslanmaz, karnelerinde yazıyor."
-en = "For some areas the hunger phase takes food aid into account ({yardim_yer}). It cannot be compared directly with the others, and the report cards say so."
+tr = "Bazı bölgelerde ({yardim_yer}) açlık düzeyi, dağıtılan yardım hesaba katılarak belirlendi. Yardım olmasaydı düzeyin kaç olacağı bilinmediği için bu bölgeler ötekilerle doğrudan karşılaştırılamaz. Bölge karnesi bu durumu belirtir."
+en = "In some areas ({yardim_yer}) the hunger phase takes food aid into account. What the phase would be without that aid is not known, so these areas cannot be compared directly with the others. Their report cards say so."
 [[not]]
-tr = "Açlık basamağında 5. düzeyin adı Kıtlık. Bu, FEWS NET'in gözlem düzeyinin adıdır, bu harita kıtlık ilan etmez. {kitlik}"
-en = "Phase 5 on the hunger scale is named Famine. That is the name of a FEWS NET phase. This map does not declare famine. {kitlik}"
+tr = "Açlık ölçeğinde 5. düzeyin adı Kıtlık'tır. Bu ad FEWS NET'in ölçeğinden gelir; harita kıtlık ilan etmez. {kitlik}"
+en = "Phase 5 on the hunger scale is called Famine. The name comes from the FEWS NET scale; this map does not declare famine. {kitlik}"
 [[not]]
-tr = "Haritada yalnız incelenen beş ülke çizildi. Nijerya yer kazanmak için yaklaştırıldı, gerçekte daha batıda. Haritadaki sınırlar bir görüş bildirmez."
-en = "The map draws only the five countries covered. Nigeria has been moved closer to save space, it lies further west. The boundaries on this map do not express any opinion."
+tr = "Haritada yalnız incelenen beş ülke yer alır. Nijerya gerçekte daha batıdadır, yer kazanmak için ötekilere yaklaştırıldı. Haritadaki sınırlar bir görüş bildirmez."
+en = "The map shows only the five countries covered. Nigeria lies further west and has been moved closer to the others to save space. The boundaries on this map do not express any opinion."
 
 [metin.kitlik_yok]
 tr = "Şu an haritada bu düzeyde bölge yok."
@@ -665,10 +665,10 @@ ad = "source"
 tr = "Kaynak yazısı."
 en = "Source credit."
 
-# "Nasıl yapıldı" bölümü (raporlar/vitrin/site-yapim.toml ile aynı, uzun hali BUILT_WITH.md). "Deneysel" notu başlıktan çıkarılmaz.
+# "Nasıl yapıldı" bölümü (ilk hali raporlar/vitrin/site-yapim.toml, giriş cümlesi burada yeniden yazıldı, uzun hali BUILT_WITH.md). "Deneysel" notu başlıktan çıkarılmaz.
 [yapim.giris]
-tr = "Haritada yapay zeka modeli yok. Ajanlar ayrı bir denemedir, yöntemlerinin bir kısmını IBM'in Coursera'daki ajan kursundan öğrendik."
-en = "The map uses no AI model. The agents are a separate experiment, and some of their methods come from IBM's agent course on Coursera."
+tr = "Haritada yapay zeka modeli kullanılmadı. Ajanlar haritadan ayrı bir denemedir; yöntemlerinin bir kısmını IBM'in Coursera'daki ajan kursunda öğrendik."
+en = "The map uses no AI model. The agents are an experiment kept separate from it; we learned some of their methods in IBM's agent course on Coursera."
 
 [[yapim.baslik]]
 tr = "Kurstan öğrendiklerimiz"

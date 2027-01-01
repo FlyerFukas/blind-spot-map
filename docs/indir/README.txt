@@ -1,7 +1,7 @@
 ﻿BLIND SPOT MAP: DOWNLOADED FILES
 
-One row per area: hunger phase, number of WPdx records, date of the latest one and estimated population. Columns are explained below.
-Please credit the sources: FEWS NET (https://fews.net/) for hunger phases and area boundaries, WPdx for water points, GHS-POP R2023A (https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE) (European Commission JRC, CC BY 4.0, added up by area by us) for population. Share the WPdx columns under the same licence (CC BY-SA 4.0). Boundaries are simplified and not suitable for measurement. The text on this page is our own, shared under CC BY-NC 4.0: credit us, no commercial use.
+Each row of the table is one area. It gives the hunger phase, the number of WPdx records, the date of the latest one and the estimated population. The columns are explained below.
+Please credit the sources when you use the data. Hunger phases and area boundaries come from FEWS NET (https://fews.net/), water points from WPdx and population from GHS-POP R2023A (https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE) (European Commission JRC, CC BY 4.0), which we added up by area. The WPdx columns must be shared under the same licence (CC BY-SA 4.0). The boundaries are simplified, so they are not suitable for measurement. The text on this page is our own and is shared under CC BY-NC 4.0: you may use it with credit, for non-commercial purposes.
 None of these organisations has endorsed or supported this map.
 No record does not mean no water. And where an area below crisis has no information, we cannot say that all is well there.
 
@@ -29,8 +29,8 @@ COLUMNS: blind-spot-regions.csv, blind-spot-regions.geojson
 
 KÖR NOKTA HARİTASI: İNDİRİLEN DOSYALAR
 
-Bölge başına bir satır: açlık düzeyi, WPdx'teki kayıt sayısı, en yeni kayıt tarihi ve nüfus tahmini. Sütun adları İngilizce, açıklamaları aşağıda.
-Kaynak gösterin: açlık düzeyi ve bölge sınırları FEWS NET (https://fews.net/), su noktaları WPdx, nüfus GHS-POP R2023A (https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE) (Avrupa Komisyonu JRC, CC BY 4.0, bölgelere biz topladık). WPdx'ten gelen sütunları aynı izinle paylaşın (CC BY-SA 4.0). Sınırlar sadeleştirilmiştir, ölçüm için uygun değildir. Bu sayfanın kendi metinleri CC BY-NC 4.0 ile verilir: adımızı yazın, ticari kullanmayın.
+Tabloda her bölge bir satırdır. Satırda açlık düzeyi, WPdx'teki kayıt sayısı, en yeni kaydın tarihi ve nüfus tahmini yer alır. Sütun adları İngilizcedir, açıklamaları aşağıdadır.
+Veriyi kullanırken kaynakları belirtin. Açlık düzeyi ve bölge sınırları FEWS NET (https://fews.net/)'ten, su noktaları WPdx'ten, nüfus GHS-POP R2023A (https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE)'dan (Avrupa Komisyonu JRC, CC BY 4.0) alındı; nüfusu bölgelere göre biz topladık. WPdx'ten gelen sütunlar aynı izinle paylaşılmalıdır (CC BY-SA 4.0). Sınırlar sadeleştirildiği için ölçüm yapmaya uygun değildir. Bu sayfanın metinleri bize aittir ve CC BY-NC 4.0 ile paylaşılır: adımızı yazarak, ticari olmayan amaçla kullanabilirsiniz.
 Bu kurumların hiçbiri bu haritayı onaylamış ya da desteklemiş değildir.
 Kayıt olmaması su yok demek değildir. Krizin altındaki bir yerde bilgi yoksa orada sorun olmadığını da söyleyemeyiz.
 
