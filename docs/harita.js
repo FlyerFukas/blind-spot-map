@@ -44,8 +44,8 @@ function takvimKur() {
   for (const k in kol) kol[k].sort((a, b) => a.gun < b.gun ? 1 : a.gun > b.gun ? -1 : a.ulke < b.ulke ? -1 : a.ulke > b.ulke ? 1 : 0)
   const son = Math.max(...Object.keys(kol).filter(k => k !== 'yok'))
   grafik.innerHTML = `<h2 class="gizli">${M.metin.grafik}</h2>`
-  const svg = yap('svg', { role: 'img' }), serit = yap('g', { class: 'serit' }, '<rect/><text class="sifir"></text><ellipse class="bos-sifir"/>'), yillar = yap('g', { class: 'yil' }), dolu = yap('g', { class: 'dolu' })
-  for (let i = 0; i <= son; i++) yillar.append(yap('text', {}, olcu.slice(0, 4) - i))
+  const svg = yap('svg', { role: 'img' }), ayrac = yap('path', { class: 'ayrac' }), yillar = yap('g', { class: 'yil' }), adetler = yap('g', { class: 'adet', 'aria-hidden': 'true' }), dolu = yap('g', { class: 'dolu' })
+  for (let i = 0; i <= son; i++) { yillar.append(yap('text', {}, olcu.slice(0, 4) - i)); adetler.append(yap('text', {}, kol[i]?.length || '')) }
   let sira = 0
   for (const b of Object.values(kol).flat()) {
     const u = yap('use', { 'data-no': b.no }); noktalar.set(b.no, u); dolu.append(u)
@@ -53,8 +53,8 @@ function takvimKur() {
     u.style.cssText = `--dx:${((kesir(n * .618 + .17) - .5) * 260).toFixed(0)}px;--dy:${((kesir(n * .414 + .4) - .5) * 200).toFixed(0)}px;--g:${(b.gun ? kacinci(b.gun) * 45 : 200 + n % 40 * 8)}ms`
   }
   const yazi = document.createElement('div'); yazi.className = 'yazilar'; yazi.innerHTML = '<p class="y-yok"></p><p class="y-eski"></p><p class="y-taze"></p>'
-  svg.append(serit, yap('line', { class: 'taban' }), yillar, dolu); grafik.append(yazi, svg)
-  cizim = { kol, son, svg, serit, yillar: [...yillar.children], taban: svg.querySelector('.taban'), yazi: [...yazi.children] }
+  svg.append(yap('line', { class: 'taban' }), ayrac, yillar, dolu, adetler); grafik.append(yazi, svg)
+  cizim = { kol, son, svg, ayrac, yillar: [...yillar.children], adetler: [...adetler.children], taban: svg.querySelector('.taban'), yazi: [...yazi.children] }
   if (!sakin) { grafik.classList.add('ilk'); setTimeout(() => grafik.classList.remove('ilk'), 2600) }
   let w = 0; new ResizeObserver(e => { const y = Math.round(e[0].contentRect.width); if (y !== w) { w = y; takvimDiz(y) } }).observe(grafik)
 }
@@ -62,15 +62,15 @@ const koy = (no, x, y, o) => { const s = noktalar.get(no).style; s.setProperty('
 const nitelik = (e, o) => { for (const a in o) e.setAttribute(a, o[a]) }
 function takvimDiz(W = grafik.clientWidth) {
   if (!W) return   // sayfa daha yerleşmedi, ResizeObserver genişlik gelince yeniden çağırır
-  const { kol, son, svg, serit, yillar, taban, yazi } = cizim, n = son + 1, yokN = kol.yok?.length || 0, [kutu, sifir, halka] = serit.children, taze = topla('k', 'taze', null)
+  const { kol, son, svg, ayrac, yillar, adetler, taban, yazi } = cizim, n = son + 1, yokN = kol.yok?.length || 0
   const buyuk = parseFloat(getComputedStyle(document.documentElement).fontSize) * .0625, dikey = W < 900 * buyuk; let H   // buyuk: okurun tarayıcıda seçtiği yazı boyu
   if (dikey) {   // telefon ve tablet: yıllar aşağı iner, en yeni yıl en üstte
-    const p = 11.6, sol = 46, kac = Math.floor((W - sol) / p), ust = 34 * buyuk, serN = Math.min(Math.round(seritBoyu()), n); let y = ust; const yer = []
-    for (let i = 0; i < n; i++) { if (i === serN) y += 44 * buyuk; const s = kol[i] || [], boy = Math.max(i < 3 ? 38 : 25, Math.ceil(s.length / kac) * p + 9); yer.push([y, boy]); s.forEach((b, j) => koy(b.no, sol + p / 2 + j % kac * p, y + boy / 2 + (Math.floor(j / kac) - (Math.ceil(s.length / kac) - 1) / 2) * p, .84)); y += boy }
+    const p = 11.6, sol = 46, kac = Math.floor((W - sol - 30) / p), ust = 34 * buyuk, serN = Math.min(Math.round(seritBoyu()), n); let y = ust; const yer = []
+    for (let i = 0; i < n; i++) { if (i === serN) y += 44 * buyuk; const s = kol[i] || [], boy = Math.max(25, Math.ceil(s.length / kac) * p + 9); yer.push([y, boy]); s.forEach((b, j) => koy(b.no, sol + p / 2 + j % kac * p, y + boy / 2 + (Math.floor(j / kac) - (Math.ceil(s.length / kac) - 1) / 2) * p, .84)); y += boy }
     yillar.forEach((e, i) => nitelik(e, { x: 0, y: yer[i][0] + yer[i][1] / 2 + 5, 'text-anchor': 'start' }))
+    adetler.forEach((e, i) => { nitelik(e, { x: sol + Math.min(kol[i]?.length || 0, kac) * p + 6, y: yer[i][0] + yer[i][1] / 2 + 5, 'text-anchor': 'start' }) })
     const bant = yer[serN - 1], boy = bant[0] + bant[1] - ust
-    nitelik(kutu, { x: -8, y: ust, width: W + 2 * 8, height: boy })
-    nitelik(sifir, { x: W - 4, y: ust + boy / 2, 'font-size': Math.min(110, boy * .95) }); sifir.style.textAnchor = 'end'
+    ayrac.setAttribute('visibility', 'hidden')
     const eskiY = ust + boy; taban.setAttribute('visibility', 'hidden')
     const yokUst = y + 46 * buyuk, k2 = Math.floor(W / p); (kol.yok || []).forEach((b, j) => koy(b.no, p / 2 + j % k2 * p, yokUst + p / 2 + Math.floor(j / k2) * p, .84))
     H = yokUst + Math.ceil(yokN / k2) * p + 6
@@ -79,18 +79,16 @@ function takvimDiz(W = grafik.clientWidth) {
   } else {
     const yokW = W * .235, x0 = yokW + W * .035, cw = (W - x0) / n, ust = 44 * buyuk, p = Math.min(14, Math.max(10.5, W / 94)), k2 = Math.floor(yokW / p), ks = Math.max(1, Math.floor((cw - 6) / p))
     const enCok = Math.max(Math.ceil(yokN / k2), ...Object.entries(kol).filter(([k]) => k !== 'yok').map(([, s]) => Math.ceil(s.length / ks))), alt = ust + Math.max(330, enCok * p + 24); H = alt + 34
-    for (let i = 0; i < n; i++) { const x = W - (i + .5) * cw; (kol[i] || []).forEach((b, j) => koy(b.no, x + (j % ks - (ks - 1) / 2) * p, alt - p / 2 - 5 - Math.floor(j / ks) * p, p / 14)); nitelik(yillar[i], { x, y: alt + 23, 'text-anchor': 'middle' }) }
+    for (let i = 0; i < n; i++) { const x = W - (i + .5) * cw; (kol[i] || []).forEach((b, j) => koy(b.no, x + (j % ks - (ks - 1) / 2) * p, alt - p / 2 - 5 - Math.floor(j / ks) * p, p / 14)); nitelik(yillar[i], { x, y: alt + 23, 'text-anchor': 'middle' }); nitelik(adetler[i], { x, y: alt - 5 - Math.ceil((kol[i]?.length || 0) / ks) * p - 7, 'text-anchor': 'middle' }) }
     ;(kol.yok || []).forEach((b, j) => koy(b.no, p / 2 + j % k2 * p, alt - p / 2 - 5 - Math.floor(j / k2) * p, p / 14))
-    const bw = Math.min(seritBoyu(), n) * cw
-    nitelik(kutu, { x: W - bw, y: ust, width: bw, height: alt - ust })
-    nitelik(sifir, { x: W - bw / 2, y: ust + (alt - ust) * .44, 'font-size': Math.min(230, bw * 1.15 / Math.max(1, String(taze).length * .8)) }); sifir.style.textAnchor = 'middle'
+    // Son yıllar boş alan olarak kalır: üstünde ayraç ve yazı. Ayraç yakındaki sütunların sayısına değmeyecek yükseklikte.
+    const bw = Math.min(seritBoyu(), n) * cw, ay = alt - Math.ceil(Math.max(0, ...[0, 1, 2, 3, 4].map(i => kol[i]?.length || 0)) / ks) * p - 46 * buyuk
+    nitelik(ayrac, { d: `M${W - bw + 4} ${ay + 9}V${ay}H${W}V${ay + 9}` }); ayrac.removeAttribute('visibility')
     taban.removeAttribute('visibility'); nitelik(taban, { x1: 0, x2: W, y1: alt, y2: alt })
-    yazi[0].style.cssText = 'left:0;top:0'; yazi[1].style.cssText = `left:${x0}px;top:0`; yazi[2].style.cssText = 'right:0;top:0;text-align:right'
+    yazi[0].style.cssText = 'left:0;top:0'; yazi[1].style.cssText = `left:${x0}px;top:0`; yazi[2].style.cssText = `right:0;top:${ay - 6}px;transform:translateY(-100%);text-align:right`
   }
-  // Sıfır, "hiç kayıt yok" noktasının büyüğü: içi boş bir halka
-  const f = +sifir.getAttribute('font-size') * .62, x = +sifir.getAttribute('x') - (dikey ? f * .36 : 0)
-  nitelik(halka, { cx: x, cy: sifir.getAttribute('y'), rx: f * .33, ry: f * .5, 'stroke-width': f * .17 }); halka.style.display = taze ? 'none' : ''
-  sifir.textContent = taze ? sayi(taze) : ''; nitelik(svg, { width: W, height: H, viewBox: `0 0 ${W} ${H}` })
+  yillar.forEach((e, i) => e.classList.toggle('son', i < Math.round(seritBoyu())))
+  nitelik(svg, { width: W, height: H, viewBox: `0 0 ${W} ${H}` })
 }
 function takvimYaz() {
   const s = Object.fromEntries(HAL.map(h => [h, topla('k', h, null)])), eski = s.eski + s.cok_eski, kriz = krizde.length

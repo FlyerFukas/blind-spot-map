@@ -42,7 +42,7 @@ small{font-size:inherit}
 /* Haritada dolu nokta renkli zemine oturur: beyaz kenar onu zeminden ayırır. */
 .m-eski,.m-cok_eski{stroke:var(--kenar,none);stroke-width:1.1}
 #harita .dolu{--kenar:#fff}
-.m-yok{fill:var(--kagit);stroke:var(--yok);stroke-width:1.5} .m-orta{fill:var(--yok)}
+.m-yok{fill:var(--yok-ic,var(--kagit));stroke:var(--yok);stroke-width:1.5} .m-orta{fill:var(--yok)}
 .im{width:19px;height:19px;flex:none;overflow:visible}
 
 .ust{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
@@ -92,11 +92,12 @@ small{font-size:inherit}
 .yazilar p{position:absolute;line-height:1.3;font-size:1.125rem}
 .yazilar b{font-size:1.375rem;font-weight:750}
 @media (max-width:1240px){.yazilar p{font-size:1rem}.yazilar b{font-size:1.1875rem}}
-.serit rect{fill:var(--kagit);transition:x .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1)}
-.sifir{fill:var(--taze);font-weight:760;dominant-baseline:central;letter-spacing:-.04em}
-.bos-sifir{fill:none;stroke:var(--taze)}
+.y-taze{color:var(--taze);white-space:nowrap}
+.ayrac{fill:none;stroke:var(--taze);stroke-width:2}
 .taban{stroke:var(--murekkep);stroke-width:1.5}
-.yil text{fill:var(--murekkep);font-size:16px}
+.yil text{fill:var(--murekkep);font-size:16px} .yil .son{fill:var(--taze);font-weight:650}
+.adet text{fill:var(--murekkep);font-size:15px;font-weight:700}
+#grafik,#grafik-isaret{--yok-ic:transparent}
 #grafik use{transform:translate(var(--x),var(--y)) scale(var(--o,1));cursor:pointer}
 #grafik use:hover,#grafik use.secili{transform:translate(var(--x),var(--y)) scale(1.5)}
 .isaretler{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px}
@@ -107,7 +108,7 @@ small{font-size:inherit}
 /* Tek kurgulu an: dağınık bölgeler kendi yılına gider, son yıllar boş kalır. */
 @media (prefers-reduced-motion:no-preference){
   .ilk use{animation:yerine .85s cubic-bezier(.2,.8,.2,1) var(--g) backwards}
-  .ilk .serit{animation:belir .6s ease-out 1.25s backwards}
+  .ilk .ayrac,.ilk .adet{animation:belir .6s ease-out 1.25s backwards}
 }
 @keyframes yerine{from{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(var(--o,1));opacity:0}}
 @keyframes belir{from{opacity:0}}
