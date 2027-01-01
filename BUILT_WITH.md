@@ -43,7 +43,7 @@ The course shows human approval with other frameworks. Here it is built with Lan
 
 ## The agents
 
-**Experimental: 10 of 40 test questions were answered correctly.** That is a fail. The test questions are not published. Details are in the [README](README.md#try-the-agent-team).
+**Experimental: 10 of 40 test questions were answered correctly.** That is a fail. The test questions are not published. Details are in the [README of the agent team](ajanlar/README.md).
 
 The chat model is `qwen3.5:4b`, search by meaning uses `bge-m3`. Both run locally.
 

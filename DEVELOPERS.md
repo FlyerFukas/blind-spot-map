@@ -26,7 +26,23 @@ Rules for pull requests are in [CONTRIBUTING.md](CONTRIBUTING.md).
 | Countries | `ayar/ulkeler.toml` |
 | Water sources and freshness buttons on the page | `ayar/yayin.toml` |
 
-`docs/` is the finished site. Nothing in it is edited by hand.
+The folders at the top level:
+
+| Folder | What is inside |
+|---|---|
+| `docs/` | The built site, ready to serve |
+| `harita/` | Source of the site: template, styles, JavaScript, all text in Turkish and English |
+| `kod/indir/` | Downloads the raw data and writes a small record (`.kunye.json`) next to each file |
+| `kod/birlestir/` | Joins hunger areas with water points and population, and builds the site |
+| `kod/temizle/`, `kod/veritabani/` | Optional PostgreSQL/PostGIS database: cleaning rules, tables and views in SQL |
+| `ayar/` | Settings: countries, sources, publishing |
+| `ajanlar/` | Optional agent team that answers questions from the database, in Turkish |
+| `sorular/` | The questions shown on the page, with answers and their limits |
+| `veri/` | Download records only. The raw files are not in the repository |
+| `belgeler/` | Documentation, in Turkish |
+| `test/` | Tests |
+
+Nothing in `docs/` is edited by hand.
 
 ## With and without the raw data
 
@@ -56,7 +72,7 @@ python -X utf8 kod/birlestir/uret.py izinli
 python -X utf8 kod/birlestir/uret.py --ac
 ```
 
-The first command builds into `yayin/izinli/`, the second opens it. English is at http://localhost:8765/izinli/en/. If the build stops with `SAYILAR TUTMUYOR`, see [When the numbers do not match](CONTRIBUTING.md#when-the-numbers-do-not-match).
+The first command builds into `yayin/izinli/`, the second opens it. English is at http://localhost:8765/izinli/en/. A full rebuild has been tried on Windows 11 only, not on macOS or Linux. If the build stops with `SAYILAR TUTMUYOR` ("the numbers do not match"), see [When the numbers do not match](CONTRIBUTING.md#when-the-numbers-do-not-match).
 
 ## Which file makes which
 
@@ -73,7 +89,7 @@ flowchart TD
     Z -. copied by the maintainer .-> D["docs/<br/>the published site"]
 ```
 
-`uret.py` runs the population step itself if its tables are missing. Inside the built site:
+The map is a static site and needs no server or database. `uret.py` runs the population step itself if its tables are missing. Inside the built site:
 
 | File | Made by | What it holds |
 |---|---|---|
@@ -235,7 +251,7 @@ What counts is the date someone looked at the water point, not the date a file w
 
 ## The database and the agents
 
-Both are optional and the map does not use them. To set up the database: `python -X utf8 kod/veritabani/kur.py`, [steps in Turkish](belgeler/4-kurulum.md). The tables are described in `kod/veritabani/SEMA.txt`, also in Turkish. For the agents see [the README](README.md#try-the-agent-team) and [CONTRIBUTING.md](CONTRIBUTING.md#work-on-the-agent-team).
+Both are optional and the map does not use them. To set up the database: `python -X utf8 kod/veritabani/kur.py`, [steps in Turkish](belgeler/4-kurulum.md). The tables are described in `kod/veritabani/SEMA.txt`, also in Turkish. For the agents see [ajanlar/README.md](ajanlar/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md#work-on-the-agent-team).
 
 ## Turkish names
 

@@ -1,6 +1,3 @@
-<!-- Cover. Wide, about 1600x800 -->
-[![Blind Spot Map: each dot is an area where hunger is at crisis level, placed at the year of its latest water point record. The last three years are empty](images/map-en.png)](https://flyerfukas.github.io/blind-spot-map/en/)
-
 # Blind Spot Map
 
 A map of where hunger is at crisis level but the shared water point records are old or missing, in Kenya, Ethiopia, Somalia, Uganda and Nigeria.
@@ -11,6 +8,8 @@ A map of where hunger is at crisis level but the shared water point records are 
 
 [Türkçe](README.tr.md)
 
+[![A short recording of the map: 772 dots by the year of their latest water record, with the last three years empty, then the map, Somalia, and the card of one area with no record](images/demo-en.gif)](https://flyerfukas.github.io/blind-spot-map/en/)
+
 | 2,589 | 772 | 0 |
 |:---:|:---:|:---:|
 | areas in five countries | of them with hunger at crisis level | of those 772 with a WPdx record from the last 3 years |
@@ -19,18 +18,17 @@ About 61 million people live in those 772 areas. That is everyone who lives ther
 
 Hunger: FEWS NET, October 2026. Water points: WPdx, measured on 30 December 2026. Population: GHS-POP, 2025 estimate.
 
-<p align="center">
-  <img src="images/area-card-en.png" width="70%" alt="An area opened on the map: its card shows the hunger phase, how many people live there and the water point records found in WPdx">
-  <img src="images/phone-en.png" width="22%" alt="The same map on a phone">
-</p>
+## Why I built this
+
+I took IBM's course on AI agents to put a more formal base under what I had learned from my own projects, and to learn about agents, which I did not know well. I also wanted to learn how to use AI for work that helps people.
+
+I chose hunger and water because technology, AI systems and robots keep advancing, and people still go hungry and thirsty. I want this map to draw attention to that.
 
 ## What it shows
 
-The map puts two things side by side for each area: how severe hunger is, and how old the water point records are. It also gives an estimate of how many people live there. Where hunger is at crisis level and the records are old or missing, we call it a **blind spot**.
+For every area the map puts two things side by side: how severe hunger is, and how old the water point records are. Where hunger is at crisis level and the records are old or missing, we call it a **blind spot**.
 
-WPdx is the shared, open database of water points. It has no record from the last three years for any of the 772 areas in crisis, and no record at all for 488 of them. Of those 488, 166 are in Somalia, for which WPdx holds no records at all.
-
-Click an area to open its card, or download everything as a [table](docs/indir/blind-spot-regions.csv) or [GeoJSON](docs/indir/blind-spot-regions.geojson). If you find a mistake, please [open an issue](../../issues/new/choose).
+WPdx is the shared, open database of water points. For 488 of the 772 areas in crisis it has no record at all, and 166 of those are in Somalia.
 
 ## What it does not show
 
@@ -43,10 +41,6 @@ Click an area to open its card, or download everything as a [table](docs/indir/b
 More in Turkish: [limits](belgeler/6-sinirliliklar.txt), [known data problems](belgeler/3-veri-kusurlari.txt).
 
 ## How it works
-
-[BUILT_WITH.md](BUILT_WITH.md) lists the tools and methods behind the map and the agents, and where each one is in the code.
-
-### From the sources to the map
 
 ```mermaid
 flowchart TD
@@ -63,42 +57,19 @@ flowchart TD
     P -.-> A["Agent team<br/>experimental"]
 ```
 
-The map is a static site and needs no server or database. The dotted path is separate: a PostGIS database you can build on your own computer to query the data with SQL, and the agent team that reads from it.
-
-### The agent team (experimental, 10 of 40)
-
-`ajanlar/` holds a small team of agents that answers questions about the database, in Turkish. **It failed its first test: 10 of 40 answers were correct.** Treat it as an experiment. The map does not use it.
-
-```mermaid
-flowchart TD
-    Q["Your question"] --> R["Router<br/>data or document?"]
-    R --> V["Data checker<br/>how old, where is it missing?"]
-    V -- data --> S["SQL agent<br/>one read-only query, checked by code"]
-    V -- document --> B["Document agent<br/>quotes the sentence it used"]
-    V -- "data cannot answer" --> N["Says so"]
-    S --> Y["Writer"]
-    B --> Y
-    N --> Y
-    Y --> E["Critic<br/>compares the answer with the evidence"]
-    E -- "fix it, at most twice" --> Y
-    E --> H{"You approve?"}
-    H -- "evet (yes)" --> O["Saved to the output file"]
-    H -- no --> X["Not saved"]
-```
-
-It is built with [LangGraph](https://github.com/langchain-ai/langgraph) and runs on your own computer with [Ollama](https://ollama.com/). No question leaves your machine and no API key is needed. [Set it up](#try-the-agent-team).
+The map is a static site. The dotted path is optional: a database you can build on your own computer, and a team of agents that answers questions about it. **The agents are experimental and got 10 of 40 test questions right**, and the map does not use them. [More about the agents](ajanlar/README.md) · [What everything is built with](BUILT_WITH.md)
 
 ## Build on it
 
-- **Use the data.** One [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) or [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson) with English columns, nothing to install. [Columns and examples](DEVELOPERS.md#use-the-data-in-your-own-project)
-- **Change the site.** Text, colours and the freshness limit each have a short recipe. Styles can be tried without downloading the raw data. [Recipes](DEVELOPERS.md#change-the-text)
-- **Add a country.** It works for countries with FEWS NET hunger data. [Steps](DEVELOPERS.md#add-a-country)
+- **Use the data.** One [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) or [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson) with [English columns](DEVELOPERS.md#use-the-data-in-your-own-project).
+- **Change the site.** Short recipes for [text](DEVELOPERS.md#change-the-text), [colours](DEVELOPERS.md#change-colours-and-layout) and the [freshness limit](DEVELOPERS.md#change-the-freshness-limit).
+- **Add a country.** It works where there is FEWS NET hunger data. [Steps](DEVELOPERS.md#add-a-country)
 
-The code has Turkish names. [DEVELOPERS.md](DEVELOPERS.md) explains them in English and shows which file does what. To send something back, read [CONTRIBUTING.md](CONTRIBUTING.md) or pick a [good first issue](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+The code has Turkish names. [DEVELOPERS.md](DEVELOPERS.md) explains them in English and shows which file does what.
 
 ## Quick start
 
-The finished site is in `docs/`. You need Python 3.12 or newer, but no packages, no data download and no keys:
+Python 3.12 or newer is enough, with no packages and no keys:
 
 ```
 git clone https://github.com/FlyerFukas/blind-spot-map.git
@@ -106,92 +77,11 @@ cd blind-spot-map
 python -X utf8 kod/birlestir/uret.py --ac
 ```
 
-On macOS and Linux you may have to type `python3`. Your browser opens the Turkish page, English is at http://localhost:8765/en/. Press Ctrl+C to stop. Opening the HTML file by double click does not work, the page has to come from a server.
-
-<details>
-<summary><b>Rebuild the site from the raw data</b></summary>
-
-You also need the packages and about 1.2 GB of disk:
-
-```
-python -m pip install -r requirements.txt
-python -X utf8 kod/indir/indir.py wpdx fews_aclik ghs_pop
-python -X utf8 kod/birlestir/uret.py izinli
-python -X utf8 kod/birlestir/uret.py --ac
-```
-
-The first build also adds up the population of every area. That can take a few minutes per country and needs the internet.
-
-The last command now opens your own build, English at http://localhost:8765/izinli/en/. If the build stops with `SAYILAR TUTMUYOR` ("the numbers do not match"), a source has changed since we measured. Once FEWS NET publishes an assessment newer than October 2026 this will happen to everyone. The check is there on purpose. To go on, change `BEKLENEN` in `kod/birlestir/kaynaklar.py` on your own copy, see [CONTRIBUTING.md](CONTRIBUTING.md#when-the-numbers-do-not-match).
-
-This was written and run on Windows 11. A full rebuild on macOS or Linux has not been tried yet.
-
-</details>
-
-## Try the agent team
-
-We test it on a separate set of questions that is not published, so that nobody, including the agents, can tune to it. First run, 31 December 2026:
-
-| Questions | Correct | Needed to pass |
-|---|---|---|
-| Answer is in the data | 4 of 20 | 17 |
-| The data cannot answer | 4 of 10 | 9 |
-| Deliberately broken data | 2 of 10 | 9 |
-
-The model is small and can write a query that counts the wrong thing. Read the note and the source under each answer, and check a number before you use it.
-
-<details>
-<summary><b>Set it up</b></summary>
-
-You need Python 3.11 or newer, Ollama, and the database (`python -X utf8 kod/veritabani/kur.py`, [steps in Turkish](belgeler/4-kurulum.md)). In PowerShell:
-
-```
-cd ajanlar
-python -m venv .venv-ajan
-.venv-ajan\Scripts\python -m pip install -r requirements.txt -c requirements-kilit.txt
-ollama pull qwen3.5:4b
-.\sor.bat "Turkana'da en son su kaydı ne zaman?"
-```
-
-The model name is in `ajanlar/ayar.toml`. Without the database, data questions stop with a clear message.
-
-**Document questions** are off until you add the texts yourself. `ajanlar/belge/izinler.txt` lists each guide with its link and licence and shows the file format. After adding them, run `ollama pull bge-m3` and `.venv-ajan\Scripts\python belge_dizini_kur.py`.
-
-</details>
-
-## What is where
-
-Folder, file and function names are in Turkish. [DEVELOPERS.md](DEVELOPERS.md#turkish-names) has a small glossary.
-
-| Folder | What is inside |
-|---|---|
-| `docs/` | The built site, ready to serve |
-| `harita/` | Source of the site: template, styles, JavaScript, all text in Turkish and English |
-| `kod/indir/` | Downloads the raw data and writes a small record (`.kunye.json`) next to each file |
-| `kod/birlestir/` | Joins hunger areas with water points and population, and builds the site |
-| `kod/temizle/`, `kod/veritabani/` | Optional PostgreSQL/PostGIS database: cleaning rules, tables and views in SQL |
-| `ayar/` | Settings: countries, sources, publishing |
-| `ajanlar/` | Optional agent team that answers questions from the database, in Turkish |
-| `sorular/` | The questions shown on the page, with answers and their limits |
-| `veri/` | Download records only. The raw files are not in the repository |
-| `belgeler/` | Documentation, in Turkish |
-| `test/` | Tests |
-
-## Status
-
-| Part | State |
-|---|---|
-| Map in Turkish and English, table and GeoJSON to download | Working |
-| Downloaders with checks | Working, except climate: those tables are copied from a separate project that is not published here |
-| PostgreSQL/PostGIS database | Can be built from the open sources with Docker, tried on Windows only. Drought, water price and the sources we have no permission for stay empty. [Steps, in Turkish](belgeler/4-kurulum.md) |
-| Question-answering agents (LangGraph, local models with Ollama) | Experimental: runs, but got 10 of 40 test questions right. In Turkish, tried on Windows only. [How it works](#how-it-works) |
-| Automatic monthly update | Not started |
-
-What comes next is in [ROADMAP.md](ROADMAP.md).
+Your browser opens the Turkish page, English is at http://localhost:8765/en/. On macOS and Linux you may have to type `python3`. To rebuild the site from the raw data, see [DEVELOPERS.md](DEVELOPERS.md#with-and-without-the-raw-data).
 
 ## Contributing
 
-Corrections, translations, code and new ideas are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). If you know one of these places and the map looks wrong, a [data error report](../../issues/new/choose) helps a lot.
+Corrections, translations, code and ideas are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), pick a [good first issue](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or see what is open in the [roadmap](ROADMAP.md). If you know one of these places and the map looks wrong, a [data error report](../../issues/new/choose) helps a lot.
 
 ## Sources and licences
 
