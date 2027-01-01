@@ -21,7 +21,7 @@ def kurulu():
 
 
 pytestmark = pytest.mark.skipif(not Y.TAM and not kurulu(), reason="veritabanı kurulu değil, önce kod/veritabani/kur.py")
-SORULAR = {s["id"]: s for s in json.loads((KOK / "sorular/sorular.json").read_text(encoding="utf-8"))["sorular"]}
+SORULAR = {s["id"]: s for s in json.loads((KOK / "sorular/sorular.json").read_text(encoding="utf-8"))["sorular"] if s["id"] not in Y.EK.get("cikan_sorular", [])}
 B = Y.oku("bekleyen.toml")["test"] if Y.TAM else {}      # izni beklenen kaynaklara dayanan beklentiler
 KARNE = next((y for y in ([KOK / "yayin/tam/veri"] if Y.TAM else [KOK / "yayin/izinli/veri", KOK / "docs/veri"]) if y.exists()), KOK / "yayin/tam/veri")      # haritanın son üretimi: kod/birlestir/uret.py
 IKLIM = Y.TAM or any((KOK / "veri/acik/ham/iklim").glob("*.csv"))
@@ -150,6 +150,7 @@ def test_harita_karneleri_bolge_bolge_ayni(c):
         v, s, a = vt[no], su[no], k["aclik"]; hepsi = max((x["en_yeni"] for x in k["su"].values() if x.get("en_yeni")), default=None)
         bak(no, "ülke", k["ulke"], v["ulke_kodu"]); bak(no, "ad", ", ".join(filter(None, [k["ad"], k["ust"]])), tire(", ".join(filter(None, [v["ilce"], v["ara_birim"], v["il"]])))); bak(no, "geçim kuşağı", k.get("kusak"), tire(v["gecim_kusagi"]))
         bak(no, "açlık düzeyi", a["duzey"], v["aclik_duzeyi"]); bak(no, "yardım dahil", a["yardim_dahil"], v["yardim_dahil"]); bak(no, "gözlem ayı", a["baslangic"], gun(v["gozlem_ayi"]))
+        bak(no, "nüfus", (k.get("nufus"), k.get("nufus_guvensiz", False)), (v["nufus"], v["nufus_guvensiz"]))
         bak(no, "su kaynakları", set(k["su"]), {kod.get(x, x) for x in s})
         for ad, y in s.items():
             if not (h := k["su"].get(kod.get(ad))): continue

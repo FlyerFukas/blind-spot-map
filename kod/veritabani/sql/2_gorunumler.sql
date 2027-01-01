@@ -7,7 +7,8 @@ SELECT b.bolge_no, u.ad ulke, u.kod ulke_kodu, b.il, b.ilce, b.ara_birim, y.yore
   o.aclik_duzeyi::int aclik_duzeyi, o.aclik_duzeyi >= a.kriz_duzey AND NOT o.yardim_dahil krizde, o.yardim_dahil, o.aclik_tarihi gozlem_ayi, va.hal::text aclik_hali, o.tahmin_duzeyi::int tahmin_duzeyi, o.tahmin_bas tahmin_baslangic, o.tahmin_bit tahmin_bitis,
   vs.hal::text su_hali, o.su_yasi::text su_yasi, o.su_son su_son_tarih, o.su_nokta::int su_nokta_sayisi, o.su_kurum::int su_kurum_sayisi, o.su_yasi_toplusuz::text su_yasi_toplu_haric, o.su_yasi_acik::text su_yasi_izni_acik, o.su_son_acik su_son_tarih_izni_acik, o.su_izin::text su_izin, o.sinir_notu,
   vf.hal::text fiyat_hali, o.fiyat_urun fiyat_urunu, round(o.fiyat::numeric, 2) fiyat_kg, o.fiyat_para, o.fiyat_ay fiyat_ayi, f.yas_ay fiyat_yasi_ay, o.fiyat_degisim fiyat_yillik_degisim, o.pazar fiyat_pazari, round(o.pazar_km::numeric, 1) fiyat_pazar_km, o.fiyat_kaynagi, o.fiyat_kurumu, o.fiyat_izin::text fiyat_izin,
-  f.son_ay fiyat_son_bilinen_ay, vf.neden fiyat_notu, vk.hal::text kuraklik_hali, CASE WHEN o.spei3 IS NOT NULL THEN o.iklim_ay END kuraklik_ayi, round(o.spei3::numeric, 2) spei3, round(o.spei12::numeric, 2) spei12
+  f.son_ay fiyat_son_bilinen_ay, vf.neden fiyat_notu, vk.hal::text kuraklik_hali, CASE WHEN o.spei3 IS NOT NULL THEN o.iklim_ay END kuraklik_ayi, round(o.spei3::numeric, 2) spei3, round(o.spei12::numeric, 2) spei12,
+  o.nufus, o.nufus_yili, o.nufus_guvensiz
 FROM hazir_tablo.bolge_ozet o JOIN temiz.bolge b USING (bolge_no) JOIN temiz.ulke u ON u.kod = b.ulke CROSS JOIN temiz.ayar a LEFT JOIN temiz.yore y ON (y.ulke, y.ilce) = (b.ulke, b.ilce) LEFT JOIN hazir_tablo.bolge_fiyat f USING (bolge_no)
 LEFT JOIN hazir_tablo.veri_durumu va ON va.bolge_no = b.bolge_no AND va.konu = 'açlık' LEFT JOIN hazir_tablo.veri_durumu vs ON vs.bolge_no = b.bolge_no AND vs.konu = 'su'
 LEFT JOIN hazir_tablo.veri_durumu vf ON vf.bolge_no = b.bolge_no AND vf.konu = 'fiyat' LEFT JOIN hazir_tablo.veri_durumu vk ON vk.bolge_no = b.bolge_no AND vk.konu = 'kuraklık';
@@ -124,6 +125,9 @@ INSERT INTO acik VALUES
 ('bolge_ozet', 'fiyat_izin', 'Fiyatın yayın izni: açık ya da bekliyor. Fiyat yoksa boş'),
 ('bolge_ozet', 'fiyat_son_bilinen_ay', 'Yalnız fiyat çok eski olduğu için yok sayıldıysa dolu: son fiyatın ayı. Fiyatın kendisi yazılmaz'),
 ('bolge_ozet', 'fiyat_notu', 'Fiyatın nereden geldiği ya da neden olmadığı, okunur cümle. Uzaklık sınırının zayıf olduğu ülkede bunu da yazar'),
+('bolge_ozet', 'nufus', 'Bölgede yaşayan kişi sayısı, tahmin: GHS-POP R2023A (Avrupa Komisyonu JRC) ızgarasının bölge sınırına göre toplamı, tam sayı. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise ızgarada yaşayan görünmüyor'),
+('bolge_ozet', 'nufus_yili', 'Nüfus tahmininin yılı. Gözlem değil projeksiyondur'),
+('bolge_ozet', 'nufus_guvensiz', 'Doğruysa bölge {nufus_kucuk_km2} kilometrekareden küçük, çoğu kasaba: nüfus tahmini güvenilir değil'),
 ('bolge_ozet', 'kuraklik_hali', 'Kuraklık değerinin hali. {kuraklik_ay} aydan eskiyse eski'),
 ('bolge_ozet', 'kuraklik_ayi', 'Kuraklık değerinin ayı (ayın ilk günü yazar), değer bu ayla biten dönemi anlatır'),
 

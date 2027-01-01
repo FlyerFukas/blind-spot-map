@@ -119,6 +119,25 @@ def iklim(ulke):
     return sonuc
 
 
-TUM = [wpdx, fews_aclik, fews_fiyat, wfp, ipc, ocha, grid3, iklim]
+def izgara_oku(b):
+    """Izgaranın künyelik özeti. Web sayfası ya da yarım dosya gelirse hata verir. Bütün hücreler okunur, sıkıştırması bozuk olan burada yakalanır."""
+    if b[:4] not in (b"II*\0", b"II+\0", b"MM\0*", b"MM\0+"): raise ValueError(f"TIFF değil, {len(b)} bayt geldi, başı {b[:15]!r}. JRC sitesi kapalıyken dosya yerine web sayfası dönüyor")
+    import rasterio; from rasterio.io import MemoryFile
+    try:
+        with MemoryFile(b) as m, m.open() as r:
+            t = 0.0
+            for _, p in r.block_windows(1): a = r.read(1, window=p); t += float(a[(a != r.nodata) & (a == a)].sum())
+            return pd.DataFrame([dict(koordinat=r.crs.to_dict().get("proj") or r.crs.to_string(), hucre_m=abs(r.transform.a), genislik=r.width, yukseklik=r.height, veri_yok=r.nodata, toplam_kisi=round(t))])
+    except rasterio.errors.RasterioError as e: raise ValueError(f"ızgara okunamadı: {e}") from e
+
+
+def ghs_pop(_):
+    """Nüfus ızgarası, bütün dünya tek dosya (yaklaşık 285 MB)."""
+    k = KAYNAK["ghs_pop"]; b, t, adres = dosya_al(k["adres"], oku=izgara_oku)
+    if (t.koordinat[0], t.hucre_m[0]) != ("moll", k["hucre_m"]) or not 7e9 < t.toplam_kisi[0] < 1e10: raise BozukVeri(f"beklenen ızgara değil: {t.iloc[0].to_dict()}")
+    return [kaydet("ghs_pop", "dünya", k["adres"].rsplit("/", 1)[-1], b, t, adres, tarih=False, yil=k["yil"])]
+
+
+TUM = [wpdx, fews_aclik, fews_fiyat, wfp, ipc, ocha, grid3, iklim, ghs_pop]
 if ortak.TAM:   # yayın izni olmayan kaynakların indiricisi, açık depoda yoktur
     import bekleyen_indir; TUM[6:6] = bekleyen_indir.TUM

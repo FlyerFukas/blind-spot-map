@@ -1,249 +1,314 @@
-import * as maplibregl from './kutuphane/maplibre-gl.mjs'
-import { KRIZ, hal, bak, yalnizToplu, say } from './hesap.js'
+import { KRIZ, hal, say, yuvarla } from './hesap.js'
 
-/* Metin sayfanın içinde gömülü gelir (kaynağı harita/metin.toml), sayı veri dosyalarından. İki dil ve iki sürüm bu dosyayı ortak kullanır. */
+/* Üç parça: takvim (772 nokta, en yeni kaydın yılında), harita + liste, bölge karnesi.
+   Metin sayfada gömülü (metin.toml), sayı veri dosyalarından. Su için yalnız WPdx'e bakılır. */
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const M = JSON.parse($('#metin').textContent), dil = document.documentElement.lang
-const renk = ad => getComputedStyle(document.documentElement).getPropertyValue('--' + ad).trim()
-const telefon = matchMedia('(max-width:899px)').matches
-const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches
+const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches, dar = matchMedia('(max-width:759px)')
 const gun = t => { const [y, a, g] = t.split('-'); return `${+g} ${M.aylar[a - 1]} ${y}` }
 const ay = t => gun(t).replace(/^\d+ /, '')
 const sayi = n => n.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-GB')
 const kacis = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)
-
-const HAL = ['taze', 'eski', 'cok_eski', 'yok', 'tarihsiz']
-const SUTUN = { taze: 0, eski: 1, cok_eski: 2, yok: 3, tarihsiz: 3 }   // tarihi bilinmeyen kaydın yaşı da bilinmiyor: "bilinmiyor" sütununda
+const isaret = h => `<svg class="im" viewBox="-7 -7 14 14" aria-hidden="true"><use href="#i-${h}"/></svg>`
 
 const al = ad => fetch(new URL(`veri/${ad}.json`, import.meta.url)).then(r => { if (!r.ok) throw Error(ad); return r.json() })
+const hataGoster = h => { $('#grafik').innerHTML = `<p class="hata">${M.metin.acilamadi}</p>`; throw h }
 const [ozet, karneler] = await Promise.all([al('ozet'), al('karneler')]).catch(hataGoster)
-const kaynakSayisi = Object.keys(M.su).length, tekSurum = kaynakSayisi === 1   // tekSurum: yalnız WPdx giren yayın
-let mod = tekSurum ? 'w' : 'h', yil = ozet.varsayilan, ulke = null, secili = null, kutu = null, sayim
+const HEPSI = Object.entries(karneler).map(([no, k]) => ({ no, k, ulke: k.ulke, grup: k.aclik.duzey >= KRIZ ? 'k' : 'n', gun: k.su.wpdx.en_yeni || '', ara: sade(`${k.ad} ${k.ust || ''}`) }))
+const krizde = HEPSI.filter(b => b.grup === 'k')
 
-function hataGoster(h) { $('#yukleniyor').textContent = M.metin.acilamadi; throw h }
+let yil = ozet.varsayilan, ulke = null, grup = 'k', suz = null, secili = null, sayim, donus = null
+function sade(s) { return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i') }
 
-/* Metin: {süslü} yerleri doldurur. Seçilen yıl her metinde hazırdır. */
-const yilDeger = () => ({ yil, yil2: yil + ozet.cok_eski_farki, yil_ad: dil === 'tr' ? 'yıl' : yil === 1 ? 'year' : 'years', son_yil: dil === 'tr' ? `son ${yil} yıl` : yil === 1 ? 'last year' : `last ${yil} years` })
+const yilDeger = () => ({ nufus_yil: String(ozet.nufus?.yil ?? ''), yil, yil2: yil + ozet.cok_eski_farki, yil_ad: dil === 'tr' ? 'yıl' : yil === 1 ? 'year' : 'years', son_yil: dil === 'tr' ? `son ${yil} yıl` : yil === 1 ? 'last year' : `last ${yil} years` })
 function t(ad, d = {}) {
-  const hepsi = { ...yilDeger(), ...d }
-  return ((d.n === 1 && M.metin[ad + '_1']) || M.metin[ad]).replace(/\{(\w+)\}/g, (x, a) => a in hepsi ? (typeof hepsi[a] === 'number' ? sayi(hepsi[a]) : hepsi[a]) : x)
+  const h = { ...yilDeger(), ...d }
+  return ((d.n === 1 && M.metin[ad + '_1']) || M.metin[ad]).replace(/\{(\w+)\}/g, (x, a) => a in h ? (typeof h[a] === 'number' ? sayi(h[a]) : h[a]) : x)
 }
+const sinirlar = () => ozet.sinirlar[yil], halBul = k => hal(k.su.wpdx, sinirlar())
+const topla = (g, h, u = ulke) => (u ? [sayim[u]] : Object.values(sayim)).reduce((a, x) => a + (h ? x.w[g][h] || 0 : Object.values(x.w[g]).reduce((p, q) => p + q, 0)), 0)
+const HAL = ['taze', 'eski', 'cok_eski', 'yok', 'tarihsiz']
+const gorunenHal = (g, u) => HAL.filter(h => h !== 'tarihsiz' || topla(g, h, u))   // tarihsiz kayıt ayrı durur, hiç yoksa yazılmaz
 
-/* Sayılar: hepsi karneler.json'daki tarihlerden, seçilen yıla göre burada bulunur. */
-const sinirlar = () => ozet.sinirlar[yil]
-const halBul = (k, m = mod) => hal(bak(k, m), sinirlar())
-const topla = (f, uler = ulke ? [sayim[ulke]] : Object.values(sayim)) => uler.reduce((a, u) => a + (f(u) || 0), 0)
-const hepsiTopla = f => topla(f, Object.values(sayim))
-const hucre = (satir, sutun, m = mod) => topla(u => HAL.filter(h => SUTUN[h] === sutun).reduce((a, h) => a + (u[m][satir][h] || 0), 0))
-
-// Uganda ve Nijerya'da WPdx dışında kaynak eklenmedi. Orada "dört kaynağa bakıldı" denmez.
-const tekKaynak = u => u && Object.keys(ozet.kaynak_en_yeni[u]).length === 1 && !!ozet.kaynak_en_yeni[u].wpdx
-
-function aciklama() {
-  const taze = hucre('k', 0), c = [t('a_kriz', { nerede: ulke ? M.ulke[ulke] : M.metin.bes_ulke, bolge: topla(u => u.bolge), kriz: topla(u => u.kriz) })]
-  if (mod === 'w') return [...c, tekSurum && ulke && !ozet.kaynak_en_yeni[ulke].wpdx ? t('a_w_hic') : taze ? t('a_w_var', { n: taze }) : t('a_w_yok')]
-  if (tekKaynak(ulke)) return [...c, taze ? t('a_tek_var', { n: taze }) : t('a_tek_yok')]
-  const bolum = Object.entries(sayim).filter(([, u]) => u.h.k.taze).map(([k, u]) => `${M.ulke[k]} ${sayi(u.h.k.taze)}`).join(', '), toplu = topla(u => u.toplu)   // toplu: taze kaydının hepsi toplu görünen bölge
-  return [...c, taze ? t('a_h_var', { n: taze, bolum: ulke ? '' : ` (${bolum})` }) : t('a_h_yok'), toplu && t('a_toplu', { n: toplu, kalan: taze - toplu })]
-}
-
-function sayilariYaz() {
-  sayim = say(karneler, sinirlar())
-  $$('[data-m]').forEach(e => { if (/\{(yil|son_yil)/.test(M.metin[e.dataset.m])) e.innerHTML = t(e.dataset.m) })
-  $('.telefon-not').hidden = !!ulke
-  $('#taze-w').textContent = sayi(hucre('k', 0, 'w'))
-  if (tekSurum) $('#kriz-say').textContent = sayi(topla(u => u.kriz)); else $('#taze-h').textContent = sayi(hucre('k', 0, 'h'))
-  $('#gecis-aciklama').textContent = aciklama().filter(Boolean).join(' ')
-  $('#kor-say').textContent = t('kor_say', { n: topla(u => u.kriz) - hucre('k', 0) })
-  $$('#tablo button').forEach(b => {
-    const [r, s] = b.dataset.h; b.firstChild.textContent = sayi(hucre(r, +s)); b.setAttribute('aria-pressed', kutu === b.dataset.h)
-  })
-  for (const [ad, deger] of [['mod', mod], ['ulke', ulke || ''], ['yil', String(yil)]]) $$(`button[data-${ad}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[ad] === deger))
-  notlariYaz(); adresYaz()
-}
-
-function notlariYaz() {
-  const tarihsizler = Object.entries(sayim).filter(([, u]) => u[tekSurum ? 'w' : 'h'].k.tarihsiz), taze = hepsiTopla(u => u.h.k.taze), enYuksek = Math.max(...Object.values(karneler).map(k => k.aclik.duzey))
-  const d = {
-    ...yilDeger(), gun: gun(ozet.olcu_gunu), varsayilan: ozet.varsayilan, fark: ozet.cok_eski_farki, en_az: ozet.toplu_en_az, taze, taze_toplu_haric: taze - hepsiTopla(u => u.toplu),
-    otesi_kuyu: hepsiTopla(u => u.otesi_kuyu), otesi_bolge: hepsiTopla(u => u.otesi_bolge), tarihsiz: hepsiTopla(u => u[tekSurum ? 'w' : 'h'].k.tarihsiz), tarihsiz_yer: tarihsizler.map(([k]) => M.ulke[k]).join(', '),
-    yardim_yer: Object.entries(sayim).filter(([, u]) => u.yardim).map(([k, u]) => t('yardim_say', { ad: M.ulke[k], n: u.yardim })).join(', '), kitlik: enYuksek < 5 ? M.metin.kitlik_yok : '',
+/* ---------- Takvim ---------- */
+const NS = 'http://www.w3.org/2000/svg', yap = (ad, o = {}, ic = '') => { const e = document.createElementNS(NS, ad); for (const a in o) e.setAttribute(a, o[a]); e.innerHTML = ic; return e }
+// Sütun takvim yılı, 0 ölçü gününün yılı. Şeridin sınırı gününe göre konur, yani ölçü günü yıl ortasına gelse de doğru yerde durur.
+const olcu = ozet.olcu_gunu, kacinci = g => olcu.slice(0, 4) - g.slice(0, 4)
+const seritBoyu = () => { const g = sinirlar()[0], y = +g.slice(0, 4); return +olcu.slice(0, 4) + 1 - y - (new Date(g) - new Date(y + '-01-01')) / 31557600000 }
+const grafik = $('#grafik'), noktalar = new Map()
+let cizim
+function takvimKur() {
+  const kol = {}; for (const b of krizde) (b.gun ? (kol[kacinci(b.gun)] ??= []) : (kol.yok ??= [])).push(b)
+  for (const k in kol) kol[k].sort((a, b) => a.gun < b.gun ? 1 : a.gun > b.gun ? -1 : a.ulke < b.ulke ? -1 : a.ulke > b.ulke ? 1 : 0)
+  const son = Math.max(...Object.keys(kol).filter(k => k !== 'yok'))
+  grafik.innerHTML = `<h2 class="gizli">${M.metin.grafik}</h2>`
+  const svg = yap('svg', { role: 'img' }), serit = yap('g', { class: 'serit' }, '<rect/><text class="sifir"></text><ellipse class="bos-sifir"/>'), yillar = yap('g', { class: 'yil' }), dolu = yap('g', { class: 'dolu' })
+  for (let i = 0; i <= son; i++) yillar.append(yap('text', {}, olcu.slice(0, 4) - i))
+  let sira = 0
+  for (const b of Object.values(kol).flat()) {
+    const u = yap('use', { 'data-no': b.no }); noktalar.set(b.no, u); dolu.append(u)
+    const kesir = x => x - Math.floor(x), n = sira++
+    u.style.cssText = `--dx:${((kesir(n * .618 + .17) - .5) * 260).toFixed(0)}px;--dy:${((kesir(n * .414 + .4) - .5) * 200).toFixed(0)}px;--g:${(b.gun ? kacinci(b.gun) * 45 : 200 + n % 40 * 8)}ms`
   }
-  $('#notlar').innerHTML = M.notlar.map(x => `<li>${x.replace(/\{(\w+)\}/g, (_, a) => typeof d[a] === 'number' ? sayi(d[a]) : d[a])}</li>`).join('')
+  const yazi = document.createElement('div'); yazi.className = 'yazilar'; yazi.innerHTML = '<p class="y-yok"></p><p class="y-eski"></p><p class="y-taze"></p>'
+  svg.append(serit, yap('line', { class: 'taban' }), yillar, dolu); grafik.append(yazi, svg)
+  cizim = { kol, son, svg, serit, yillar: [...yillar.children], taban: svg.querySelector('.taban'), yazi: [...yazi.children] }
+  if (!sakin) { grafik.classList.add('ilk'); setTimeout(() => grafik.classList.remove('ilk'), 2600) }
+  let w = 0; new ResizeObserver(e => { const y = Math.round(e[0].contentRect.width); if (y !== w) { w = y; takvimDiz(y) } }).observe(grafik)
+}
+const koy = (no, x, y, o) => { const s = noktalar.get(no).style; s.setProperty('--x', x.toFixed(1) + 'px'); s.setProperty('--y', y.toFixed(1) + 'px'); s.setProperty('--o', o) }
+const nitelik = (e, o) => { for (const a in o) e.setAttribute(a, o[a]) }
+function takvimDiz(W = grafik.clientWidth) {
+  if (!W) return   // sayfa daha yerleşmedi, ResizeObserver genişlik gelince yeniden çağırır
+  const { kol, son, svg, serit, yillar, taban, yazi } = cizim, n = son + 1, yokN = kol.yok?.length || 0, [kutu, sifir, halka] = serit.children, taze = topla('k', 'taze', null)
+  const buyuk = parseFloat(getComputedStyle(document.documentElement).fontSize) * .0625, dikey = W < 900 * buyuk; let H   // buyuk: okurun tarayıcıda seçtiği yazı boyu
+  if (dikey) {   // telefon ve tablet: yıllar aşağı iner, en yeni yıl en üstte
+    const p = 11.6, sol = 46, kac = Math.floor((W - sol) / p), ust = 34 * buyuk, serN = Math.min(Math.round(seritBoyu()), n); let y = ust; const yer = []
+    for (let i = 0; i < n; i++) { if (i === serN) y += 44 * buyuk; const s = kol[i] || [], boy = Math.max(i < 3 ? 38 : 25, Math.ceil(s.length / kac) * p + 9); yer.push([y, boy]); s.forEach((b, j) => koy(b.no, sol + p / 2 + j % kac * p, y + boy / 2 + (Math.floor(j / kac) - (Math.ceil(s.length / kac) - 1) / 2) * p, .84)); y += boy }
+    yillar.forEach((e, i) => nitelik(e, { x: 0, y: yer[i][0] + yer[i][1] / 2 + 5, 'text-anchor': 'start' }))
+    const bant = yer[serN - 1], boy = bant[0] + bant[1] - ust
+    nitelik(kutu, { x: -8, y: ust, width: W + 2 * 8, height: boy })
+    nitelik(sifir, { x: W - 4, y: ust + boy / 2, 'font-size': Math.min(110, boy * .95) }); sifir.style.textAnchor = 'end'
+    const eskiY = ust + boy; taban.setAttribute('visibility', 'hidden')
+    const yokUst = y + 46 * buyuk, k2 = Math.floor(W / p); (kol.yok || []).forEach((b, j) => koy(b.no, p / 2 + j % k2 * p, yokUst + p / 2 + Math.floor(j / k2) * p, .84))
+    H = yokUst + Math.ceil(yokN / k2) * p + 6
+    yazi[2].style.cssText = 'left:0;top:2px'; yazi[0].style.cssText = `left:0;top:${y + 14}px`
+    yazi[1].style.cssText = `left:0;top:${eskiY + 9}px`
+  } else {
+    const yokW = W * .235, x0 = yokW + W * .035, cw = (W - x0) / n, ust = 44 * buyuk, p = Math.min(14, Math.max(10.5, W / 94)), k2 = Math.floor(yokW / p), ks = Math.max(1, Math.floor((cw - 6) / p))
+    const enCok = Math.max(Math.ceil(yokN / k2), ...Object.entries(kol).filter(([k]) => k !== 'yok').map(([, s]) => Math.ceil(s.length / ks))), alt = ust + Math.max(330, enCok * p + 24); H = alt + 34
+    for (let i = 0; i < n; i++) { const x = W - (i + .5) * cw; (kol[i] || []).forEach((b, j) => koy(b.no, x + (j % ks - (ks - 1) / 2) * p, alt - p / 2 - 5 - Math.floor(j / ks) * p, p / 14)); nitelik(yillar[i], { x, y: alt + 23, 'text-anchor': 'middle' }) }
+    ;(kol.yok || []).forEach((b, j) => koy(b.no, p / 2 + j % k2 * p, alt - p / 2 - 5 - Math.floor(j / k2) * p, p / 14))
+    const bw = Math.min(seritBoyu(), n) * cw
+    nitelik(kutu, { x: W - bw, y: ust, width: bw, height: alt - ust })
+    nitelik(sifir, { x: W - bw / 2, y: ust + (alt - ust) * .44, 'font-size': Math.min(230, bw * 1.15 / Math.max(1, String(taze).length * .8)) }); sifir.style.textAnchor = 'middle'
+    taban.removeAttribute('visibility'); nitelik(taban, { x1: 0, x2: W, y1: alt, y2: alt })
+    yazi[0].style.cssText = 'left:0;top:0'; yazi[1].style.cssText = `left:${x0}px;top:0`; yazi[2].style.cssText = 'right:0;top:0;text-align:right'
+  }
+  // Sıfır, "hiç kayıt yok" noktasının büyüğü: içi boş bir halka
+  const f = +sifir.getAttribute('font-size') * .62, x = +sifir.getAttribute('x') - (dikey ? f * .36 : 0)
+  nitelik(halka, { cx: x, cy: sifir.getAttribute('y'), rx: f * .33, ry: f * .5, 'stroke-width': f * .17 }); halka.style.display = taze ? 'none' : ''
+  sifir.textContent = taze ? sayi(taze) : ''; nitelik(svg, { width: W, height: H, viewBox: `0 0 ${W} ${H}` })
+}
+function takvimYaz() {
+  const s = Object.fromEntries(HAL.map(h => [h, topla('k', h, null)])), eski = s.eski + s.cok_eski, kriz = krizde.length
+  $('#manset').innerHTML = t(s.taze ? 'manset_var' : 'manset_yok', { kriz, n: s.taze })
+  cizim.yazi[0].innerHTML = t('g_yok', { n: s.yok }) + (s.tarihsiz ? '<br>' + t('g_tarihsiz', { n: s.tarihsiz }) : ''); cizim.yazi[1].innerHTML = t('g_eski', { n: eski }); cizim.yazi[2].innerHTML = t('g_taze', { n: s.taze })
+  cizim.svg.setAttribute('aria-label', t('grafik_ozet', { kriz, yok: s.yok, eski, taze: s.taze }))
+  for (const b of krizde) noktalar.get(b.no).setAttribute('href', '#i-' + halBul(b.k))
+  $('#grafik-isaret').innerHTML = gorunenHal('k', null).map(h => `<li>${isaret(h)}${t('l_' + h)}: <b>${sayi(s[h])}</b></li>`).join('')
+  // Yazılı karşılık
+  const y = [...Array(cizim.son + 1).keys()].map(i => [olcu.slice(0, 4) - i, cizim.kol[i]?.length || 0])
+  $('#tablolar').innerHTML = `<table><caption>${M.metin.tablo_hal}</caption><thead><tr><td></td>${HAL.map(h => gorunenHal('k', null).includes(h) || gorunenHal('n', null).includes(h) ? `<th scope="col">${t('l_' + h)}</th>` : '').join('')}<th scope="col">${M.metin.t_toplam}</th></tr></thead><tbody>${['k', 'n'].map(g => `<tr><th scope="row">${M.metin[g === 'k' ? 'satir_kriz' : 'satir_alti']}</th>${HAL.map(h => gorunenHal('k', null).includes(h) || gorunenHal('n', null).includes(h) ? `<td>${sayi(topla(g, h, null))}</td>` : '').join('')}<td>${sayi(topla(g, null, null))}</td></tr>`).join('')}</tbody></table>
+    <table class="yil-tablo"><caption>${M.metin.tablo_yil}</caption><thead><tr><th scope="col">${M.metin.t_yil}</th><th scope="col">${M.metin.t_bolge}</th></tr></thead><tbody>${y.map(([a, n]) => `<tr><th scope="row">${a}</th><td>${sayi(n)}</td></tr>`).join('')}<tr><th scope="row">${M.metin.l_yok}</th><td>${sayi(s.yok)}</td></tr>${s.tarihsiz ? `<tr><th scope="row">${M.metin.l_tarihsiz}</th><td>${sayi(s.tarihsiz)}</td></tr>` : ''}</tbody></table>`
 }
 
-/* Adres: #<bölge kodu>&yil=5&bak=wpdx&ulke=KEN. Yalnız varsayılandan ayrılan yazılır. Öteki dilin bağlantısı aynı yeri açar. */
-const adres = () => [secili || '', yil !== ozet.varsayilan && `yil=${yil}`, !tekSurum && mod === 'w' && 'bak=wpdx', ulke && `ulke=${ulke}`].filter((x, i) => x || !i).join('&')
+/* ---------- Harita: yalnız beş ülke. Zemin açlık düzeyi, nokta su kaydı. ---------- */
+const kap = $('#harita'); let H = null
+// Nijerya geniş ekranda sola yaklaştırılır, telefonda alta alınır. [boylam, enlem] kayması
+const kayma = u => u !== 'NGA' ? [0, 0] : dar.matches ? [30.6, -21.6] : [13.4, -1.5]
+const ETIKET = { KEN: [41.9, -3.2, 'start'], ETH: [34.6, 13.6, 'end'], SOM: [51.4, 2.4, 'end'], UGA: [29.6, -2.4, 'start'], NGA: [2.8, 14.3, 'start'] }
+const kutuBul = u => {
+  const [a, b, c, d] = ozet.ulkeler[u].kutu, [x, y] = kayma(u); return [a + x, -(d + y), c + x, -(b + y)]
+}
+const birlestir = l => l.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])])
+async function haritaKur() {
+  const veri = await al('bolgeler').catch(h => { kap.innerHTML = `<p class="hata">${M.metin.acilamadi}</p>`; throw h })
+  const svg = yap('svg', { role: 'img', 'aria-label': M.metin.harita_ozet }), zemin = {}, nokta = yap('g', { class: 'dolu' }), ust = yap('g', { class: 'vurgu' }, '<path class="uzeri"/><path class="secili-dis"/><path class="secili"/>'), ad = yap('g', { class: 'adlar' })
+  const yer = {}
+  for (const u in ozet.ulkeler) { zemin[u] = yap('g', { class: 'z' }); svg.append(zemin[u]); ad.append(yap('text', { 'data-u': u }, M.ulke[u])) }
+  ad.append(yap('text', { 'data-u': 'not', class: 'not' }, M.metin.nijerya_not)); svg.append(nokta, ust, ad)
+  for (const f of veri.features) {
+    const { no, u, d } = f.properties, pol = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates
+    const yol = pol.map(p => p.map(r => 'M' + r.map(([x, y]) => `${x} ${+(-y).toFixed(4)}`).join('L') + 'Z').join('')).join('')
+    zemin[u].append(yap('path', { d: yol, 'data-no': no, class: 'd' + d }))
+    let en = [0]; for (const p of pol) { let A = 0, X = 0, Y = 0; const r = p[0]; for (let i = 0; i < r.length - 1; i++) { const c = r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; A += c; X += (r[i][0] + r[i + 1][0]) * c; Y += (r[i][1] + r[i + 1][1]) * c } if (Math.abs(A / 2) > en[0]) en = [Math.abs(A / 2), X / 3 / A, Y / 3 / A] }
+    const xs = pol.flat(2).map(a => a[0]), ys = pol.flat(2).map(a => a[1])
+    yer[no] = { alan: en[0], x: en[1], y: -en[2], yol, u, kutu: [Math.min(...xs), -Math.max(...ys), Math.max(...xs), -Math.min(...ys)] }
+  }
+  kap.replaceChildren(svg); H = { svg, zemin, nokta, ust: [...ust.children], ad: [...ad.children], yer, vb: null }
+  yerlestir(); haritaBoya(); bak(false); if (secili) { vurgula(secili, 1); bolgeyeGit(secili, false) }
+  svg.addEventListener('click', e => { if (surukledi) return; const no = e.target.dataset.no; if (no) karneAc(no); else karneKapat() })
+  svg.addEventListener('pointermove', e => { ipucu(e); if (e.pointerType === 'mouse') { const no = e.target.dataset?.no; H.ust[0].setAttribute('d', no ? yer[no].yol : ''); no && H.ust[0].setAttribute('transform', tasi(yer[no].u)) } })
+  svg.addEventListener('pointerleave', () => { $('#ipucu').hidden = true; H.ust[0].setAttribute('d', '') })
+  let en = kap.clientWidth; new ResizeObserver(() => { if (kap.clientWidth !== en) { en = kap.clientWidth; yerlestir(); bak(false) } }).observe(kap)
+}
+const tasi = u => { const [x, y] = kayma(u); return `translate(${x} ${-y})` }
+function yerlestir() {
+  for (const u in H.zemin) H.zemin[u].setAttribute('transform', tasi(u))
+}
+function haritaBoya() {
+  if (!H) return
+  H.nokta.replaceChildren(...HEPSI.filter(b => b.grup === grup && (!ulke || b.ulke === ulke) && (!suz || halBul(b.k) === suz)).map(b => yap('use', { href: '#i-' + halBul(b.k), 'data-no': b.no })))
+  for (const u in H.zemin) H.zemin[u].classList.toggle('geri', !!ulke && ulke !== u)
+  olcekle()
+}
+/* Nokta boyu bölgeye göre: küçük bölgede küçük, büyükte en çok 6 piksel. Yakınlaşınca ekrandaki boyu aynı kalır. */
+function olcekle() {
+  if (!kap.clientWidth) return
+  const [, , w, h] = H.vb || [0, 0, 1, 1], pd = Math.min(kap.clientWidth / w, kap.clientHeight / h); H.pd = pd
+  for (const e of H.nokta.children) { const y = H.yer[e.dataset.no], [kx, ky] = kayma(y.u), r = Math.max(2, Math.min(5.6, .4 * Math.sqrt(y.alan) * pd)); e.setAttribute('transform', `translate(${y.x + kx} ${y.y - ky}) scale(${r / 5 / pd})`) }
+  for (const e of H.ad) {
+    const n = e.dataset.u, u = n === 'not' ? 'NGA' : n, [x, y, yan] = n === 'not' ? [2.8, 3.9, 'start'] : ETIKET[u], [kx, ky] = kayma(u)
+    nitelik(e, { transform: `translate(${x + kx} ${-(y + ky)}) scale(${1 / pd})`, 'text-anchor': yan, y: n === 'not' ? 12 : 0 }); e.style.display = ulke ? 'none' : ''
+  }
+}
+let kare = 0
+function gorunum(vb, canli = true) {
+  cancelAnimationFrame(kare); const eski = H.vb; H.vb = vb; const yaz = v => H.svg.setAttribute('viewBox', v.map(x => x.toFixed(4)).join(' '))
+  olcekle(); if (!canli || sakin || !eski) return yaz(vb)
+  const bas = performance.now(), adim = z => { const k = Math.min(1, (z - bas) / 550), e = 1 - (1 - k) ** 4; yaz(vb.map((x, i) => eski[i] + (x - eski[i]) * e)); if (k < 1) kare = requestAnimationFrame(adim) }
+  kare = requestAnimationFrame(adim)
+}
+function sigdir(k, pay) {   // kutuyu, kabın oranına tamamlanmış görünüme çevirir
+  const o = kap.clientWidth / kap.clientHeight; let w = (k[2] - k[0]) * pay, h = (k[3] - k[1]) * pay; if (w / h < o) w = h * o; else h = w / o
+  return [(k[0] + k[2]) / 2 - w / 2, (k[1] + k[3]) / 2 - h / 2, w, h]
+}
+function bak(canli = true) {
+  if (!H || !kap.clientWidth) return
+  H.svg.classList.remove('yakin')
+  if (ulke) return gorunum(sigdir(kutuBul(ulke), 1.08), canli)
+  const k = birlestir(Object.keys(ozet.ulkeler).map(kutuBul)); k[1] -= dar.matches ? .3 : .2; k[3] += dar.matches ? 1.6 : .6; gorunum(sigdir(k, 1.05), canli)
+}
+function yaklas(c, m) { const [x, y, w, h] = H.vb, [a, b] = m || [x + w / 2, y + h / 2], W = Math.min(60, Math.max(.8, w * c)), O = W / w; H.svg.classList.add('yakin'); gorunum([a - (a - x) * O, b - (b - y) * O, W, h * O]) }
+function bolgeyeGit(no, canli = true) {
+  if (!H) return
+  const y = H.yer[no], [kx, ky] = kayma(y.u), k = [y.kutu[0] + kx, y.kutu[1] - ky, y.kutu[2] + kx, y.kutu[3] - ky], en = Math.max(k[2] - k[0], k[3] - k[1]), g = sigdir(k, Math.max(3, .5 / en)); H.svg.classList.add('yakin'); gorunum(g, canli)
+}
+function vurgula(no, ac) { if (!H) return; for (const e of H.ust.slice(1)) { e.setAttribute('d', ac && no ? H.yer[no].yol : ''); if (ac && no) e.setAttribute('transform', tasi(H.yer[no].u)) } }
+/* Sürükleme: farede hep, dokunmada yalnız yakınlaşınca (yoksa sayfa kayar) */
+let surukledi = false
+{
+  let b = null
+  kap.addEventListener('pointerdown', e => { if (!H || e.button) return; surukledi = false; if (e.pointerType !== 'mouse' && !H.svg.classList.contains('yakin')) return; b = [e.clientX, e.clientY, ...H.vb] })
+  addEventListener('pointermove', e => { if (!b) return; const dx = e.clientX - b[0], dy = e.clientY - b[1]; if (!surukledi && Math.hypot(dx, dy) < 5) return; surukledi = true; kap.classList.add('tutuyor'); $('#ipucu').hidden = true; H.vb = [b[2] - dx / H.pd, b[3] - dy / H.pd, b[4], b[5]]; cancelAnimationFrame(kare); H.svg.setAttribute('viewBox', H.vb.join(' ')) })
+  for (const o of ['pointerup', 'pointercancel']) addEventListener(o, () => { b = null; kap.classList.remove('tutuyor') })
+}
+$('#yakin-dugme').innerHTML = ['yakinlas', 'uzaklas', 'tumune_don'].map(a => `<button type="button">${M.metin[a]}</button>`).join('')
+$$('#yakin-dugme button').forEach((b, i) => b.onclick = () => H && [() => yaklas(.6), () => yaklas(1.65), () => bak()][i]())
+$('#zemin').innerHTML = `<span>${M.metin.zemin}</span> ${['alti', 'kriz', 'acil'].map(z => `<span><i class="z-${z}"></i>${M.metin['z_' + z]}</span>`).join('')}`
+
+/* ---------- Süzgeç ve liste: haritanın yazılı karşılığı ---------- */
+const ILK = 40; let kadar = ILK
+$('.ulkeler').innerHTML = `<button type="button" data-ulke="">${M.metin.hepsi}</button>` + Object.keys(ozet.ulkeler).map(k => `<button type="button" data-ulke="${k}">${M.ulke[k]}</button>`).join('')
+$('.yillar').insertAdjacentHTML('beforeend', `<span class="secim">${Object.keys(ozet.sinirlar).map(y => `<button type="button" data-yil="${y}" aria-label="${t('yil_dugme', { n: +y })}">${y}</button>`).join('')}</span>`)
+$('.ulkeler').onclick = e => { const b = e.target.closest('button'); if (b) ulkeSec(b.dataset.ulke || null) }
+$('.yillar').onclick = e => { const b = e.target.closest('button'); if (!b) return; yil = +b.dataset.yil; hepsiniYaz(); takvimDiz(); if (secili) karneYaz() }
+function ulkeSec(u) { ulke = u; kadar = ILK; $('#ara').value = ''; kesifYaz(); adresYaz(); bak() }
+$('#gruplar').onclick = e => { const b = e.target.closest('button'); if (!b) return; grup = b.dataset.grup; suz = null; kadar = ILK; kesifYaz(b.dataset.grup) }
+$('#haller').onclick = e => { const b = e.target.closest('button'); if (!b) return; const h = b.dataset.hal; suz = suz === h ? null : h; kadar = ILK; kesifYaz(); $(`#haller [data-hal=${h}]`)?.focus() }
+$('#ara').oninput = () => { kadar = ILK; listeYaz() }
+
+function kesifYaz(odakGrup) {
+  if (suz && !topla(grup, suz)) suz = null
+  $$('button[data-ulke]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ulke === (ulke || '')))
+  const bolge = topla('k') + topla('n'), taze = topla('k', 'taze'), hic = ulke && !ozet.kaynak_en_yeni[ulke].wpdx
+  $('#kesif-ozet').textContent = `${t('a_kriz', { nerede: ulke ? M.ulke[ulke] : M.metin.bes_ulke, bolge, kriz: topla('k') })} ${hic ? t('a_w_hic') : t(taze ? 'a_taze_var' : 'a_taze_yok', { n: taze })}`
+  const kisi = (ulke ? ozet.nufus?.ulkeler[ulke] : ozet.nufus?.hepsi)?.kriz; $('#kesif-nufus').textContent = kisi >= 100 ? t('a_nufus', { n: yuvarla(kisi, dil) }) : ''
+  $('#gruplar').innerHTML = [['k', 'satir_kriz'], ['n', 'satir_alti']].map(([g, m]) => `<button type="button" data-grup="${g}" aria-pressed="${g === grup}">${M.metin[m].replace(/<small>.*/, '')} <b>${sayi(topla(g))}</b></button>`).join('')
+  $('#haller').innerHTML = gorunenHal(grup).map(h => `<button type="button" data-hal="${h}" aria-pressed="${h === suz}"${topla(grup, h) ? '' : ' disabled'}>${isaret(h)}${t('l_' + h)} <b>${sayi(topla(grup, h))}</b></button>`).join('')
+  if (odakGrup) $(`[data-grup=${odakGrup}]`).focus()
+  haritaBoya(); listeYaz()
+}
+function listeYaz() {
+  const q = sade($('#ara').value.trim()), l = $('#liste')
+  if (!ulke && !q && !suz) {   // ilk bakış: beş ülke yan yana
+    $('#liste-say').textContent = ''
+    const enCok = Math.max(...Object.keys(ozet.ulkeler).map(u => topla(grup, null, u)))
+    l.innerHTML = `<ul class="ulke-liste">${Object.keys(ozet.ulkeler).map(u => {
+      const n = topla(grup, null, u), son = HEPSI.filter(b => b.ulke === u && b.grup === grup).map(b => b.gun).sort().at(-1)
+      return `<li><button type="button" data-ulke="${u}"><span class="u">${M.ulke[u]}</span><span class="b">${t(grup === 'k' ? 'ulke_kriz' : 'ulke_alti', { bolge: sayim[u].bolge, kriz: n })}</span>
+        <span class="cubuk" style="width:${(n / enCok * 100).toFixed(1)}%">${gorunenHal(grup, u).map(h => topla(grup, h, u) ? `<i class="c-${h}" style="flex:${topla(grup, h, u)}"></i>` : '').join('')}</span>
+        <span class="s">${son ? t('ulke_son', { ay: ay(son) }) : M.metin.l_yok}</span></button></li>` }).join('')}</ul>`
+    l.querySelectorAll('button').forEach(b => b.onclick = () => { ulkeSec(b.dataset.ulke); $(`.ulkeler [data-ulke=${ulke}]`).focus({ preventScroll: true }) })
+    return
+  }
+  const sonuc = HEPSI.filter(b => (b.grup === grup || q && !suz) && (!ulke || b.ulke === ulke) && (!suz || halBul(b.k) === suz) && (!q || b.ara.includes(q))).sort((a, b) => b.k.aclik.duzey - a.k.aclik.duzey || a.k.ad.localeCompare(b.k.ad, dil))
+  $('#liste-say').textContent = t('liste_say', { n: sonuc.length })
+  l.innerHTML = !sonuc.length ? `<p class="bos">${M.metin.liste_bos}</p>` : `<ul class="bolge-liste">${sonuc.slice(0, kadar).map(({ no, k, gun: g }) => `<li><button type="button" data-no="${no}">${isaret(halBul(k))}<span class="a">${kacis(k.ad)}<small>${kacis([k.ust, !ulke && M.ulke[k.ulke]].filter(Boolean).join(', '))}</small></span><span class="t">${g ? ay(g) : k.su.wpdx.kayit ? M.metin.t_tarihsiz : M.metin.l_yok}<small>${t('duzey_kisa', { n: k.aclik.duzey })}</small></span></button></li>`).join('')}</ul>` +
+    (sonuc.length > kadar ? `<button type="button" class="daha">${t('daha', { n: Math.min(ILK, sonuc.length - kadar) })}</button>` : '')
+  l.querySelectorAll('[data-no]').forEach(b => b.onclick = () => { karneAc(b.dataset.no); bolgeyeGit(b.dataset.no) })
+  const d = l.querySelector('.daha'); if (d) d.onclick = () => { const ilk = kadar; kadar += ILK; listeYaz(); $$('.bolge-liste button')[ilk]?.focus() }
+}
+
+/* ---------- Ortak yazılar ---------- */
+function hepsiniYaz() {
+  sayim = say(karneler, sinirlar())
+  $$('button[data-yil]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.yil === yil))
+  takvimYaz(); kesifYaz(); notlariYaz(); adresYaz()
+}
+function notlariYaz() {
+  const enYuksek = Math.max(...HEPSI.map(b => b.k.aclik.duzey)), d = { ...ozet.nufus, ...yilDeger(), gun: gun(olcu), varsayilan: ozet.varsayilan, fark: ozet.cok_eski_farki, kitlik: enYuksek < 5 ? M.metin.kitlik_yok : '',
+    yardim_yer: Object.entries(sayim).filter(([, u]) => u.yardim).map(([k, u]) => t('yardim_say', { ad: M.ulke[k], n: u.yardim })).join(', ') }
+  $('#notlar').innerHTML = M.notlar.filter(x => (ozet.nufus || !x.includes('{nufus_yil}')) && [...x.matchAll(/\{(\w+)\}/g)].every(y => y[1] in d)).map(x => `<li>${x.replace(/\{(\w+)\}/g, (y, a) => a in d ? (typeof d[a] === 'number' ? sayi(d[a]) : d[a]) : y)}</li>`).join('')
+}
+const enYeni = k => Object.values(ozet.kaynak_en_yeni).map(x => x[k]).filter(Boolean).sort().at(-1)
+$('#kaynak-liste').innerHTML = `<dt>${M.metin.k_aclik}: <a href="https://fews.net/">FEWS NET</a></dt><dd>${t('k_aclik_ne', { ay: ay(HEPSI[0].k.aclik.baslangic) })}</dd>` +
+  (ozet.nufus ? `<dt>${M.metin.k_nufus}: <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP</a></dt><dd>${t('k_nufus_ne')}</dd>` : '') +
+  Object.entries(M.su).map(([k, v]) => `<dt>${M.metin.k_su}: <a href="${v.url}">${v.ad}</a></dt><dd>${v.ne} ${t('k_en_yeni', { gun: gun(enYeni(k)) })}</dd>`).join('') +
+  (M.metin.k_baska ? `<dt>${M.metin.k_baska}</dt><dd>${M.metin.k_baska_ne}</dd>` : '') + `<dt>${M.metin.k_soru}</dt><dd>${M.metin.k_soru_ne}</dd><dd class="onay">${M.metin.k_onay}</dd>`
+
+/* Adres: #<bölge kodu>&yil=5&ulke=KEN. Eski bağlantılar da çalışır, öteki dilin bağlantısı aynı yeri açar. */
 const oteki = $('#dil').getAttribute('href')
-function adresYaz() { const a = adres(); history.replaceState(null, '', a ? '#' + a : location.pathname + location.search); $('#dil').href = oteki + (a ? '#' + a : '') }
+function adresYaz() { const a = [secili || '', yil !== ozet.varsayilan && `yil=${yil}`, ulke && `ulke=${ulke}`].filter((x, i) => x || !i).join('&'); history.replaceState(null, '', a ? '#' + a : location.pathname + location.search); $('#dil').href = oteki + (a ? '#' + a : '') }
 function adresOku() {
   const [no, ...d] = decodeURIComponent(location.hash.slice(1)).split('&'), p = new URLSearchParams((no.includes('=') ? [no, ...d] : d).join('&'))
-  yil = ozet.sinirlar[p.get('yil')] ? +p.get('yil') : ozet.varsayilan; ulke = sayim?.[p.get('ulke')] || ozet.ulkeler[p.get('ulke')] ? p.get('ulke') : null
-  if (!tekSurum) mod = p.get('bak') === 'wpdx' ? 'w' : 'h'
+  yil = ozet.sinirlar[p.get('yil')] ? +p.get('yil') : ozet.varsayilan; ulke = ozet.ulkeler[p.get('ulke')] ? p.get('ulke') : null
   return karneler[no] ? no : null
 }
 
-$$('#tablo tbody tr').forEach((tr, i) => [0, 1, 2, 3].forEach(s => {
-  const h = 'kn'[i] + s, td = tr.insertCell(); td.className = 'h'
-  td.innerHTML = `<button type="button" class="${h}" data-h="${h}"><span></span></button>`
-  td.firstChild.onclick = () => { kutu = kutu === h ? null : h; sayilariYaz(); boya() }
-}))
-$('.ulkeler').innerHTML = `<button type="button" data-ulke="">${M.metin.hepsi}</button>` + Object.keys(ozet.ulkeler).map(k => `<button type="button" data-ulke="${k}">${M.ulke[k]}</button>`).join('')
-$('.yillar').insertAdjacentHTML('beforeend', `<span class="secim">${Object.keys(ozet.sinirlar).map(y => `<button type="button" data-yil="${y}" aria-label="${t('yil_dugme', { n: +y })}">${y}</button>`).join('')}</span>`)
-$$('button[data-ulke]').forEach(b => b.onclick = () => { ulke = b.dataset.ulke || null; sayilariYaz(); git() })
-$$('button[data-mod]').forEach(b => b.onclick = () => { mod = b.dataset.mod; sayilariYaz(); boya() })
-$$('button[data-yil]').forEach(b => b.onclick = () => { yil = +b.dataset.yil; sayilariYaz(); boya(); if (secili) karneYaz() })
-
-const enYeni = k => Object.values(ozet.kaynak_en_yeni).map(x => x[k]).filter(Boolean).sort().at(-1)
-$('#kaynak-liste').innerHTML = `<dt>${M.metin.k_aclik}: <a href="https://fews.net/">FEWS NET</a></dt><dd>${t('k_aclik_ne', { ay: ay(Object.values(karneler)[0].aclik.baslangic) })}</dd>` +
-  Object.entries(M.su).map(([k, v]) => `<dt>${M.metin.k_su}: <a href="${v.url}">${v.ad}</a></dt><dd>${v.ne} ${t('k_en_yeni', { gun: gun(enYeni(k)) })}</dd>`).join('') +
-  (tekSurum ? `<dt>${M.metin.k_baska}</dt><dd>${M.metin.k_baska_ne}</dd>` : '') + `<dt>${M.metin.k_soru}</dt><dd>${M.metin.k_soru_ne}</dd><dd class="onay">${M.metin.k_onay}</dd>`
-let ilk = adresOku(); secili = ilk; sayilariYaz(); secili = null
-
-/* Harita */
-const DOGU = [[29.3, -4.9], [51.6, 15]], HEPSI = [[2.2, -5.2], [51.8, 15.2]]
-const map = new maplibregl.Map({
-  container: 'harita', bounds: telefon ? DOGU : HEPSI, fitBoundsOptions: { padding: telefon ? 8 : 40 }, maxBounds: [[-24, -33], [64, 38]], minZoom: 2, maxZoom: 10,
-  dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: telefon, attributionControl: false, fadeDuration: 0,
-  style: { version: 8, sources: {}, layers: [{ id: 'deniz', type: 'background', paint: { 'background-color': renk('deniz') } }] },
-  locale: { 'NavigationControl.ZoomIn': M.metin.yakinlas, 'NavigationControl.ZoomOut': M.metin.uzaklas, 'Map.Title': M.metin.harita_ad, 'CooperativeGesturesHandler.MobileHelpText': M.metin.iki_parmak, 'CooperativeGesturesHandler.WindowsHelpText': M.metin.ctrl, 'CooperativeGesturesHandler.MacHelpText': M.metin.cmd },
-})
-map.touchZoomRotate.disableRotation()
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
-
-function git(sure = 900) {
-  const k = ulke ? ozet.ulkeler[ulke].kutu : null
-  map.fitBounds(k ? [[k[0], k[1]], [k[2], k[3]]] : HEPSI, { padding: telefon ? 12 : { top: 76, bottom: 40, left: 40, right: $('#karne').hidden ? 40 : 410 }, duration: sakin ? 0 : sure })
-}
-
-/* Çapraz çizgi deseni: "bilinmiyor" yalnız renkle anlatılmaz. */
-function desen(zemin, cizgi) {
-  const n = 16, c = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = c.getContext('2d')
-  x.fillStyle = zemin; x.fillRect(0, 0, n, n); x.strokeStyle = cizgi; x.lineWidth = 2
-  for (const d of [-n, 0, n]) { x.beginPath(); x.moveTo(d - 2, n + 2); x.lineTo(d + n + 2, -2); x.stroke() }
-  return x.getImageData(0, 0, n, n)
-}
-/* Bölgede yalnız en yeni kaydın günü durur (w: WPdx, h: hepsi, 20231230 gibi, bilinmiyorsa 0). Renk, seçilen sınıra göre o günden çıkar. */
-const kriz = ['>=', ['get', 'd'], KRIZ]
-function boyaRengi(m) {
-  const [taze, eski] = sinirlar().map(x => +x.replaceAll('-', '')), basamak = s => ['step', ['get', m], renk(s + 2), eski, renk(s + 1), taze, renk(s + 0)]
-  return ['case', kriz, basamak('k'), basamak('n')]
-}
-
-// Süzme, seçme ve üzerine gelme "durum" ile yapılır: katman yeniden kurulmaz, anında görünür.
-const durum = (ad, dolu = 1) => ['case', ['boolean', ['feature-state', ad], false], dolu, 0]
-const isaretle = (no, ad, deger) => no && map.getSource('bolge') && map.setFeatureState({ source: 'bolge', id: no }, { [ad]: deger })
-let uzerinde = null
-function uzerineGel(no) { if (no === uzerinde) return; isaretle(uzerinde, 'u', false); uzerinde = no; isaretle(no, 'u', true) }
-
-const KATMAN = tekSurum ? ['w'] : ['w', 'h'], boyali = {}
-function boya() {
-  if (!map.getLayer('soluk')) return
-  for (const m of KATMAN) if (boyali[m] !== yil) { boyali[m] = yil; map.setPaintProperty('renk-' + m, 'fill-color', boyaRengi(m)) }
-  if (!tekSurum) for (const x of ['renk-h', 'desen-h']) map.setPaintProperty(x, 'fill-opacity', mod === 'h' ? 1 : 0)
-  for (const [no, k] of Object.entries(karneler)) isaretle(no, 'g', !!kutu && (k.aclik.duzey >= KRIZ ? 'k' : 'n') + SUTUN[halBul(k)] !== kutu)
-}
-
-map.on('load', async () => {
-  const [bolgeler, sinir, cevre] = await Promise.all([al('bolgeler'), al('ulke_siniri'), al('cevre')]).catch(hataGoster)
-  map.addImage('k3', desen(renk('k3'), renk('k3-cizgi')), { pixelRatio: 2 }); map.addImage('n3', desen(renk('n3'), renk('n3-cizgi')), { pixelRatio: 2 })
-  map.addSource('cevre', { type: 'geojson', data: cevre })
-  map.addSource('sinir', { type: 'geojson', data: sinir, tolerance: .1 })
-  map.addSource('bolge', { type: 'geojson', data: bolgeler, tolerance: .1, promoteId: 'no' })
-  map.addLayer({ id: 'kara', type: 'fill', source: 'cevre', paint: { 'fill-color': renk('kara') } })
-  map.addLayer({ id: 'kara-cizgi', type: 'line', source: 'cevre', filter: ['==', ['get', 'k'], 0], paint: { 'line-color': renk('kara-cizgi'), 'line-width': 1 } })
-  // WPdx katmanı altta hep durur, kaynakların toplamı üstünde açılıp kapanır: geçiş böyle görünür.
-  for (const m of KATMAN) {
-    boyali[m] = yil
-    const gecis = { 'fill-opacity': 1, 'fill-opacity-transition': { duration: sakin ? 0 : 700 } }
-    map.addLayer({ id: 'renk-' + m, type: 'fill', source: 'bolge', filter: ['!=', ['get', m], 0], paint: { ...gecis, 'fill-antialias': false, 'fill-color': boyaRengi(m) } })
-    map.addLayer({ id: 'desen-' + m, type: 'fill', source: 'bolge', filter: ['==', ['get', m], 0], paint: { ...gecis, 'fill-antialias': false, 'fill-pattern': ['case', kriz, 'k3', 'n3'] } })
-  }
-  map.addLayer({ id: 'soluk', type: 'fill', source: 'bolge', paint: { 'fill-color': renk('kara'), 'fill-opacity': durum('g', .9) } })
-  map.addLayer({ id: 'ince', type: 'line', source: 'bolge', paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, .15, 7, .8], 'line-opacity': .75 } })
-  map.addLayer({ id: 'acil', type: 'line', source: 'bolge', filter: ['==', ['get', 'd'], 4], paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1, 7, 2.6] } })
-  map.addLayer({ id: 'ulke', type: 'line', source: 'sinir', paint: { 'line-color': renk('sinir'), 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 2] } })
-  map.addLayer({ id: 'uzeri', type: 'line', source: 'bolge', paint: { 'line-opacity': durum('u'), 'line-color': renk('murekkep'), 'line-width': 2 } })
-  map.addLayer({ id: 'secili-dis', type: 'line', source: 'bolge', paint: { 'line-opacity': durum('s'), 'line-color': '#fff', 'line-width': 7 } })
-  map.addLayer({ id: 'secili', type: 'line', source: 'bolge', paint: { 'line-opacity': durum('s'), 'line-color': renk('murekkep'), 'line-width': 3 } })
-  const disi = M.metin.kapsam_disi.replace(' ', '<br>')
-  for (const [ad, x, y, dis] of [[M.ulke.NGA, 7.9, 9.3], [M.ulke.ETH, 39.4, 9.2], [M.ulke.SOM, 46.3, 5.1], [M.ulke.KEN, 37.6, .4], [M.ulke.UGA, 32.4, 1.6], [disi, 20.5, 6.6, 1], [disi, 30.6, 11.5, 1], [disi, 33.3, -4.1, 1]]) {
-    const e = document.createElement('div'); e.className = 'ulke-adi' + (dis ? ' dis' : ''); e.innerHTML = ad
-    new maplibregl.Marker({ element: e }).setLngLat([x, y]).addTo(map)
-  }
-  $('#yukleniyor').remove(); boya()
-
-  const altinda = p => map.queryRenderedFeatures(p, { layers: ['renk-w', 'desen-w'] })[0]?.properties.no
-  map.on('click', e => { const no = altinda(e.point); if (no) { karneAc(no); acikYereAl(e) } else karneKapat() })
-  if (matchMedia('(hover:hover)').matches) {
-    const ip = $('#ipucu')
-    map.on('mousemove', e => {
-      const no = altinda(e.point), kara = !no && map.queryRenderedFeatures(e.point, { layers: ['kara'] }).length
-      map.getCanvas().style.cursor = no ? 'pointer' : ''; uzerineGel(no)
-      ip.hidden = !no && !kara; if (ip.hidden) return
-      ip.textContent = no ? `${karneler[no].ad}, ${M.ulke[karneler[no].ulke]}` : M.metin.kapsam_disi_uzun
-      const kutu = $('#harita').getBoundingClientRect(), saga = e.point.x > kutu.width - 240
-      ip.style.cssText = saga ? `right:${kutu.width - e.point.x + 14}px;top:${e.point.y + 14}px` : `left:${e.point.x + 14}px;top:${e.point.y + 14}px`
-    })
-    map.on('mouseout', () => { ip.hidden = true; uzerineGel(null) })
-  }
-  for (const f of bolgeler.features) yerler[f.properties.no] = f.geometry
-  if (ilk) { karneAc(ilk, false); bolgeyeGit(ilk, 0) } else if (ulke) git(0)
-  addEventListener('hashchange', () => { const no = adresOku(); if (!no) karneKapat(); else secili = no; sayilariYaz(); boya(); if (no) { secili = null; karneAc(no); bolgeyeGit(no) } else git() })
-  document.documentElement.dataset.hazir = '1'
-})
-
-/* Karne tıklanan bölgenin üstünü örtmesin: telefonda alttan, geniş ekranda sağdan açılıyor. */
-function acikYereAl(e) {
-  const h = $('#harita').getBoundingClientRect(), sure = sakin ? 0 : 500
-  if (telefon) {
-    const acik = innerHeight - $('#karne').offsetHeight, ust = h.top - $('.harita-alani').getBoundingClientRect().top
-    $('.harita-alani').scrollIntoView({ behavior: sakin ? 'instant' : 'smooth' })
-    map.easeTo({ center: e.lngLat, offset: [0, (acik - ust) / 2 - h.height / 2], duration: sure })
-  } else if (e.point.x > h.width - 430) map.panBy([e.point.x - h.width + 480, 0], { duration: sure })
-}
-
-/* Adresle açılan bölge: haritada ortaya gelir, karnenin altında kalmaz. */
-const yerler = {}
-function bolgeyeGit(no, sure = 900) {
-  const n = yerler[no].coordinates.flat(yerler[no].type === 'Polygon' ? 1 : 2), x = n.map(a => a[0]), y = n.map(a => a[1]), k = [[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]]
-  if (!telefon) return map.fitBounds(k, { padding: { top: 90, bottom: 50, left: 50, right: 430 }, maxZoom: 7.5, duration: sakin ? 0 : sure })
-  const h = $('#harita').getBoundingClientRect(), ust = h.top - $('.harita-alani').getBoundingClientRect().top, acik = Math.max(120, innerHeight - $('#karne').offsetHeight - ust), c = map.cameraForBounds(k, { padding: 20, maxZoom: 6.5 })
-  $('.harita-alani').scrollIntoView({ behavior: 'instant' }); map.easeTo({ center: c.center, zoom: Math.max(4, c.zoom - 1), offset: [0, acik / 2 - h.height / 2], duration: sakin ? 0 : sure })
-}
-
-/* Karne */
+/* ---------- Karne ---------- */
+// Nüfus: yuvarlama ve cümleler ortak (hesap.js, metin.toml). Veri gelmemişse satır hiç çıkmaz. Yaşayan ile aç olan karıştırılmaz.
+const nufusYaz = k => { const n = k.nufus; return !ozet.nufus ? '' : `<p class="nufus"><b>${n == null ? t('n_yok') : n === 0 ? t('n_sifir') : n < 100 ? t('n_az') : t('n_kisi', { n: yuvarla(n, dil) })}</b> ${n ? t('n_degil') : ''} ${k.nufus_guvensiz ? t('n_guvensiz') : ''} <span class="k">${n == null ? '' : t('n_kaynak')}</span></p>` }
 function karneAc(no, odak = true) {
-  isaretle(secili, 's', false); secili = no; isaretle(no, 's', true); $('#ipucu').hidden = true
+  if ($('#karne').hidden) donus = document.activeElement
+  secili = no; vurgula(no, 1); $('#ipucu').hidden = true; $$('.dolu .secili').forEach(e => e.classList.remove('secili')); noktalar.get(no)?.classList.add('secili')
   karneYaz(); const a = $('#karne'); a.hidden = false; a.scrollTop = 0; if (odak) a.focus({ preventScroll: true }); adresYaz()
 }
 function karneYaz() {
-  const k = karneler[secili], krizde = k.aclik.duzey >= KRIZ, kod = h => (krizde ? 'k' : 'n') + SUTUN[h], hw = halBul(k, 'w'), hh = tekSurum ? hw : halBul(k, 'h'), S = M.su
-  const bas = h => M.metin[krizde ? (h === 'taze' ? 'h_kriz_taze' : 'h_kor') : (h === 'taze' ? 'h_alti_taze' : 'h_alti')], halYazi = h => t('hal_' + h)
-  const dolu = Object.keys(k.su).filter(a => k.su[a].kayit), wk = k.su.wpdx.kurum, tek = dolu.map(a => S[a].kurum).find(Boolean)
-  const kurum = [wk ? t('kurum_wpdx', { n: wk }) : tek ? t('kurum_tek', { ad: tek }) : '', ...dolu.map(a => (wk || tek ? S[a].kurum_yok : S[a].kurum_yok_tek) || '')].filter(Boolean)
-  const adet = s => !s.kayit ? M.metin.t_yok : s.kuyu ? t('t_kuyu', { n: s.kuyu, kayit: s.kayit }) : sayi(s.kayit)
-  const satir = (ad, s) => `<tr><th scope="row">${S[ad].ad}</th><td>${adet(s)}</td><td>${s.kayit ? `<i class="hal k${SUTUN[hal(s, sinirlar())]}"></i>${s.en_yeni ? gun(s.en_yeni) : M.metin.t_tarihsiz}` : ''}</td></tr>`
-  const hukum = tekSurum ? t('b_wpdx', { hal: halYazi(hw) }) : t(tekKaynak(k.ulke) ? 'b_tek' : 'b_birlikte', { hal: halYazi(hh) })
+  const k = karneler[secili], kriz = k.aclik.duzey >= KRIZ, h = halBul(k), S = M.su, w = k.su.wpdx
+  const bas = M.metin[kriz ? (h === 'taze' ? 'h_kriz_taze' : 'h_kor') : (h === 'taze' ? 'h_alti_taze' : 'h_alti')]
+  const satir = ([ad, s]) => `<tr><th scope="row">${S[ad]?.ad || ad}</th><td>${s.kayit ? sayi(s.kayit) : M.metin.t_yok}</td><td>${s.kayit ? (s.en_yeni ? gun(s.en_yeni) : M.metin.t_tarihsiz) : ''}</td></tr>`
   $('#karne').innerHTML = `<button type="button" class="kapat" aria-label="${M.metin.karne_kapat}">×</button>
     <h2>${kacis(k.ad)}</h2><p class="yer">${kacis([k.ust, M.ulke[k.ulke]].filter(Boolean).join(', '))}</p>${k.kusak ? `<p class="kusak">${t('karne_kusak', { ad: kacis(k.kusak) })}</p>` : ''}
-    <div class="hukum"><i class="${kod(hh)}"></i><p><b>${bas(hh)}</b><br>${hukum}</p>
-    ${tekSurum || tekKaynak(k.ulke) ? '' : `<i class="${kod(hw)}"></i><p>${t('b_wpdx', { hal: halYazi(hw) })}</p>`}</div>
+    <div class="hukum">${isaret(h)}<p><b>${bas}</b><br>${t('b_wpdx', { hal: t('hal_' + h) })}</p></div>
+    ${nufusYaz(k)}
     <h3>${M.metin.duzey_baslik}</h3>
-    <ol class="duzey" style="list-style:none;padding:0;margin-bottom:0">${[1, 2, 3, 4, 5].map(d => `<li${d === k.aclik.duzey ? ' class="su" aria-current="true"' : ''}>${d}<br>${M.metin['duzey_' + d]}</li>`).join('')}</ol>
+    <ol class="duzey">${[1, 2, 3, 4, 5].map(d => `<li class="d${d}"${d === k.aclik.duzey ? ' aria-current="true"' : ''}><b>${d}</b>${M.metin['duzey_' + d]}</li>`).join('')}</ol>
     <p class="k">${t('duzey_kaynak', { ay: ay(k.aclik.baslangic) })}</p>
-    ${k.aclik.yardim_dahil ? `<p class="yardim">${M.metin.yardim}</p>` : ''}
+    ${k.aclik.yardim_dahil ? `<p class="not">${M.metin.yardim}</p>` : ''}
     <h3>${M.metin.su_baslik}</h3>
-    <table><thead><tr><th scope="col">${M.metin.t_kaynak}</th><th scope="col">${M.metin.t_kayit}</th><th scope="col">${M.metin.t_en_yeni}</th></tr></thead><tbody>${Object.entries(k.su).map(([ad, s]) => satir(ad, s)).join('')}</tbody></table>
-    <p class="k">${[...(kurum.length ? kurum : [M.metin.kurum_yok]), ...dolu.map(a => S[a].karne_notu).filter(Boolean)].join(' ')}</p>
-    ${!tekSurum && yalnizToplu(k, sinirlar()) ? `<p class="yardim">${t('karne_toplu', { en_az: ozet.toplu_en_az })}</p>` : ''}
-    ${k.sinir_otesi ? `<p class="yardim">${t('karne_otesi', { n: k.sinir_otesi.kuyu, gun: gun(k.sinir_otesi.en_yeni) })}</p>` : ''}
-    <p class="uyari">${M.metin.karne_uyari}</p>`
+    <table><thead><tr><th scope="col">${M.metin.t_kaynak}</th><th scope="col">${M.metin.t_kayit}</th><th scope="col">${M.metin.t_en_yeni}</th></tr></thead><tbody>${Object.entries(k.su).map(satir).join('')}</tbody></table>
+    <p class="k">${w.kurum ? t('kurum_wpdx', { n: w.kurum }) : M.metin.kurum_yok}</p>
+    <p class="not">${M.metin.karne_uyari}</p>
+    <button type="button" class="goster">${M.metin.haritada_gor}</button>`
   $('#karne .kapat').onclick = karneKapat
+  $('#karne .goster').onclick = () => { const no = secili; if (dar.matches) karneKapat(); $('#harita-kap').scrollIntoView({ behavior: sakin ? 'instant' : 'smooth', block: 'center' }); if (H) { vurgula(no, 1); bolgeyeGit(no) } else { ilkBolge = no } }
 }
+let ilkBolge = null
 function karneKapat() {
-  if (!secili) return
-  isaretle(secili, 's', false); secili = null; $('#karne').hidden = true; adresYaz()
+  if ($('#karne').hidden) return
+  vurgula(secili, 0); noktalar.get(secili)?.classList.remove('secili'); secili = null; $('#karne').hidden = true; adresYaz()
+  if (donus?.isConnected) donus.focus({ preventScroll: true })
 }
 addEventListener('keydown', e => e.key === 'Escape' && karneKapat())
-window.haritaDeneme = map
+
+/* Fareyle üzerine gelince ad ve tarih */
+function ipucu(e) {
+  const ip = $('#ipucu'), no = e.target.dataset?.no; if (e.pointerType !== 'mouse') return; ip.hidden = !no || surukledi && e.buttons; if (!no) return
+  const k = karneler[no], s = k.su.wpdx
+  ip.innerHTML = `<b>${kacis(k.ad)}</b>, ${M.ulke[k.ulke]}<br>${s.en_yeni ? t('ulke_son', { ay: ay(s.en_yeni) }) : t('l_' + halBul(k))}<br>${t('duzey_kisa', { n: k.aclik.duzey })}: ${M.metin['duzey_' + k.aclik.duzey]}`
+  const saga = e.clientX > innerWidth - 260; ip.style.cssText = `top:${Math.min(e.clientY + 15, innerHeight - 90)}px;` + (saga ? `right:${innerWidth - e.clientX + 14}px` : `left:${e.clientX + 14}px`)
+}
+grafik.addEventListener('pointermove', ipucu); grafik.addEventListener('pointerleave', () => { $('#ipucu').hidden = true })
+grafik.addEventListener('click', e => { const no = e.target.dataset?.no; if (no) karneAc(no) })
+
+/* ---------- Başla ---------- */
+const ilk = adresOku(); sayim = say(karneler, sinirlar()); secili = ilk
+takvimKur(); hepsiniYaz(); takvimDiz()
+if (ilk) karneAc(ilk, false)
+// 1,8 MB'lık sınır dosyası, harita ekrana yaklaşınca iner
+const basla = () => haritaKur().then(() => { if (ilkBolge) { vurgula(ilkBolge, 1); bolgeyeGit(ilkBolge) } document.documentElement.dataset.hazir = '1' })
+if (ilk || ulke) basla(); else new IntersectionObserver((g, o) => { if (g[0].isIntersecting) { o.disconnect(); basla() } }, { rootMargin: '900px' }).observe($('#kesif'))
+dar.addEventListener('change', () => { takvimDiz(); if (H) { yerlestir(); bak(false) } })
+addEventListener('hashchange', () => { const no = adresOku(); hepsiniYaz(); takvimDiz(); bak(); if (no) { karneAc(no); bolgeyeGit(no) } else karneKapat() })

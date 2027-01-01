@@ -193,6 +193,32 @@ water_typ = "Su noktasının türü"
 x = "Boylam"
 y = "Enlem"
 
+[kaynak.ghs_pop]              # nüfus ızgarası. Bölgelere kod/temizle/nufus.py toplar
+ad = "GHS-POP R2023A nüfus ızgarası"
+yil = 2025                    # sayfada, tablolarda ve veritabanında yazan yıl buradan okunur
+tek_dosya = true              # bütün dünya tek dosya, ülke başına istenmez
+adres = "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/54009/1000m/2025/GHS_POP_E2025_GLOBE_R2023A_54009_1000_V1_0.tif"
+adres_100m = "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/54009/100m/2025/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0.tif"   # 5,7 GB, indirilmez: yalnız bölge sınırlarının geçtiği pencereler uzaktan okunur
+kucuk_km2 = 25                # bundan küçük bölgenin tahmini "güvenilir değil" işareti alır. Gerekçesi raporlar/nufus-kiyas.txt
+klasor = "veri/acik/ham/ghs_pop"
+beklenen = ["koordinat", "hucre_m", "veri_yok", "toplam_kisi"]
+hucre_m = 1000
+yenilenme = "Beş yıllık adımlarla, yeni sürüm çıkınca"
+birim = "Hücre başına kişi, tahmin. Mollweide (ESRI:54009), 1 km"
+kusur = [
+  "2025 gözlem değil projeksiyondur: sayım ve idari birim verisinden (CIESIN GPWv4.11) ileri götürülmüş, yapıların hacmine göre hücrelere dağıtılmıştır",
+  "Ülke toplamları BM'nin World Population Prospects 2022 verisine dayanır, BM ile kıyas bağımsız bir sınama değildir",
+  "JRC'nin sitesi kapalıyken bağlantı hata yerine 102.751 baytlık bir web sayfası döndürüyor, indirici bunu dosya saymaz",
+]
+[kaynak.ghs_pop.izin]
+harita_ve_tablo = "Evet"
+ham_satirlar = "Evet"
+ticari = "Evet"
+sart = "CC BY 4.0. Kaynak, izin bağlantısı ve değişiklik yapıldığı (bölgelere toplandığı) yazılır, onaylıyorlarmış gibi göstermek yok"
+[kaynak.ghs_pop.sutun_aciklamasi]
+toplam_kisi = "Bütün hücrelerin toplamı, dosyanın sonuna kadar sağlam okunduğunu gösterir"
+veri_yok = "Değeri olmayan hücrenin işareti (deniz), toplama girmez"
+
 [kaynak.iklim]
 ad = "Kağıttaki Orman iklim tabloları"
 orman = "../../KagittakiOrman"      # yalnız okunur

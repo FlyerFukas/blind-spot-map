@@ -10,6 +10,12 @@ export const bak = (k, mod) => mod === 'w' ? k.su.wpdx : { kayit: Object.values(
 // Taze görünen bölgenin taze kayıtlarının hepsi toplu kaydedilmişse doğru. tek_en_yeni yalnız en_yeni'den farklıysa yazılır.
 export const yalnizToplu = (k, sinir) => !!k.tek_en_yeni && hal(bak(k, 'h'), sinir) === 'taze' && (k.tek_en_yeni === 'yok' || k.tek_en_yeni < sinir[0])
 
+// Ekranda nüfus: iki anlamlı basamağa, on milyondan büyükse milyona yuvarlanır. 123.456 -> "120 bin" / "120,000". 100'den azı ve sıfırı sayfa kendi cümlesiyle yazar.
+export function yuvarla(n, dil) {
+  const adim = Math.max(10, n >= 1e7 ? 1e6 : 10 ** (Math.floor(Math.log10(n)) - 1)), y = Math.round(n / adim) * adim, tr = dil === 'tr', yaz = x => x.toLocaleString(tr ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 1 })
+  return y >= 1e6 ? `${yaz(y / 1e6)} ${tr ? 'milyon' : 'million'}` : tr && y >= 1e4 ? `${yaz(y / 1e3)} bin` : yaz(y)
+}
+
 /* Ülke başına sayılar. w ve h: önce krizdeki (k), sonra krizin altındaki (n) bölgeler, hallere göre. */
 export function say(karneler, sinir) {
   const c = {}, art = (o, a, n = 1) => { o[a] = (o[a] || 0) + n }

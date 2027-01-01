@@ -9,6 +9,7 @@ from pathlib import Path
 import psycopg
 from psycopg import sql
 from yukle import AYAR, ULKELER, KOK, BozukVeri, yukle
+sys.path.insert(0, str(KOK / "kod/temizle")); import nufus
 
 ANA = os.environ.get("KORNOKTA_VT", "kornokta")   # asıl veritabanının adı, başka adla denemek için ortam değişkeni
 BURASI = Path(__file__).resolve().parent
@@ -88,7 +89,7 @@ def kur(vt=ANA, ulkeler=None, il=None, sonrasi=None):
 
 def _kur(vt, ulkeler, il, sonrasi):
     """sonrasi(c, ad): test için. Her SQL dosyasından sonra çağrılır, veriyi bilerek bozup kurulumun durduğunu denemeye yarar."""
-    ulkeler = list(ulkeler or ULKELER); yeni = f"{vt}_yeni"; bas = t = time.time(); I = sql.Identifier
+    ulkeler = list(ulkeler or ULKELER); [nufus.hazirla(u) for u in ulkeler]; yeni = f"{vt}_yeni"; bas = t = time.time(); I = sql.Identifier
     with baglan("postgres", autocommit=True) as y:
         if not y.execute("SELECT 1 FROM pg_roles WHERE rolname = 'kornokta_ajan'").fetchone(): y.execute("CREATE ROLE kornokta_ajan LOGIN")
         y.execute(sql.SQL("ALTER ROLE kornokta_ajan PASSWORD {}").format(parolalar()["KORNOKTA_AJAN_PAROLA"]))

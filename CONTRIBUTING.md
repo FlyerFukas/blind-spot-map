@@ -41,10 +41,10 @@ They need no model. Tests that read the database are skipped if you have not bui
 
 ## Change the site
 
-Edit the files in `harita/`, never the ones in `docs/`. To see your change, download the two sources once and build:
+Edit the files in `harita/`, never the ones in `docs/`. To see your change, download the three sources once and build. The first build also adds up the population of every area, which takes a few minutes per country and needs the internet:
 
 ```
-python -X utf8 kod/indir/indir.py wpdx fews_aclik
+python -X utf8 kod/indir/indir.py wpdx fews_aclik ghs_pop
 python -X utf8 kod/birlestir/uret.py izinli
 python -X utf8 kod/birlestir/uret.py --ac
 ```
@@ -77,12 +77,11 @@ Only countries with FEWS NET hunger data can work. Please open an issue first, b
 
 1. Add a block to `ayar/ulkeler.toml` (name, HDX name, two-letter code).
 2. Add the country to `ULKELER` in `kod/birlestir/kaynaklar.py`, and its name in both languages under `[ulke]` in `harita/metin.toml`.
-3. Download: `python -X utf8 kod/indir/indir.py wpdx fews_aclik XXX` with the three-letter code.
+3. Download: `python -X utf8 kod/indir/indir.py wpdx fews_aclik XXX` with the three-letter code, and `ghs_pop` once without a code.
 4. Build. It stops because the totals changed. Check the new counts, then update `BEKLENEN`.
-5. Put the country name on the map: add `M.ulke.XXX` with a longitude and latitude to the label list in `harita/harita.js` (search for `M.ulke.NGA`).
-6. Add its English name to `ic` in `kod/birlestir/sinir.py`, so the background map treats it as one of ours.
-7. Update the fixed counts in `test/test_yayin.py` (2589 areas, 772 in crisis), then run the tests on your own build.
-8. Check that the country fits the map view (`HEPSI` in `harita/harita.js`) and the sharing image (`kod/birlestir/paylasim.py`), and look for "five" and "beş" in `harita/metin.toml`.
+5. Put the country name on the map: add the code with a longitude and latitude to `ETIKET` in `harita/harita.js`.
+6. Update the fixed counts in `test/test_yayin.py` (2589 areas, 772 in crisis), then run the tests on your own build.
+7. Check that the country fits the map view, and look for "five" and "beş" in `harita/metin.toml`. The maintainer remakes the sharing images.
 
 ## Add a water source
 

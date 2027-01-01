@@ -23,45 +23,6 @@ en = "Map of five countries. In the dark areas hunger is at crisis level and wat
 [metin.taslak]
 tr = "Taslak, {gun}. Sayılar kontrol ediliyor."
 en = "Draft, {gun}. Still being checked."
-[metin.giris]
-tr = "Haritadaki koyu turuncu, kırmızı ve siyah yerlerde açlık kriz düzeyinde, ama su noktası kaydı {yil} yıldan eski, tarihi bilinmiyor ya da hiç kayıt bulunamadı. Bunlara <b>kör nokta</b> diyoruz."
-en = "In the dark orange, red and black areas hunger is at crisis level, but the water point records are more than {yil} {yil_ad} old, have no date, or could not be found at all. We call these <b>blind spots</b>."
-izinli_tr = "Haritadaki koyu turuncu, kırmızı ve siyah yerlerde açlık kriz düzeyinde, ama WPdx'teki su noktası kaydı {yil} yıldan eski, tarihi bilinmiyor ya da hiç kayıt yok. Bunlara <b>kör nokta</b> diyoruz."
-izinli_en = "In the dark orange, red and black areas hunger is at crisis level, but the water point records in WPdx are more than {yil} {yil_ad} old, have no date, or do not exist. We call these <b>blind spots</b>."
-
-[metin.gecis_baslik]
-tr = "Hangi kayıtlara bakalım?"
-en = "Which records should we look at?"
-izinli_tr = "Su kayıtları ne kadar yeni?"
-izinli_en = "How recent are the water records?"
-[metin.mod_w]
-surum = "tam"
-tr = "Yalnız WPdx"
-en = "WPdx only"
-[metin.mod_h]
-surum = "tam"
-tr = "Dört kaynak birlikte"
-en = "Four sources together"
-[metin.mod_alt]
-surum = "tam"
-tr = "krizdeki bölgede taze kayıt"
-en = "crisis areas, fresh record"
-[metin.iz_kriz]
-surum = "izinli"
-tr = "Açlık krizde"
-en = "Hunger in crisis"
-[metin.iz_kriz_alt]
-surum = "izinli"
-tr = "bölge"
-en = "areas"
-[metin.iz_taze]
-surum = "izinli"
-tr = "Taze kaydı olan"
-en = "With a fresh record"
-[metin.iz_taze_alt]
-surum = "izinli"
-tr = "bunların içinde, WPdx'te"
-en = "of these areas, in WPdx"
 [metin.iz_baska]
 surum = "izinli"
 tr = "<b>Su için burada yalnız WPdx'e bakıldı.</b> Bazı kurumların verisi izin verilmediği ya da izin beklendiği için bu haritada yok. Yani buradaki bir kör nokta için başka yerde kayıt bulunabilir."
@@ -73,35 +34,9 @@ en = "Five countries"
 [metin.a_kriz]
 tr = "{nerede}: {bolge} bölgenin {kriz} tanesinde açlık krizde."
 en = "{nerede}: hunger is at crisis level in {kriz} of {bolge} areas."
-[metin.a_w_var]
-tr = "WPdx'te bunların {n} tanesi için {son_yil}dan kayıt var."
-en = "WPdx has records from the {son_yil} for {n} of them."
-[metin.a_w_yok]
-tr = "WPdx'te bunların hiçbiri için {son_yil}dan kayıt yok."
-en = "WPdx has no record from the {son_yil} for any of them."
 [metin.a_w_hic]
-surum = "izinli"
 tr = "WPdx'te bu ülke için hiç kayıt yok."
 en = "WPdx has no records at all for this country."
-[metin.a_tek_var]
-surum = "tam"
-tr = "Bu ülkede şimdilik yalnız WPdx'e bakıldı. Krizdeki bölgelerin {n} tanesinde {son_yil}dan kayıt var."
-en = "For this country we have only looked at WPdx so far. {n} of the crisis areas have a record from the {son_yil}."
-en_1 = "For this country we have only looked at WPdx so far. {n} of the crisis areas has a record from the {son_yil}."
-[metin.a_tek_yok]
-surum = "tam"
-tr = "Bu ülkede şimdilik yalnız WPdx'e bakıldı. Krizdeki bölgelerin hiçbirinde {son_yil}dan kayıt yok."
-en = "For this country we have only looked at WPdx so far. None of the crisis areas has a record from the {son_yil}."
-[metin.a_h_var]
-surum = "tam"
-tr = "Dağınık duran kaynaklar birleşince {n} tanesinde {son_yil}dan kayıt çıkıyor{bolum}."
-en = "When scattered sources are combined, {n} of them have a record from the {son_yil}{bolum}."
-en_1 = "When scattered sources are combined, {n} of them has a record from the {son_yil}{bolum}."
-[metin.a_h_yok]
-surum = "tam"
-tr = "Dağınık duran kaynaklar birleşince de hiçbirinde {son_yil}dan kayıt çıkmıyor."
-en = "Even when scattered sources are combined, none of them has a record from the {son_yil}."
-
 [metin.harita]
 tr = "Harita"
 en = "Map"
@@ -111,9 +46,6 @@ en = "Go to country"
 [metin.hepsi]
 tr = "Hepsi"
 en = "All"
-[metin.telefon_not]
-tr = "Nijerya batıda, bu görünümün dışında kalıyor. Görmek için düğmesine basın."
-en = "Nigeria is further west, outside this view. Tap its button to see it."
 [metin.yukleniyor]
 tr = "Harita yükleniyor"
 en = "Loading the map"
@@ -123,74 +55,22 @@ en = "The map could not be loaded. Please refresh the page."
 [metin.js_yok]
 tr = "Bu harita için tarayıcıda JavaScript açık olmalı."
 en = "This map needs JavaScript to be turned on in your browser."
-[metin.kapsam_disi]
-tr = "Kapsam dışı"
-en = "Not covered"
-[metin.kapsam_disi_uzun]
-tr = "Kapsam dışı, incelenmedi"
-en = "Not covered, not reviewed"
 [metin.yakinlas]
 tr = "Yakınlaş"
 en = "Zoom in"
 [metin.uzaklas]
 tr = "Uzaklaş"
 en = "Zoom out"
-[metin.harita_ad]
-tr = "Beş ülkenin kör nokta haritası"
-en = "Blind spot map of five countries"
-[metin.iki_parmak]
-tr = "Haritayı iki parmakla kaydırın"
-en = "Use two fingers to move the map"
-[metin.ctrl]
-tr = "Yakınlaşmak için Ctrl ile kaydırın"
-en = "Use Ctrl and scroll to zoom"
-[metin.cmd]
-tr = "Yakınlaşmak için Cmd ile kaydırın"
-en = "Use Cmd and scroll to zoom"
-
-[metin.anahtar_baslik]
-tr = "Renkler ne diyor?"
-en = "What do the colours say?"
-[metin.yil_soru]
-tr = "Kaç yıla kadar taze sayalım?"
-en = "How many years count as fresh?"
 [metin.yil_dugme]
 tr = "{n} yıl"
 en = "{n} years"
 en_1 = "{n} year"
-[metin.anahtar_not]
-tr = "Sayılar bölge sayısıdır. Bir kutuya basınca haritada yalnız o bölgeler kalır."
-en = "The figures are numbers of areas. Press a box to keep only those areas on the map."
-[metin.kor_say]
-tr = "Kör nokta: {n} bölge"
-en = "Blind spots: {n} areas"
-en_1 = "Blind spots: {n} area"
-izinli_tr = "Kör nokta (WPdx): {n} bölge"
-izinli_en = "Blind spots (WPdx): {n} areas"
-[metin.sutun_taze]
-tr = "Taze<small>{son_yil}</small>"
-en = "Fresh<small>{son_yil}</small>"
-[metin.sutun_eski]
-tr = "Eski<small>{yil}-{yil2} yıl</small>"
-en = "Old<small>{yil}-{yil2} years</small>"
-[metin.sutun_cok_eski]
-tr = "Çok eski<small>{yil2} yıl üstü</small>"
-en = "Very old<small>{yil2}+ years</small>"
-[metin.sutun_yok]
-tr = "Bilinmiyor<small>kayıt ya da tarih yok</small>"
-en = "Unknown<small>no record or no date</small>"
 [metin.satir_kriz]
 tr = "Açlık krizde<small>düzey 3 ve 4</small>"
 en = "In crisis<small>phases 3 and 4</small>"
 [metin.satir_alti]
 tr = "Krizin altında<small>düzey 1 ve 2</small>"
 en = "Below crisis<small>phases 1 and 2</small>"
-[metin.isaret_disi]
-tr = "Kapsam dışı ülke. Bu haritada incelenmedi."
-en = "Country not covered. Not reviewed for this map."
-[metin.isaret_acil]
-tr = "Beyaz çizgi: açlık acil durumda (düzey 4)."
-en = "White outline: hunger at emergency level (phase 4)."
 [metin.uyari]
 tr = "Kayıt olmaması su yok demek değildir. Krizin altındaki bir yerde bilgi yoksa orada sorun olmadığını da söyleyemeyiz."
 en = "No record does not mean no water. And where an area below crisis has no information, we cannot say that all is well there."
@@ -202,7 +82,7 @@ en = "{n} questions put to this data"
 tr = "Kurum raporlarından seçildi. Cevaplar {gun} günü eldeki dosyalardan hesaplandı. Buradaki \"taze\", son {varsayilan} yıl demektir ve yukarıdaki yıl seçimiyle değişmez."
 en = "Chosen from reports by aid and early warning organisations. The answers were worked out from the files we held on {gun}. Here \"fresh\" always means the last {varsayilan} years, whatever you choose above."
 izinli_tr = "Kurum raporlarından {toplam} soru seçtik. Burada {n} tanesi var, kalan {kalan} sorunun cevabı yayın izni olmayan ya da izni belirsiz kaynaklara dayanıyor. Cevaplar {gun} günü eldeki dosyalardan hesaplandı. Buradaki \"son üç yıl\" yukarıdaki yıl seçimiyle değişmez."
-izinli_en = "We chose {toplam} questions from reports by aid and early warning organisations. {n} are shown here. The answers to the other {kalan} rely on sources we do not have, or are not sure we have, permission to publish. The answers were worked out from the files we held on {gun}. \"The last three years\" here does not change with the choice above."
+izinli_en = "We chose {toplam} questions from reports by aid and early warning organisations. {n} are shown here. The other {kalan} rely on sources we may not have permission to publish. The answers were worked out from the files we held on {gun}. \"The last three years\" here does not change with the choice above."
 [metin.s_soyleyemez]
 tr = "Veri bunu söyleyemez"
 en = "The data cannot say"
@@ -226,8 +106,8 @@ en = "Files as held on {gun}."
 tr = "Veriyi indirin"
 en = "Download the data"
 [metin.indir_not]
-tr = "Bölge başına bir satır: açlık düzeyi, WPdx'teki kayıt sayısı ve en yeni kayıt tarihi. Sütun adları İngilizce, açıklamaları aşağıda."
-en = "One row per area: hunger phase, number of WPdx records and date of the latest one. Columns are explained below."
+tr = "Bölge başına bir satır: açlık düzeyi, WPdx'teki kayıt sayısı, en yeni kayıt tarihi ve nüfus tahmini. Sütun adları İngilizce, açıklamaları aşağıda."
+en = "One row per area: hunger phase, number of WPdx records, date of the latest one and estimated population. Columns are explained below."
 [metin.indir_csv]
 tr = "Tablo (CSV)"
 en = "Table (CSV)"
@@ -241,8 +121,8 @@ en = "Column notes and sources (TXT)"
 tr = "Sütunlar ne demek?"
 en = "What do the columns mean?"
 [metin.indir_izin]
-tr = "Kaynak gösterin: açlık düzeyi ve bölge sınırları <a href=\"https://fews.net/\">FEWS NET</a>, su noktaları WPdx. WPdx'ten gelen sütunları aynı izinle paylaşın (CC BY-SA 4.0). Sınırlar sadeleştirilmiştir, ölçüm için uygun değildir. Bu sayfanın kendi metinleri CC BY-NC 4.0 ile verilir: adımızı yazın, ticari kullanmayın."
-en = "Please credit the sources: <a href=\"https://fews.net/\">FEWS NET</a> for hunger phases and area boundaries, WPdx for water points. Share the WPdx columns under the same licence (CC BY-SA 4.0). Boundaries are simplified and not suitable for measurement. The text on this page is our own, shared under CC BY-NC 4.0: credit us, no commercial use."
+tr = "Kaynak gösterin: açlık düzeyi ve bölge sınırları <a href=\"https://fews.net/\">FEWS NET</a>, su noktaları WPdx, nüfus <a href=\"https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE\">GHS-POP R2023A</a> (Avrupa Komisyonu JRC, CC BY 4.0, bölgelere biz topladık). WPdx'ten gelen sütunları aynı izinle paylaşın (CC BY-SA 4.0). Sınırlar sadeleştirilmiştir, ölçüm için uygun değildir. Bu sayfanın kendi metinleri CC BY-NC 4.0 ile verilir: adımızı yazın, ticari kullanmayın."
+en = "Please credit the sources: <a href=\"https://fews.net/\">FEWS NET</a> for hunger phases and area boundaries, WPdx for water points, <a href=\"https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE\">GHS-POP R2023A</a> (European Commission JRC, CC BY 4.0, added up by area by us) for population. Share the WPdx columns under the same licence (CC BY-SA 4.0). Boundaries are simplified and not suitable for measurement. The text on this page is our own, shared under CC BY-NC 4.0: credit us, no commercial use."
 
 [metin.kaynak_baslik]
 tr = "Sayılar nereden geliyor?"
@@ -276,11 +156,6 @@ en = '<a href="https://data.humdata.org/dataset/?organization=wfp">WFP</a> food 
 [metin.k_onay]
 tr = "Bu kurumların hiçbiri bu haritayı onaylamış ya da desteklemiş değildir."
 en = "None of these organisations has endorsed or supported this map."
-[metin.gorsel_giris]
-tr = "Açlığın kriz düzeyinde olduğu, su noktası kaydının eski ya da eksik olduğu yerler"
-en = "Where hunger is at crisis level and water point records are old or missing"
-izinli_tr = "Açlığın kriz düzeyinde olduğu, WPdx'te su noktası kaydının eski ya da eksik olduğu yerler"
-izinli_en = "Where hunger is at crisis level and water point records in WPdx are old or missing"
 [metin.notlar_baslik]
 tr = "Bilmeniz gerekenler"
 en = "What you should know"
@@ -319,8 +194,8 @@ en = "Sources together: {hal}"
 [metin.b_wpdx]
 tr = "Yalnız WPdx'te: {hal}"
 en = "In WPdx alone: {hal}"
-izinli_tr = "WPdx'te {hal}"
-izinli_en = "In WPdx: {hal}"
+izinli_tr = "WPdx'te {hal}."
+izinli_en = "In WPdx, {hal}."
 [metin.hal_taze]
 tr = "taze kayıt var"
 en = "there is a fresh record"
@@ -395,6 +270,228 @@ en = "No record does not mean no water."
 izinli_tr = "Kayıt olmaması su yok demek değildir. Yalnız WPdx'e bakıldı, başka kaynaklarda kayıt olabilir."
 izinli_en = "No record does not mean no water. Only WPdx was checked, and other sources may have records."
 
+# --- Yeni tasarım: takvim grafiği ---
+# {kriz} sayısını kur.py ve harita.js doldurur
+[metin.manset_yok]
+tr = "Açlığın krizde olduğu {kriz} bölgenin hiçbirinde {son_yil}dan WPdx su kaydı yok."
+en = "Hunger is at crisis level in {kriz} areas. None has a WPdx water record from the {son_yil}."
+[metin.manset_var]
+tr = "Açlığın krizde olduğu {kriz} bölgenin {n} tanesinde {son_yil}dan WPdx su kaydı var."
+en = "Hunger is at crisis level in {kriz} areas. Only {n} have a WPdx water record from the {son_yil}."
+[metin.altyazi]
+tr = "Her nokta bir bölge. Nokta, bölgenin en yeni su noktası kaydının yılında duruyor. Kayıtlar WPdx'ten geliyor: kurumların su kayıtlarını topladığı ortak arşiv."
+en = "Each dot is one area, placed at the year of its latest water point record. The records come from WPdx, where organisations pool them."
+[metin.grafik]
+tr = "Krizdeki bölgeler, en yeni su kaydının yılına göre"
+en = "Areas in crisis, by the year of their latest water record"
+[metin.grafik_ozet]
+tr = "Nokta grafiği. Açlığın krizde olduğu {kriz} bölgeden {yok} tanesinde hiç kayıt yok, {eski} tanesinin en yeni kaydı {yil} yıldan eski, {taze} tanesinde {son_yil}dan kayıt var. Aynı sayılar aşağıda tablo olarak duruyor."
+en = "Dot chart. Of {kriz} areas in hunger crisis, {yok} have no record, {eski} have a latest record more than {yil} {yil_ad} old and {taze} have a record from the {son_yil}. The same figures are in the table below."
+[metin.g_yok]
+tr = "<b>{n} bölgede</b> hiç kayıt yok"
+en = "<b>{n} areas</b> have no record at all"
+[metin.g_tarihsiz]
+tr = "<b>{n} bölgede</b> kaydın tarihi bilinmiyor"
+en = "<b>{n} areas</b> have undated records"
+[metin.g_eski]
+tr = "<b>{n} bölgenin</b> en yeni kaydı {yil} yıldan eski"
+en = "<b>{n} areas</b> last recorded over {yil} {yil_ad} ago"
+[metin.g_taze]
+tr = "Son {yil} yıl: <b>{n} bölge</b>"
+en = "The {son_yil}: <b>{n} areas</b>"
+en_1 = "The {son_yil}: <b>{n} area</b>"
+[metin.yil_soru]
+tr = "Kaç yıla kadar taze sayalım?"
+en = "How many years count as fresh?"
+[metin.tablo_ac]
+tr = "Bu sayıları tablo olarak göster"
+en = "Show these figures as a table"
+[metin.tablo_hal]
+tr = "Bölge sayısı, su kaydının yaşına ve açlık düzeyine göre"
+en = "Number of areas, by age of water record and hunger phase"
+[metin.tablo_yil]
+tr = "Krizdeki bölge sayısı, en yeni kaydın yılına göre"
+en = "Number of areas in crisis, by year of the latest record"
+[metin.t_yil]
+tr = "Yıl"
+en = "Year"
+[metin.t_bolge]
+tr = "Bölge"
+en = "Areas"
+[metin.t_toplam]
+tr = "Toplam"
+en = "Total"
+[metin.l_taze]
+tr = "Son {yil} yıldan kayıt"
+en = "Record from the {son_yil}"
+[metin.l_eski]
+tr = "{yil}-{yil2} yıllık kayıt"
+en = "Record {yil}-{yil2} years old"
+[metin.l_cok_eski]
+tr = "{yil2} yıldan eski kayıt"
+en = "Record over {yil2} years old"
+[metin.l_yok]
+tr = "Hiç kayıt yok"
+en = "No record at all"
+[metin.l_tarihsiz]
+tr = "Kaydın tarihi bilinmiyor"
+en = "Record undated"
+
+# --- Yeni tasarım: ülke ve bölge ---
+[metin.kesif_baslik]
+tr = "Ülkeye ve bölgeye yakından bakın"
+en = "Look closer, by country and area"
+[metin.grup]
+tr = "Hangi bölgeler"
+en = "Which areas"
+[metin.hal_suz]
+tr = "Su kaydına göre süz"
+en = "Filter by water record"
+[metin.suz_not]
+tr = "Birine basınca haritada ve listede yalnız o bölgeler kalır."
+en = "Press one to keep only those areas on the map and in the list."
+[metin.a_taze_yok]
+tr = "Bunların hiçbirinde {son_yil}dan WPdx kaydı yok."
+en = "None of them has a WPdx record from the {son_yil}."
+[metin.a_taze_var]
+tr = "Bunların {n} tanesinde {son_yil}dan WPdx kaydı var."
+en = "{n} of them have a WPdx record from the {son_yil}."
+en_1 = "{n} of them has a WPdx record from the {son_yil}."
+[metin.z_alti]
+tr = "Krizin altında (düzey 1 ve 2)"
+en = "Below crisis (phases 1 and 2)"
+[metin.z_kriz]
+tr = "Kriz (düzey 3)"
+en = "Crisis (phase 3)"
+[metin.z_acil]
+tr = "Acil durum (düzey 4)"
+en = "Emergency (phase 4)"
+[metin.zemin]
+tr = "Bölgenin rengi açlık düzeyi:"
+en = "Area colour is the hunger phase:"
+[metin.harita_ozet]
+tr = "Beş ülkenin haritası. Bölgelerin aynısı yandaki listede yazılı."
+en = "Map of the five countries. The same areas are written out in the list next to it."
+[metin.nijerya_not]
+tr = "Yaklaştırıldı, gerçekte batıda"
+en = "Moved closer, lies further west"
+[metin.tumune_don]
+tr = "Sıfırla"
+en = "Reset"
+[metin.ara]
+tr = "Bölge adı arayın"
+en = "Search for an area"
+[metin.ulke_kriz]
+tr = "{bolge} bölgenin {kriz} tanesi krizde"
+en = "{kriz} of {bolge} areas in crisis"
+[metin.ulke_alti]
+tr = "{bolge} bölgenin {kriz} tanesi krizin altında"
+en = "{kriz} of {bolge} areas below crisis"
+[metin.ulke_son]
+tr = "En yeni kayıt {ay}"
+en = "Latest record {ay}"
+[metin.liste_say]
+tr = "{n} bölge"
+en = "{n} areas"
+en_1 = "{n} area"
+[metin.liste_bos]
+tr = "Bu seçimle bölge çıkmadı. Aramayı ya da süzgeci değiştirin."
+en = "No areas match. Change the search or the filter."
+[metin.daha]
+tr = "{n} bölge daha göster"
+en = "Show {n} more areas"
+[metin.karne_uyari_kisa]
+tr = "Kayıt olmaması su yok demek değildir."
+en = "No record does not mean no water."
+[metin.duzey_kisa]
+tr = "düzey {n}"
+en = "phase {n}"
+[metin.haritada_gor]
+tr = "Haritada göster"
+en = "Show on the map"
+[metin.a_nufus]
+tr = "Kriz düzeyindeki bölgelerde yaklaşık {n} kişi yaşıyor: {nufus_yil} tahmini (GHS-POP, Avrupa Komisyonu JRC). Bu, oralarda yaşayan herkestir, aç kişi sayısı değildir."
+en = "About {n} people live in the areas at crisis level: {nufus_yil} estimate (GHS-POP, European Commission JRC). This counts everyone living there, not the number of hungry people."
+[metin.k_nufus]
+tr = "Nüfus"
+en = "Population"
+[metin.k_nufus_ne]
+tr = '''Avrupa Komisyonu Ortak Araştırma Merkezi'nin (JRC) {nufus_yil} tahmini. Gözlem değil, ileriye dönük hesap. Nüfus ızgarasını bölge sınırlarına göre biz topladık, yani veriyi değiştirdik. Künye: Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission, Joint Research Centre, <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</a>. İzni <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 31 Aralık 2026'da <a href="https://registry.opendata.aws/ghs-pop/">buradan</a> indirildi.'''
+en = '''The {nufus_yil} estimate by the European Commission Joint Research Centre (JRC). It is a projection, not a count. We added up the population grid within each area boundary, so the data has been changed. Citation: Schiavina M., Freire S., MacManus K. (2023), GHS-POP R2023A, European Commission, Joint Research Centre, <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Downloaded <a href="https://registry.opendata.aws/ghs-pop/">from here</a> on 31 December 2026.'''
+[metin.n_kisi]
+tr = "Bu bölgede yaklaşık {n} kişi yaşıyor."
+en = "About {n} people live in this area."
+[metin.n_degil]
+tr = "Bu, aç olan kişi sayısı değildir."
+en = "This is not the number of hungry people."
+[metin.n_az]
+tr = "Bu bölgede yaşayanların sayısı 100'den az."
+en = "Fewer than 100 people live in this area."
+[metin.n_sifir]
+tr = "Nüfus tahmininde bu bölgede yaşayan görünmüyor."
+en = "The population estimate shows no one living in this area."
+[metin.n_yok]
+tr = "Bu bölgenin nüfusu bilinmiyor."
+en = "The population of this area is not known."
+[metin.n_durum]
+tr = "{aclik} ve {su}."
+en = "{aclik}, and {su}."
+[metin.n_alti]
+tr = "Açlık krizin altında"
+en = "Hunger is below crisis level"
+[metin.n_duzey_3]
+tr = "Açlık kriz düzeyinde"
+en = "Hunger is at crisis level"
+[metin.n_duzey_4]
+tr = "Açlık acil durum düzeyinde"
+en = "Hunger is at emergency level"
+[metin.n_duzey_5]
+tr = "Açlık 5. düzeyde (Kıtlık)"
+en = "Hunger is at phase 5 (Famine)"
+[metin.n_su_var]
+tr = "{son_yil}dan WPdx su kaydı var"
+en = "WPdx has a water point record from the {son_yil}"
+[metin.n_su_yok]
+tr = "{son_yil}dan WPdx su kaydı yok"
+en = "WPdx has no water point record from the {son_yil}"
+[metin.n_su_tarihsiz]
+tr = "WPdx'teki su kaydının tarihi bilinmiyor"
+en = "the WPdx water point records have no date"
+[metin.n_kaynak]
+tr = "Nüfus: {nufus_yil} tahmini (GHS-POP, Avrupa Komisyonu JRC)."
+en = "Population: {nufus_yil} estimate (GHS-POP, European Commission JRC)."
+[metin.anlam_baslik]
+tr = "Bu harita neyi söyler, neyi söylemez?"
+en = "What this map can and cannot tell you"
+[metin.soyler]
+tr = "Söyler"
+en = "It can tell you"
+[metin.soyler_1]
+tr = "Bir bölgenin FEWS NET'e göre açlık düzeyini."
+en = "The hunger phase FEWS NET gave to an area."
+[metin.soyler_2]
+tr = "O bölgeden WPdx'e girmiş en yeni su noktası kaydının tarihini."
+en = "The date of the latest water point record in WPdx for that area."
+[metin.soyler_3]
+tr = "Açlığın krizde olduğu ama kaydın eski ya da eksik kaldığı yerleri. Bunlara kör nokta diyoruz."
+en = "Where hunger is in crisis but records are old or missing. We call these blind spots."
+[metin.soylemez]
+tr = "Söylemez"
+en = "It cannot tell you"
+[metin.soylemez_1]
+tr = "Orada su olup olmadığını. Kayıt olmaması su yok demek değildir."
+en = "Whether there is water. No record does not mean no water."
+[metin.soylemez_2]
+tr = "Kaç kişinin aç ya da susuz olduğunu."
+en = "How many people are hungry or without water."
+[metin.soylemez_3]
+tr = "Krizin altındaki yerlerde sorun olmadığını."
+en = "That all is well in areas below crisis."
+
+[metin.n_guvensiz]
+tr = "Bölge çok küçük, bu tahmin güvenilir değildir."
+en = "This area is very small, so the estimate is not reliable."
+
 [ulke]
 KEN = { tr = "Kenya", en = "Kenya" }
 ETH = { tr = "Etiyopya", en = "Ethiopia" }
@@ -409,6 +506,9 @@ ad = "WPdx"
 ne = { tr = "Kurumların su noktası kayıtlarını topladığı ortak veritabanı. Somali için kaydı yok.", en = "A shared database where organisations pool their water point records. It has none for Somalia." }
 
 [[not]]
+tr = "Nüfus, bölgede yaşayan herkesin tahminidir ({nufus_yil}). Kaç kişinin aç ya da susuz olduğunu söylemez. {kucuk_km2} kilometrekareden küçük {kucuk_bolge} bölgede, çoğu kasaba, bu tahmin güvenilir değildir."
+en = "Population is an estimate of everyone living in an area ({nufus_yil}). It does not say how many people are hungry or lack water. In the {kucuk_bolge} areas smaller than {kucuk_km2} square kilometres, mostly towns, the estimate is not reliable."
+[[not]]
 tr = "Dosyalar {gun} günü eldeki halleriyle okundu. Kayıtların yaşı o güne göre hesaplandı."
 en = "The files were read as we held them on {gun}. The age of each record is counted back from that day."
 [[not]]
@@ -422,11 +522,6 @@ surum = "tam"
 tr = "Aynı su noktası iki kaynakta birden olabilir, bu yüzden kaynakların kayıt sayıları toplanmaz."
 en = "The same water point can appear in two sources, so record counts are not added up across sources."
 [[not]]
-tr = "\"Bilinmiyor\" sütununda kaydı bulunamayan bölgelerle, kaydı olup tarihi bilinmeyenler birlikte duruyor. Krizde ikincisinden {tarihsiz} tane var ({tarihsiz_yer})."
-en = "The \"unknown\" column holds areas with no record and areas whose records have no date. In crisis there is {tarihsiz} of the second kind ({tarihsiz_yer})."
-izinli_tr = "\"Bilinmiyor\" sütununda kaydı bulunamayan bölgelerle, kaydı olup tarihi bilinmeyenler birlikte duruyor."
-izinli_en = "The \"unknown\" column holds areas with no record and areas whose records have no date."
-[[not]]
 tr = "Nijerya'nın GRID3 listesi (en yenisi 2020) haritaya henüz eklenmedi. Sığınmacı ve yerinden edilmiş kampları bölge sayılmadı."
 en = "Nigeria's GRID3 list (latest record 2020) has not been added to the map yet. Camps for refugees and displaced people are not counted as areas."
 [[not]]
@@ -436,8 +531,8 @@ en = "For some areas the hunger phase takes food aid into account ({yardim_yer})
 tr = "Açlık basamağında 5. düzeyin adı Kıtlık. Bu, FEWS NET'in gözlem düzeyinin adıdır, bu harita kıtlık ilan etmez. {kitlik}"
 en = "Phase 5 on the hunger scale is named Famine. That is the name of a FEWS NET phase. This map does not declare famine. {kitlik}"
 [[not]]
-tr = "Çevre ülkelerin sınırları Natural Earth'ten. Haritadaki sınırlar bir görüş bildirmez."
-en = "Borders of surrounding countries come from Natural Earth. The boundaries on this map do not express any opinion."
+tr = "Haritada yalnız incelenen beş ülke çizildi. Nijerya yer kazanmak için yaklaştırıldı, gerçekte daha batıda. Haritadaki sınırlar bir görüş bildirmez."
+en = "The map draws only the five countries covered. Nigeria has been moved closer to save space, it lies further west. The boundaries on this map do not express any opinion."
 
 [metin.kitlik_yok]
 tr = "Şu an haritada bu düzeyde bölge yok."
@@ -448,6 +543,7 @@ en = "{n} areas in {ad}"
 en_1 = "{n} area in {ad}"
 
 # İndirilen tabloların sütunları. dosya: ana (herkese açık kaynaklar)
+
 [[sutun]]
 dosya = "ana"
 ad = "area_id"
@@ -518,6 +614,21 @@ dosya = "ana"
 ad = "wpdx_status_3y"
 tr = "Kaydın hali, 3 yıl sınırıyla: fresh (taze), old (3-5 yıl), very_old (5 yıldan eski), no_record (kayıt yok), undated (tarihsiz)."
 en = "Status with the 3-year limit: fresh, old (3-5 years), very_old (over 5 years), no_record, undated."
+[[sutun]]
+dosya = "ana"
+ad = "population_estimate"
+tr = "Bölgede yaşayan kişi sayısı, tahmin (GHS-POP R2023A). Tam sayıdır, yuvarlanmadı: bu, kişi kişi doğru olduğu anlamına gelmez, sayfada yuvarlanır. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise tahminde yaşayan görünmüyor."
+en = "Estimated number of people living in the area (GHS-POP R2023A). Given as an unrounded whole number, which does not mean it is exact: the page rounds it. Not the number of people who are hungry or lack water. Empty means not known, 0 means the estimate shows no one there."
+[[sutun]]
+dosya = "ana"
+ad = "population_year"
+tr = "Nüfus tahmininin yılı. Gözlem değil, ileriye dönük hesap."
+en = "Year of the population estimate. A projection, not a count."
+[[sutun]]
+dosya = "ana"
+ad = "population_unreliable"
+tr = "true ise bölge 25 kilometrekareden küçük, çoğu kasaba: nüfus tahmini güvenilir değildir."
+en = "true if the area is smaller than 25 square kilometres, mostly towns: the population estimate is not reliable."
 [[sutun]]
 dosya = "ana"
 ad = "data_date"

@@ -29,7 +29,7 @@ BEGIN
 END $$;
 
 CREATE TABLE temiz.ayar (olcu_gunu date NOT NULL, su_yil int NOT NULL, su_eski_yil int NOT NULL, fiyat_ay int NOT NULL, fiyat_yok_ay int NOT NULL, fiyat_guncel_ay int NOT NULL, kuraklik_ay int NOT NULL, aclik_en_yeni boolean NOT NULL, kriz_duzey int NOT NULL,
-  pazar_km double precision NOT NULL, ayri_yer_km double precision NOT NULL, iklim_en_az_pay double precision NOT NULL, celiski_puan double precision NOT NULL, celiski_kat double precision NOT NULL, supheli_kat double precision NOT NULL,
+  pazar_km double precision NOT NULL, ayri_yer_km double precision NOT NULL, iklim_en_az_pay double precision NOT NULL, nufus_kucuk_km2 double precision NOT NULL, celiski_puan double precision NOT NULL, celiski_kat double precision NOT NULL, supheli_kat double precision NOT NULL,
   su_fiyat_ust double precision, su_oncelik text[] NOT NULL, toplu_en_az int NOT NULL, toplu_gun jsonb NOT NULL, atilan_birim text[] NOT NULL, atilan_belge text NOT NULL, il text,
   CHECK (fiyat_guncel_ay <= fiyat_ay AND fiyat_ay < fiyat_yok_ay), CHECK (su_yil < su_eski_yil));
 CREATE TABLE temiz.ulke  (kod text PRIMARY KEY, ad text UNIQUE NOT NULL, kullanma jsonb NOT NULL, yok jsonb NOT NULL, pazar_notu text, geom geometry(MultiPolygon, 4326));

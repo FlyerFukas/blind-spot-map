@@ -7,7 +7,7 @@ import json, re, sys, tomllib
 from collections import Counter
 import kaynaklar as K
 
-KOPYA = ["harita.js", "hesap.js", "stil.css", "simge.svg", "kutuphane", "yazi"]
+KOPYA = ["harita.js", "hesap.js", "stil.css", "simge.svg", "yazi", "paylasim-tr.png", "paylasim-en.png"]   # paylaşım görselini harita/paylasim.mjs çizer
 BEKLEYEN_AD = re.compile(K.B["test"]["ad_kalibi"] if K.B else "izin_bekleyen", re.I)   # izinli sürümün hiçbir dosyasında geçemez
 
 def ac():
@@ -36,8 +36,8 @@ def denetle(karneler, hepsi):
 
 def kur(surum, kaynaklar, ayar, veri, ortak):
     """Bir sürümün bütün dosyaları: {yol: bayt}. Diske yazmadan önce denetlenir."""
-    import indirme, paylasim, sayfa, sinir
-    karneler, kaynak_gun = veri; hepsi = set(kaynaklar) == set(K.SU); m = sayfa.metinler(surum, kaynaklar)
+    import indirme, sayfa, sinir
+    karneler, kaynak_gun = veri; hepsi = "taze_hepsi" in K.BEKLENEN and set(kaynaklar) == set(K.SU); m = sayfa.metinler(surum, kaynaklar)
     print(surum, denetle(karneler, hepsi), flush=True)
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(); fc = lambda x: dict(type="FeatureCollection", features=x)
     en_yeni = lambda k: max((s.en_yeni for s in k.su.values() if s.en_yeni), default=None)
@@ -46,18 +46,22 @@ def kur(surum, kaynaklar, ayar, veri, ortak):
     bolge = fc([dict(type="Feature", properties=ozellik(k), geometry=g) for k, g in zip(karneler, ortak["geometri"])])
     # Hal yazılmaz: tazelik sınırına göre harita/hesap.js bulur, sayı iki yerde durmaz.
     karne = {k.no: k.model_dump(mode="json", exclude={"no": True, "hal_wpdx": True, "hal_hepsi": True, "taze_yalniz_toplu": True, "su": {"__all__": {"hal"}}}, exclude_none=True) for k in karneler}
-    ozet = dict(olcu_gunu=K.OLCU_GUNU, varsayilan=K.TAZE_YIL, cok_eski_farki=K.ESKI_YIL - K.TAZE_YIL, sinirlar={y: K.sinir(y) for y in ayar["tazelik"]}, toplu_en_az=K.TOPLU_EN_AZ, ulkeler=ortak["kutu"], kaynak_en_yeni=kaynak_gun)
+    ozet = dict(olcu_gunu=K.OLCU_GUNU, varsayilan=K.TAZE_YIL, cok_eski_farki=K.ESKI_YIL - K.TAZE_YIL, sinirlar={y: K.sinir(y) for y in ayar["tazelik"]}, toplu_en_az=K.TOPLU_EN_AZ, ulkeler=ortak["kutu"], kaynak_en_yeni=kaynak_gun, nufus=nufus_ozeti(karneler))
     if not hepsi: ozet.pop("toplu_en_az")
-    c = {"veri/bolgeler.json": j(bolge), "veri/ulke_siniri.json": j(ortak["cizgi"]), "veri/cevre.json": j(ortak["cevre"]), f"veri/{K.CEVRE_IZIN.name}": K.CEVRE_IZIN.read_bytes(), "veri/karneler.json": j(karne), "veri/ozet.json": j(ozet), ".nojekyll": b""}
+    c = {"veri/bolgeler.json": j(bolge), "veri/karneler.json": j(karne), "veri/ozet.json": j(ozet), ".nojekyll": b""}
     c |= indirme.dosyalar(karneler, ortak["geometri"], m, surum)
     for ad in KOPYA:
         for y in [K.SITE / ad] if (K.SITE / ad).is_file() else sorted((K.SITE / ad).iterdir()): c[y.relative_to(K.SITE).as_posix()] = y.read_bytes()
     c |= {y: s.encode() for y, s in sayfa.sayfalar(surum, m, ayar, c, kaynaklar).items()}
-    for dil in sayfa.DILLER: c[f"paylasim-{dil}.png"] = paylasim.gorsel(bolge, ortak["cizgi"], ortak["cevre"], m[dil]["metin"]["baslik"], m[dil]["metin"]["gorsel_giris"])
     if not hepsi:
-        sizan = [y for y, s in c.items() if not y.startswith("kutuphane/") and BEKLEYEN_AD.search(s.decode("utf-8", "ignore"))]
+        sizan = [y for y, s in c.items() if BEKLEYEN_AD.search(s.decode("utf-8", "ignore"))]
         if sizan: raise SystemExit(f"İZİNLİ SÜRÜME SIZDI, yazılmadı: {sizan}")
     return c
+
+def nufus_ozeti(karneler):
+    """Bölge nüfuslarının toplamı, beş ülke ve ülke ülke. kriz: açlık düzeyi 3 ve üstü olan bölgelerde yaşayan herkes, aç kişi sayısı değildir."""
+    def say(kk): return dict(bolgeler=sum(k.nufus or 0 for k in kk), kriz=sum(k.nufus or 0 for k in kk if k.aclik.duzey >= K.KRIZ), bilinmeyen_bolge=sum(k.nufus is None for k in kk))
+    return dict(yil=K.NUFUS_YIL, kucuk_km2=K.NUFUS["kucuk_km2"], kucuk_bolge=sum(bool(k.nufus_guvensiz) for k in karneler), hepsi=say(karneler), ulkeler={u: say([k for k in karneler if k.ulke == u]) for u in K.ULKELER})
 
 def yaz(surum, dosyalar):
     kok = K.YAYIN / surum
@@ -69,15 +73,15 @@ def uret(surumler):
     import karne, sinir
     ayar = tomllib.loads(K.AYAR.read_text(encoding="utf-8")); ayar["surum"] = K.B.get("surum", {}) | ayar["surum"]; surumler = surumler or list(ayar["surum"])
     if set(surumler) - set(ayar["surum"]) or K.TAZE_YIL not in ayar["tazelik"]: raise SystemExit(f"ayar/yayin.toml'a bak: sürümler {list(ayar['surum'])}, tazelik {ayar['tazelik']}")
-    veri = {s: ([], {}) for s in surumler}; geometri, cizgi, kutu = [], [], {}
+    veri = {s: ([], {}) for s in surumler}; geometri, kutu = [], {}
     for u, ad in K.ULKELER.items():
-        f = karne.bolgeler(u); ince, dis = sinir.kucult(f, 0.012); geometri += [sinir.geo(g) for g in ince]
-        cizgi.append(dict(type="Feature", properties=dict(u=u), geometry=sinir.geo(dis))); kutu[u] = dict(kutu=[round(float(x), 2) for x in f.total_bounds])
+        f = karne.bolgeler(u); ince, _ = sinir.kucult(f, 0.012); geometri += [sinir.geo(g) for g in ince]
+        kutu[u] = dict(kutu=[round(float(x), 2) for x in f.total_bounds])
         for s in surumler:
             _, kk, gun = karne.ulke_karneleri(u, tuple(ayar["surum"][s]), f); assert list(f.fnid) == [k.no for k in kk]
             veri[s][0].extend(kk); veri[s][1][u] = {k: t.date().isoformat() for k, t in gun.items() if t == t}
         print(ad, len(f), "bölge", flush=True)
-    ortak = dict(geometri=geometri, cizgi=dict(type="FeatureCollection", features=cizgi), cevre=sinir.cevre(), kutu=kutu)
+    ortak = dict(geometri=geometri, kutu=kutu)
     site = {s: kur(s, ayar["surum"][s], ayar, veri[s], ortak) for s in surumler}   # hepsi denetimden geçmeden hiçbiri yazılmaz
     for s, d in site.items(): yaz(s, d)
 

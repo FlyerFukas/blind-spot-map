@@ -16,6 +16,7 @@ INSERT INTO temiz.test VALUES
 ('h_fiyat_kacti', 'fiyat', 'Sınır içinde geçerli fiyat varken "yok" yazılmış ya da eski fiyatın ayı söylenmemiş'),
 ('h_pazar_notu', 'fiyat', 'Uzaklık sınırının zayıf olduğu ülkede bu not fiyat satırında yok'),
 ('h_kuraklik', 'kuraklık', 'Bölgedeki kuraklık değeri aylık tablonun en yeni ayıyla aynı değil ya da hali yaşıyla tutmuyor'),
+('h_nufus', 'nüfus', 'Bölgenin nüfus satırı yok, yılı boş ya da ham tablodaki değerle aynı değil'),
 ('h_kaynak', 'kaynak_durumu', 'Dosyası indirilmiş ya da "yok" denmiş kaynağın satırı yok'),
 ('h_veri_uyarisi', 'veri_uyarisi', 'Uyarının alanı eksik ya da bozuk, ya da temiz katman testinin bulduğu kusurun uyarısı yok'),
 ('h_yetki', 'kornokta_ajan', 'Ajanın hazir görünümlerini okumaktan başka bir yetkisi var ya da birini okuyamıyor');
@@ -90,6 +91,10 @@ INSERT INTO temiz.ihlal
 SELECT 'h_kuraklik', 'kuraklık', o.bolge_no FROM hazir.bolge_ozet o CROSS JOIN temiz.ayar a LEFT JOIN LATERAL (SELECT ay, spei3 FROM hazir.kuraklik_aylik k WHERE k.bolge_no = o.bolge_no AND k.spei3 IS NOT NULL ORDER BY ay DESC LIMIT 1) k ON true
   WHERE (o.kuraklik_ayi, o.spei3) IS DISTINCT FROM (k.ay, k.spei3) OR k.ay IS NOT NULL AND (o.kuraklik_hali = 'taze') <> (k.ay >= date_trunc('month', a.olcu_gunu::timestamp) - make_interval(months => a.kuraklik_ay)) UNION ALL
 SELECT 'h_kaynak', 'kaynak_durumu', u.kod || ' ' || x.kaynak FROM temiz.ulke u CROSS JOIN LATERAL (SELECT DISTINCT kaynak FROM temiz.su_kaydi s WHERE s.ulke = u.kod UNION SELECT 'FEWS NET' UNION SELECT 'IPC' UNION SELECT 'WPdx' UNION SELECT 'WFP' UNION SELECT 'Kağıttaki Orman iklim' WHERE EXISTS (SELECT 1 FROM ham.iklim)) x WHERE NOT EXISTS (SELECT 1 FROM hazir.kaynak_durumu k WHERE k.ulke_kodu = u.kod AND k.kaynak = x.kaynak);
+
+INSERT INTO temiz.ihlal
+SELECT 'h_nufus', 'nüfus', o.bolge_no || ' ' || coalesce(o.nufus::text, 'boş') FROM hazir.bolge_ozet o LEFT JOIN ham.nufus h ON h.fnid = o.bolge_no
+  WHERE h.fnid IS NULL OR o.nufus_yili IS DISTINCT FROM h.yil::int OR o.nufus_guvensiz IS DISTINCT FROM (h.alan_km2::numeric < (SELECT nufus_kucuk_km2 FROM temiz.ayar)) OR (o.nufus IS NULL) <> (h.nufus IS NULL) OR (o.nufus = 0) <> (h.nufus::numeric = 0) OR abs(o.nufus - h.nufus::numeric) > 1;
 
 -- Uyarılar: her satır tam olmalı ve 7_testler.sql'in bulduğu (bilinen olduğu için geçen) her kusurun kaynağında uyarı durmalı
 INSERT INTO temiz.ihlal

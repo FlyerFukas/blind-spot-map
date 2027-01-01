@@ -43,7 +43,7 @@ def test_izinli_surumde_ad_ve_alan_kalmadi():
     for ad, y in dosya(IZINLI).items():
         if not ad.startswith("kutuphane/"): assert not AD.search(y.read_bytes().decode("utf-8", "ignore")), ad
     assert {frozenset(k["su"]) for k in j(IZINLI / "veri/karneler.json").values()} == {frozenset(["wpdx"])}
-    assert all(set(k) <= {"ulke", "ad", "ust", "kusak", "aclik", "su"} for k in j(IZINLI / "veri/karneler.json").values())
+    assert all(set(k) <= {"ulke", "ad", "ust", "kusak", "aclik", "su", "nufus", "nufus_guvensiz"} for k in j(IZINLI / "veri/karneler.json").values())
     assert {frozenset(f["properties"]) for f in j(IZINLI / "veri/bolgeler.json")["features"]} == {frozenset("no u d w".split())}
     assert {k for u in j(IZINLI / "veri/ozet.json")["kaynak_en_yeni"].values() for k in u} == {"wpdx"}
     if TAM.exists(): assert set(dosya(TAM)) - set(dosya(IZINLI)) == {"indir/other-water-sources-permission-pending.csv"}

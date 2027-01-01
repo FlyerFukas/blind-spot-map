@@ -9,7 +9,6 @@ What is open, in no strict order and without dates. If you want to take one, ope
 
 ## Open
 
-- **Population layer.** How many people live in each area. Today the map counts areas, not people.
 - **A sixth country.** South Sudan is the first candidate. Steps are in [CONTRIBUTING.md](CONTRIBUTING.md#add-a-country).
 - **Automatic monthly update.** Download, compare with the previous month, build, and warn when something breaks. Today all of this is started by hand.
 - **Drought data further back.** The three-month drought values we hold start in December 2025, so we cannot compare with the year before.
@@ -19,6 +18,7 @@ What is open, in no strict order and without dates. If you want to take one, ope
 
 - Run the agent team in `ajanlar/` with another local model, or on macOS or Linux, and tell us what changed.
 - Follow the setup steps on macOS or Linux and tell us where they fail. Nobody has tried a full rebuild there.
+- Add an English line to the message that stops the build when the numbers do not match (`denetle` in `kod/birlestir/uret.py`).
 - Read the English page and fix sentences that sound odd (`harita/metin.toml`).
 - Translate one of the Turkish documents in `belgeler/` into English. `6-sinirliliklar.txt` (limits) would help readers most.
 - Check a district you know and report what the map gets wrong.

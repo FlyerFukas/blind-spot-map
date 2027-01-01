@@ -82,8 +82,8 @@ SELECT b.bolge_no, b.ulke, g.duzey aclik_duzeyi, g.rapor_ayi aclik_tarihi, g.bas
   hazir_tablo.yas(s.kayit, s.son) su_yasi, s.son su_son, s.nokta su_nokta, o.kurum su_kurum, hazir_tablo.yas(s.kayit_toplusuz, s.son_toplusuz) su_yasi_toplusuz, hazir_tablo.yas(s.kayit_acik, s.son_acik) su_yasi_acik, s.son_acik su_son_acik, s.izin su_izin,
   (SELECT string_agg(format('Sınıra yakın yerde %s izlemesinin %s kuyusu var', k.ulke, k.kuyu), '. ') FROM hazir_tablo.sinir_kuyusu k WHERE k.bolge_no = b.bolge_no) sinir_notu,
   f.grup fiyat_urun, f.fiyat, f.para fiyat_para, f.ay fiyat_ay, f.degisim fiyat_degisim, f.pazar, f.km pazar_km, f.kaynak fiyat_kaynagi, f.kurum fiyat_kurumu, f.izin fiyat_izin,
-  i.spei3, i.spei12, i.ay iklim_ay, i.pay iklim_pay, i.ilce_sayisi iklim_ilce
-FROM temiz.bolge b LEFT JOIN g ON g.birim_no = b.bolge_no LEFT JOIN t ON t.birim_no = b.bolge_no LEFT JOIN s USING (bolge_no) LEFT JOIN o USING (bolge_no) LEFT JOIN hazir_tablo.bolge_fiyat f USING (bolge_no) LEFT JOIN i ON i.hedef = b.bolge_no;
+  i.spei3, i.spei12, i.ay iklim_ay, i.pay iklim_pay, i.ilce_sayisi iklim_ilce, n.nufus, n.yil nufus_yili, n.guvensiz nufus_guvensiz
+FROM temiz.bolge b LEFT JOIN g ON g.birim_no = b.bolge_no LEFT JOIN t ON t.birim_no = b.bolge_no LEFT JOIN s USING (bolge_no) LEFT JOIN o USING (bolge_no) LEFT JOIN hazir_tablo.bolge_fiyat f USING (bolge_no) LEFT JOIN i ON i.hedef = b.bolge_no LEFT JOIN temiz.nufus n USING (bolge_no);
 ALTER TABLE hazir_tablo.bolge_ozet ADD PRIMARY KEY (bolge_no), ALTER aclik_duzeyi SET NOT NULL, ADD CHECK (su_nokta > 0), ADD CHECK ((su_yasi = 'yok') = (su_nokta IS NULL)), ADD CHECK (fiyat > 0);
 
 -- ---- değerin bölgeye nasıl taşındığı ----

@@ -4,6 +4,8 @@ veri/**/ham/**
 !veri/**/ham/**/
 !veri/**/ham/**/*.kunye.json
 !veri/**/ham/**/BENIOKU.txt
+# Population per area, calculated from the GHS-POP grid by kod/temizle/nufus.py
+veri/acik/temiz/
 # Sources without permission: nothing, not even the download records
 veri/izin_bekleyen/
 veri/ipc/ham/*.json

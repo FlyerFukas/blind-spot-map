@@ -33,6 +33,23 @@ AÇLIK HAKKINDA
 - Krizin altındaki bir yerde kayıt yoksa "orada sorun yok" denemez.
 
 
+
+NÜFUS HAKKINDA
+
+- Nüfus sayım değil, 2025 için bir tahmindir (GHS-POP R2023A, Avrupa Komisyonu JRC). Eski sayımlardan
+  ileri götürülmüş, yapıların yerine göre haritaya dağıtılmıştır. Son yıllardaki göç ve yerinden
+  edilme içinde olmayabilir.
+- Yazan sayı bölgede yaşayan herkestir. Kaçının aç ya da susuz olduğunu söylemez. "Kriz düzeyindeki
+  bölgelerde yaşayan" ile "aç olan" aynı şey değildir.
+- 25 kilometrekareden küçük 241 bölgede, çoğu kasaba, tahmin güvenilir değildir. Aynı verinin 1 km ve
+  100 m ızgaraları 5 kilometrekareden küçük bölgelerde ortanca yüzde 24, en çok yüzde 185 ayrı sonuç
+  verdi (fark 100 m sonucuna bölünerek). Bu bölgeler tabloda population_unreliable sütununda,
+  karnelerinde de yazıyla işaretlidir.
+- "Yaşayan görünmüyor" yazan beş bölgede gerçekten kimsenin yaşamadığı söylenemez, tahmin orada kimse
+  göstermiyor.
+- Nüfus yılı (2025) ile açlık gözleminin tarihi (Ekim 2026) aynı değildir.
+
+
 KAPSAM HAKKINDA
 
 - Yalnız beş ülkeyi gösterir: Kenya, Etiyopya, Somali, Uganda, Nijerya. Afrika'nın geneli için sonuç

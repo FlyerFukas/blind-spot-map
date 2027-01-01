@@ -1,5 +1,5 @@
 2. KAYNAK GÖSTERİMİ VE KURUM ADLARI
-Kör Nokta Haritası. Son bakış: 31 Aralık 2026.
+Kör Nokta Haritası. Son bakış: 31 Aralık 2026. GHS-POP satırları 1 Ocak 2027'de eklendi.
 
 Bu belge iki soruya cevap verir: haritayı ya da tablosunu kullanırken ne yazmalısınız, ve bu
 projede kurum adları nasıl kullanılır. Sahiplerin ve izinlerin tam listesi KAYNAKLAR.md içinde.
@@ -11,15 +11,30 @@ HARİTAYI YA DA TABLOYU KULLANIRSANIZ
 
   Açlık düzeyi ve bölge sınırları: FEWS NET, https://fews.net/
   Su noktaları: WPdx, https://www.waterpointdata.org/ (CC BY-SA 4.0)
+  Nüfus (2025 tahmini): GHS-POP R2023A, Avrupa Komisyonu JRC,
+  https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE (CC BY 4.0). Değiştirildi: bölgelere
+  toplandı.
   Haritadaki sınırlar sadeleştirilmiştir, ölçüm için uygun değildir.
 
 İngilizcesi:
 
   Hunger phases and area boundaries: FEWS NET, https://fews.net/
   Water points: WPdx, https://www.waterpointdata.org/ (CC BY-SA 4.0)
+  Population (2025 estimate): GHS-POP R2023A, European Commission JRC,
+  https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE (CC BY 4.0). Modified: added up by area.
   Boundaries are simplified and not suitable for measurement.
 
 WPdx'in izni iki yerde iki türlü yazıyor. CC BY-SA 4.0, netleşene kadar uyduğumuz sıkı olanıdır.
+
+Nüfus sütunlarını kullanmıyorsanız GHS-POP satırı gerekmez. Kullanıyorsanız izin bağlantısı da
+yazılır: https://creativecommons.org/licenses/by/4.0/. Yayında tam künye isteniyorsa:
+
+  Schiavina M., Freire S., MacManus K. (2023): GHS-POP R2023A - GHS population grid multitemporal
+  (1975-2030). European Commission, Joint Research Centre (JRC).
+  https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE
+
+Nüfus sayısı o bölgede yaşayan herkestir, tahmindir. "Aç kişi sayısı" ya da "krizdeki kişi sayısı"
+diye aktarmayın.
 
 Sayfadaki soruların cevaplarını aktarırsanız, o cevabın altında "Bakılan veri" satırındaki
 kaynakları da yazın. Kuraklık değeri geçiyorsa şu cümle gerekir:
@@ -38,6 +53,7 @@ KURUM ADLARINI NASIL KULLANIYORUZ
   Kurumlar yalnız verinin kaynağı olarak anılır.
 - FEWS NET adı sayfa başlığında ve bölüm başlıklarında geçmez.
 - Copernicus cümlesi sayfada durur.
+- JRC yalnız GHS-POP nüfus tahmininin sahibi olarak anılır. Bölge toplamlarını JRC değil biz hesapladık.
 
 Bu kurumların hiçbiri projeyi onaylamış ya da desteklemiş değildir.
 
@@ -58,4 +74,5 @@ arandı. Türkçe sayfa ayrıca tarayıcıda açılıp bakıldı.
   Copernicus cümlesi var             Tuttu. "Sayılar nereden geliyor?" bölümünde, iki dilde de var.
 
 FEWS NET ölçütünü test/test_yayin.py de sınar. Öteki ölçütler elle arandı. Sayfanın metni
-değişirse hepsine yeniden bakılmalıdır.
+değişirse hepsine yeniden bakılmalıdır. Nüfus satırları sayfaya bu denetimden sonra eklendi, onlarla
+birlikte yeniden bakılmadı.

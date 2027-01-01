@@ -1,0 +1,53 @@
+{
+ "dosya": "GHS_POP_E2025_GLOBE_R2023A_54009_1000_V1_0.tif",
+ "kaynak": "GHS-POP R2023A nüfus ızgarası",
+ "ulke": "dünya",
+ "adres": "https://jrc-ghsl.s3.eu-central-1.amazonaws.com/ghs-pop/r2023a/54009/1000m/2025/GHS_POP_E2025_GLOBE_R2023A_54009_1000_V1_0.tif",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Evet",
+  "sart": "CC BY 4.0. Kaynak, izin bağlantısı ve değişiklik yapıldığı (bölgelere toplandığı) yazılır, onaylıyorlarmış gibi göstermek yok"
+ },
+ "indirme_zamani": "2026-12-31T22:22:42+03:00",
+ "sha256": "e1e0503b7df9cc44b3f9e4a7a162ef29b284650e6996e4b9213a75aacd459e3d",
+ "boyut": 284044429,
+ "satir": 1,
+ "en_yeni_veri": null,
+ "yenilenme": "Beş yıllık adımlarla, yeni sürüm çıkınca",
+ "birim": "Hücre başına kişi, tahmin. Mollweide (ESRI:54009), 1 km",
+ "bilinen_kusur": [
+  "2025 gözlem değil projeksiyondur: sayım ve idari birim verisinden (CIESIN GPWv4.11) ileri götürülmüş, yapıların hacmine göre hücrelere dağıtılmıştır",
+  "Ülke toplamları BM'nin World Population Prospects 2022 verisine dayanır, BM ile kıyas bağımsız bir sınama değildir",
+  "JRC'nin sitesi kapalıyken bağlantı hata yerine 102.751 baytlık bir web sayfası döndürüyor, indirici bunu dosya saymaz"
+ ],
+ "yil": 2025,
+ "sutunlar": {
+  "koordinat": {
+   "tur": "str",
+   "dolu": 1
+  },
+  "hucre_m": {
+   "tur": "float64",
+   "dolu": 1
+  },
+  "genislik": {
+   "tur": "int64",
+   "dolu": 1
+  },
+  "yukseklik": {
+   "tur": "int64",
+   "dolu": 1
+  },
+  "veri_yok": {
+   "tur": "float64",
+   "dolu": 1,
+   "aciklama": "Değeri olmayan hücrenin işareti (deniz), toplama girmez"
+  },
+  "toplam_kisi": {
+   "tur": "int64",
+   "dolu": 1,
+   "aciklama": "Bütün hücrelerin toplamı, dosyanın sonuna kadar sağlam okunduğunu gösterir"
+  }
+ }
+}

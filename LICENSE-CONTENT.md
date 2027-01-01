@@ -8,6 +8,6 @@ This does not cover:
 
 - **Code**, which is under the [MIT licence](LICENSE).
 - **Data and everything derived from it**, including the table and GeoJSON in `docs/indir/`. Each source keeps its own terms.
-- **Libraries and fonts** in `harita/kutuphane/` and `harita/yazi/`. Their licences are next to them.
+- **The font** in `harita/yazi/`. Its licence is next to it.
 
 See [KAYNAKLAR.md](KAYNAKLAR.md) for the full list.

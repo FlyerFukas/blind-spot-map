@@ -49,13 +49,14 @@ EN SIK YANILINACAK YERLER
 
 GÖRÜNÜMLER (sütun ve türü, sırasıyla)
 
-1. bolge_ozet   (bir satır: bir FEWS NET bölgesi, 45 sütun)
+1. bolge_ozet   (bir satır: bir FEWS NET bölgesi, 48 sütun)
    bolge_no text, ulke text, ulke_kodu text, il text, ilce text, ara_birim text, yore text, gecim_kusagi text, bolge_adi text, aclik_duzeyi integer,
    krizde boolean, yardim_dahil boolean, gozlem_ayi date, aclik_hali text, tahmin_duzeyi integer, tahmin_baslangic date, tahmin_bitis date,
    su_hali text, su_yasi text, su_son_tarih date, su_nokta_sayisi integer, su_kurum_sayisi integer, su_yasi_toplu_haric text, su_yasi_izni_acik text,
    su_son_tarih_izni_acik date, su_izin text, sinir_notu text, fiyat_hali text, fiyat_urunu text, fiyat_kg numeric, fiyat_para text, fiyat_ayi date,
    fiyat_yasi_ay integer, fiyat_yillik_degisim numeric, fiyat_pazari text, fiyat_pazar_km numeric, fiyat_kaynagi text, fiyat_kurumu text,
-   fiyat_izin text, fiyat_son_bilinen_ay date, fiyat_notu text, kuraklik_hali text, kuraklik_ayi date, spei3 numeric, spei12 numeric
+   fiyat_izin text, fiyat_son_bilinen_ay date, fiyat_notu text, kuraklik_hali text, kuraklik_ayi date, spei3 numeric, spei12 numeric,
+   nufus bigint, nufus_yili integer, nufus_guvensiz boolean
 
 2. veri_durumu   (bir satır: bölge x konu (her bölgede 4 satır), 11 sütun)
    bolge_no text, ulke text, il text, bolge_adi text, konu text, hal text, neden text, tarih date, son_bilinen_tarih date, kurum_sayisi integer,

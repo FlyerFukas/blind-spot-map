@@ -1,7 +1,7 @@
 ﻿BLIND SPOT MAP: DOWNLOADED FILES
 
-One row per area: hunger phase, number of WPdx records and date of the latest one. Columns are explained below.
-Please credit the sources: FEWS NET (https://fews.net/) for hunger phases and area boundaries, WPdx for water points. Share the WPdx columns under the same licence (CC BY-SA 4.0). Boundaries are simplified and not suitable for measurement. The text on this page is our own, shared under CC BY-NC 4.0: credit us, no commercial use.
+One row per area: hunger phase, number of WPdx records, date of the latest one and estimated population. Columns are explained below.
+Please credit the sources: FEWS NET (https://fews.net/) for hunger phases and area boundaries, WPdx for water points, GHS-POP R2023A (https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE) (European Commission JRC, CC BY 4.0, added up by area by us) for population. Share the WPdx columns under the same licence (CC BY-SA 4.0). Boundaries are simplified and not suitable for measurement. The text on this page is our own, shared under CC BY-NC 4.0: credit us, no commercial use.
 None of these organisations has endorsed or supported this map.
 No record does not mean no water. And where an area below crisis has no information, we cannot say that all is well there.
 
@@ -20,14 +20,17 @@ COLUMNS: blind-spot-regions.csv, blind-spot-regions.geojson
   wpdx_latest_record: Date of the latest WPdx record. Empty if there is none.
   wpdx_organisations: Number of reporting organisations, by the names given in WPdx.
   wpdx_status_3y: Status with the 3-year limit: fresh, old (3-5 years), very_old (over 5 years), no_record, undated.
+  population_estimate: Estimated number of people living in the area (GHS-POP R2023A). Given as an unrounded whole number, which does not mean it is exact: the page rounds it. Not the number of people who are hungry or lack water. Empty means not known, 0 means the estimate shows no one there.
+  population_year: Year of the population estimate. A projection, not a count.
+  population_unreliable: true if the area is smaller than 25 square kilometres, mostly towns: the population estimate is not reliable.
   data_date: The day ages are counted back from.
   source: Source credit.
 
 
 KÖR NOKTA HARİTASI: İNDİRİLEN DOSYALAR
 
-Bölge başına bir satır: açlık düzeyi, WPdx'teki kayıt sayısı ve en yeni kayıt tarihi. Sütun adları İngilizce, açıklamaları aşağıda.
-Kaynak gösterin: açlık düzeyi ve bölge sınırları FEWS NET (https://fews.net/), su noktaları WPdx. WPdx'ten gelen sütunları aynı izinle paylaşın (CC BY-SA 4.0). Sınırlar sadeleştirilmiştir, ölçüm için uygun değildir. Bu sayfanın kendi metinleri CC BY-NC 4.0 ile verilir: adımızı yazın, ticari kullanmayın.
+Bölge başına bir satır: açlık düzeyi, WPdx'teki kayıt sayısı, en yeni kayıt tarihi ve nüfus tahmini. Sütun adları İngilizce, açıklamaları aşağıda.
+Kaynak gösterin: açlık düzeyi ve bölge sınırları FEWS NET (https://fews.net/), su noktaları WPdx, nüfus GHS-POP R2023A (https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE) (Avrupa Komisyonu JRC, CC BY 4.0, bölgelere biz topladık). WPdx'ten gelen sütunları aynı izinle paylaşın (CC BY-SA 4.0). Sınırlar sadeleştirilmiştir, ölçüm için uygun değildir. Bu sayfanın kendi metinleri CC BY-NC 4.0 ile verilir: adımızı yazın, ticari kullanmayın.
 Bu kurumların hiçbiri bu haritayı onaylamış ya da desteklemiş değildir.
 Kayıt olmaması su yok demek değildir. Krizin altındaki bir yerde bilgi yoksa orada sorun olmadığını da söyleyemeyiz.
 
@@ -46,5 +49,8 @@ SÜTUNLAR: blind-spot-regions.csv, blind-spot-regions.geojson
   wpdx_latest_record: En yeni WPdx kaydının tarihi. Kayıt yoksa boş.
   wpdx_organisations: Kaydı bildiren kurum sayısı, WPdx'te yazan adlara göre.
   wpdx_status_3y: Kaydın hali, 3 yıl sınırıyla: fresh (taze), old (3-5 yıl), very_old (5 yıldan eski), no_record (kayıt yok), undated (tarihsiz).
+  population_estimate: Bölgede yaşayan kişi sayısı, tahmin (GHS-POP R2023A). Tam sayıdır, yuvarlanmadı: bu, kişi kişi doğru olduğu anlamına gelmez, sayfada yuvarlanır. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise tahminde yaşayan görünmüyor.
+  population_year: Nüfus tahmininin yılı. Gözlem değil, ileriye dönük hesap.
+  population_unreliable: true ise bölge 25 kilometrekareden küçük, çoğu kasaba: nüfus tahmini güvenilir değildir.
   data_date: Yaşların hesaplandığı gün.
   source: Kaynak yazısı.

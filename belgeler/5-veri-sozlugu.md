@@ -1,6 +1,6 @@
 # 5. Veri sözlüğü
 
-Son bakış: 31 Aralık 2026. Görünüm adları, sütunlar ve türler `kod/veritabani/SEMA.txt` ile karşılaştırıldı, 12 görünümün 201 sütunu da tutuyor. Açıklamalar `kod/veritabani/sql/2_gorunumler.sql` dosyasından. Açık depoyla kurulan veritabanında kuraklık, su fiyatı ve yayın izni olmayan kaynaklara özel sütunlar boş kalır ([4-kurulum.md](4-kurulum.md), adım 6).
+Son bakış: 31 Aralık 2026. Görünüm adları, sütunlar ve türler `kod/veritabani/SEMA.txt` ile karşılaştırıldı, 12 görünümün 204 sütunu da tutuyor. Açıklamalar `kod/veritabani/sql/2_gorunumler.sql` dosyasından. Açık depoyla kurulan veritabanında kuraklık, su fiyatı ve yayın izni olmayan kaynaklara özel sütunlar boş kalır ([4-kurulum.md](4-kurulum.md), adım 6).
 
 Bu belge veritabanındaki `hazir` şemasının görünümlerini anlatır. Haritadan indirilen tablonun (`blind-spot-regions.csv`) sütunları ayrıdır, açıklamaları o tablonun yanındaki `README.txt` içindedir.
 
@@ -67,6 +67,9 @@ Bölge başına tek satır: açlık, su, fiyat ve kuraklık yan yana.
 | `kuraklik_ayi` | date | Kuraklık değerinin ayı (ayın ilk günü yazar), değer bu ayla biten dönemi anlatır |
 | `spei3` | numeric | Üç aylık kuraklık değeri (SPEI-3), yazan ayla biten üç ay. Eksi kurak, artı yağışlı. Yağışın ortalamanın yüzde kaçı olduğunu söylemez |
 | `spei12` | numeric | On iki aylık kuraklık değeri (SPEI-12), yazan ayla biten on iki ay. Eksi kurak, artı yağışlı |
+| `nufus` | bigint | Bölgede yaşayan kişi sayısı, tahmin: GHS-POP R2023A (Avrupa Komisyonu JRC) ızgarasının bölge sınırına göre toplamı. Tam sayı yazar ama kişi kişi doğru değildir, sayfada yuvarlanır. Aç ya da susuz kişi sayısı değildir. Boşsa bilinmiyor, 0 ise tahminde yaşayan görünmüyor |
+| `nufus_yili` | integer | Nüfus tahmininin yılı (2025). Gözlem değil projeksiyondur |
+| `nufus_guvensiz` | boolean | Doğruysa bölge 25 kilometrekareden küçük, çoğu kasaba: **nüfus tahmini güvenilir değildir**. 2.589 bölgenin 241'inde doğru |
 
 ### veri_durumu
 

@@ -1,5 +1,5 @@
 1. İZİNLER
-Kör Nokta Haritası. Son bakış: 31 Aralık 2026.
+Kör Nokta Haritası. Son bakış: 31 Aralık 2026. GHS-POP satırları 1 Ocak 2027'de eklendi.
 
 Bu belge, projede hangi parçanın hangi izinle kullanılabileceğini anlatır.
 İzin metinlerinin kendisi burada tekrar edilmez, üç dosyaya bakılır:
@@ -21,7 +21,7 @@ KISACA
 - Kendi yazdığımız belge ve harita metinleri CC BY-NC 4.0 ile verilir: kaynak gösterilir, ticari kullanılmaz.
 
 
-EN ÇOK KARIŞTIRILAN DÖRT NOKTA
+EN ÇOK KARIŞTIRILAN BEŞ NOKTA
 
 1. WPdx (su noktaları). İki yerde iki ayrı izin yazıyor, hangisinin geçerli olduğu belirsiz.
    Netleşene kadar daha sıkı olanına uyulur: haritadan indirdiğiniz tablodaki WPdx sütunlarını
@@ -45,15 +45,23 @@ EN ÇOK KARIŞTIRILAN DÖRT NOKTA
    Kaynak, geoBoundaries'in o sürümdeki künyesi: https://github.com/wmgeolab/geoBoundaries/blob/v6.0.0/releaseData/gbOpen/UGA/ADM2/geoBoundaries-UGA-ADM2-metaData.txt
    Veritabanının okuduğu öteki dört ülkenin sınır iznine bakılmadı.
 
+5. GHS-POP R2023A (nüfus, 2025 tahmini). Sahibi Avrupa Komisyonu Ortak Araştırma Merkezi (JRC). İzni
+   CC BY 4.0: ticari kullanım dahil serbest, ama kaynak, izin bağlantısı ve neyin değiştirildiği
+   yazılır, JRC onaylamış gibi gösterilmez. Biz ızgarayı bölge sınırlarına göre topladık, yani veri
+   değiştirildi. Bölge toplamları yayımlanır, ızgaranın kendisi depoda ve sayfada yoktur.
+   İzin iki yerde okundu (31 Aralık 2026): JRC'nin yönettiği AWS kaydı,
+   https://registry.opendata.aws/ghs-pop/, ve insani yardım verilerinin paylaşıldığı HDX,
+   https://data.humdata.org/dataset/global-human-settlement-layer-ghsl.
+   JRC'nin kendi sitesinden okunamadı: site 31 Aralık 2026 ve 1 Ocak 2027'de geçici olarak
+   kapalıydı. Açılınca oradan da bakılacak.
+   Yazılacak künye 2-kaynak-gosterimi.txt içindedir.
+
 
 HANGİ KLASÖRDE İZİN DOSYASI VAR
 
 Var:
-  harita/kutuphane/          MAPLIBRE-LISANS.txt
-  harita/yazi/               BARLOW-LISANS.txt
-
-Ayrı dosyası yok, izin metni KAYNAKLAR.md içinde:
-  kod/birlestir/cevre_ulkeler.json   world-atlas (ISC) ve Natural Earth (kamu malı), izin metni kod/birlestir/WORLD-ATLAS-LISANS.txt
+  harita/yazi/               ATKINSON-LISANS.txt (Atkinson Hyperlegible Next, SIL OFL 1.1)
+  kod/birlestir/             WORLD-ATLAS-LISANS.txt (cevre_ulkeler.json için: world-atlas ISC, Natural Earth kamu malı)
 
 Eksik, klasörde ayrı bir izin dosyası yok:
   veri/acik/ham/wpdx/        WPdx su noktaları
@@ -61,17 +69,19 @@ Eksik, klasörde ayrı bir izin dosyası yok:
   veri/acik/ham/ocha/        OCHA il ve ilçe sınırları
   veri/acik/ham/grid3/       GRID3 su noktaları
   veri/acik/ham/iklim/       Copernicus verisinden türetilmiş iklim tabloları
+  veri/acik/ham/ghs_pop/     GHS-POP nüfus ızgarası
+  veri/acik/temiz/nufus/     GHS-POP'tan bizim topladığımız bölge nüfusları, ülke başına bir tablo
   veri/fews/ham/             FEWS NET açlık, sınır ve fiyat
   veri/ipc/ham/              IPC açlık analizleri
 
 Şimdilik boş olan klasörler (temizlenmiş ve hazır tablolar için ayrıldı), izin dosyaları da yok:
-  veri/acik/temiz/   veri/fews/temiz/   veri/fews/hazir/   veri/ipc/temiz/
+  veri/fews/temiz/   veri/fews/hazir/   veri/ipc/temiz/
 
 Eksik olan yerlerde izin bilgisi iki yerden okunur: KAYNAKLAR.md ve her dosyanın yanındaki
 <dosya adı>.kunye.json içindeki "izin" alanı.
 
-"acik" klasörünün adı, içindekilerin aynı izinle geldiği anlamına gelmez. WPdx, WFP, OCHA, GRID3
-ve Copernicus'un şartları birbirinden farklıdır.
+"acik" klasörünün adı, içindekilerin aynı izinle geldiği anlamına gelmez. WPdx, WFP, OCHA, GRID3,
+GHS-POP ve Copernicus'un şartları birbirinden farklıdır.
 
 
 İZNİ OLMAYAN KAYNAKLAR

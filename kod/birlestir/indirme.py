@@ -4,12 +4,12 @@ import shapely
 import kaynaklar as K, sinir
 
 HAL = dict(taze="fresh", eski="old", cok_eski="very_old", yok="no_record", tarihsiz="undated")
-KAYNAK = "Hunger: FEWS NET. Water points: WPdx, CC BY-SA 4.0"   # her satırda durur, tablo tek başına kopyalansa da kaynağı kaybolmaz
+KAYNAK = "Hunger: FEWS NET. Water points: WPdx, CC BY-SA 4.0. Population: GHS-POP R2023A, European Commission JRC, CC BY 4.0, summed by area"   # her satırda durur, tablo tek başına kopyalansa da kaynağı kaybolmaz
 
 def ana(k, ulke):
     w = k.su["wpdx"]; a = k.aclik
     return dict(area_id=k.no, country_code=k.ulke, country=ulke[k.ulke], area_name=k.ad, admin_areas=k.ust, livelihood_zone=k.kusak, hunger_phase=a.duzey, hunger_from=a.baslangic.isoformat(), hunger_to=a.bitis.isoformat(), phase_includes_aid=a.yardim_dahil,
-                wpdx_records=w.kayit, wpdx_latest_record=w.en_yeni and w.en_yeni.isoformat(), wpdx_organisations=w.kurum, wpdx_status_3y=HAL[w.hal], data_date=K.OLCU_GUNU, source=KAYNAK)
+                wpdx_records=w.kayit, wpdx_latest_record=w.en_yeni and w.en_yeni.isoformat(), wpdx_organisations=w.kurum, wpdx_status_3y=HAL[w.hal], population_estimate=k.nufus, population_year=K.NUFUS_YIL, population_unreliable=bool(k.nufus_guvensiz), data_date=K.OLCU_GUNU, source=KAYNAK)
 
 def csv_yaz(satirlar):
     """UTF-8 BOM ile: Excel harfleri doğru açar."""

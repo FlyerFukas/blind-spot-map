@@ -16,7 +16,8 @@ import kaynaklar, ortak
 def isler(secilen, ulkeler):
     """(indirici, ülke) çiftleri. Ülkede olmayan kaynak atlanır: ya 'yok' diye yazılıdır ya da adresi girilmemiştir."""
     ozel = {a for u in ortak.ULKELER.values() for a in u.get("adres", {})}
-    return [(f, u) for f in kaynaklar.TUM if f.__name__ in secilen for u, b in ortak.ULKELER.items()
+    tek = [f for f in kaynaklar.TUM if f.__name__ in secilen and ortak.KAYNAK[f.__name__].get("tek_dosya")]   # bütün dünya tek dosya, bir kez istenir
+    return [(f, "hep") for f in tek] + [(f, u) for f in kaynaklar.TUM if f.__name__ in secilen and f not in tek for u, b in ortak.ULKELER.items()
             if u in ulkeler and f.__name__ not in b.get("yok", {}) and (f.__name__ not in ozel or f.__name__ in b.get("adres", {}))]
 
 

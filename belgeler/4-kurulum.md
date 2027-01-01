@@ -15,7 +15,7 @@ Kör Nokta Haritası. Son bakış: 31 Aralık 2026.
 |---|---|---|
 | Git | | Depoyu almak |
 | Python | 3.12 ya da üstü. 3.14.6 ile denendi. 3.11 olmaz: numpy 2.5.0 kurulmaz, `kod/birlestir/sayfa.py` çalışmaz | Her şey |
-| Boş disk | Yaklaşık 0,5 GB | İki kaynağın ham dosyaları |
+| Boş disk | Yaklaşık 1 GB | Üç kaynağın ham dosyaları |
 | Node.js | 24.18.0 ile denendi | İsteğe bağlı, yalnız bir test |
 | Docker Desktop | Docker 29.8.2 ve Compose 5.5.1 ile denendi | Yalnız veritabanı |
 
@@ -67,13 +67,16 @@ Kodun kullandığı paketler kökteki `requirements.txt` içinde, sürümler gel
 
 ## 4. Veriyi indir
 
-Ham veri depoda yoktur, herkes kaynağından kendisi indirir. Harita için iki kaynak yeter:
+Ham veri depoda yoktur, herkes kaynağından kendisi indirir. Harita için üç kaynak yeter:
 
 ```
-.venv\Scripts\python.exe -X utf8 kod/indir/indir.py wpdx fews_aclik
+.venv\Scripts\python.exe -X utf8 kod/indir/indir.py wpdx fews_aclik ghs_pop
+.venv\Scripts\python.exe -X utf8 kod/temizle/nufus.py
 ```
 
-- Dosyalar `veri/acik/ham/wpdx/` ve `veri/fews/ham/` altına iner. Her dosyanın yanına bir künye yazılır.
+İkinci komut nüfusu bölgelere toplar ve `veri/acik/temiz/nufus/` altına yazar. Ülke başına birkaç dakika sürebilir ve internet ister: sınırdaki hücreler için GHS-POP'un 100 m ızgarasından yalnız gereken parçaları okur. Atlanırsa haritayı ve veritabanını kuran betikler aynı işi kendileri yapar. Tablo hazırsa yeniden hesaplanmaz.
+
+- Dosyalar `veri/acik/ham/wpdx/` ve `veri/fews/ham/` altına, nüfus ızgarası (tek dosya, 284 MB) `veri/acik/ham/ghs_pop/` altına iner. Her dosyanın yanına bir künye yazılır.
 - Bir indirme başarısız olursa eski dosya yerinde kalır, komut sonunda hatayı yazar. Aynı komut yeniden çalıştırılabilir.
 - Tek ülke için sonuna kodu eklenir: `.venv\Scripts\python.exe -X utf8 kod/indir/indir.py wpdx KEN`. Kodlar: `KEN`, `ETH`, `SOM`, `UGA`, `NGA`.
 - Kaynak adı verilmezse iklim dışındaki bütün kaynaklar iner. Harita için gerekmez.
@@ -101,6 +104,12 @@ Ham veri depoda yoktur, herkes kaynağından kendisi indirir. Harita için iki k
 İndiricileri sahte veriyle sınar, internete çıkmaz.
 
 ```
+.venv\Scripts\python.exe -X utf8 -m pytest test/test_nufus.py -q
+```
+
+Nüfusun toplanmasını küçük bir örnek ızgarayla sınar, internete çıkmaz.
+
+```
 .venv\Scripts\python.exe -X utf8 -m pytest test/test_yayin.py -q
 ```
 
@@ -118,7 +127,7 @@ Veritabanı PostgreSQL 17 ve PostGIS 3.5'tir, Docker içinde çalışır (`kod/v
 Önce açık kaynaklar indirilir:
 
 ```
-.venv\Scripts\python.exe -X utf8 kod/indir/indir.py wpdx fews_aclik fews_fiyat wfp ipc ocha grid3
+.venv\Scripts\python.exe -X utf8 kod/indir/indir.py wpdx fews_aclik fews_fiyat wfp ipc ocha grid3 ghs_pop
 ```
 
 Önce küçük bir dilim kurulur. Bu, `kornokta_deneme` adlı ayrı bir veritabanı açar:
@@ -138,7 +147,7 @@ Sonra beş ülke, `kornokta` adıyla:
 - Bağlantı: `127.0.0.1`, port `5439`, kullanıcı `kornokta`. Parola `.env` içindeki `KORNOKTA_PAROLA`.
 - Kurulum `<ad>_yeni` adlı ayrı bir veritabanında yapılır. Bir test kalırsa o silinir ve eskisi olduğu gibi çalışmaya devam eder.
 
-Kurulumdan sonra denetlemek için (birkaç dakika sürer, veritabanı kurulu değilse atlanır):
+Kurulumdan sonra denetlemek için (birkaç dakika sürer, beş ülkelik veritabanı kurulduktan sonra; yalnız dilim kuruluysa hata verir):
 
 ```
 .venv\Scripts\python.exe -X utf8 -m pytest test/test_veritabani.py -q

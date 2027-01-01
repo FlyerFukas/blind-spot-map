@@ -25,6 +25,8 @@ KRIZ = 3                           # açlık düzeyi 3 ve üstü
 
 ULKELER = {"KEN": "Kenya", "ETH": "Etiyopya", "SOM": "Somali", "UGA": "Uganda", "NGA": "Nijerya"}
 
+NUFUS = tomllib.loads((KOK / "ayar/kaynaklar.toml").read_text(encoding="utf-8"))["kaynak"]["ghs_pop"]; NUFUS_YIL = NUFUS["yil"]   # nüfus tahmininin yılı
+
 def aclik(u): return FEWS / f"fews_aclik_{u}.geojson"
 
 # Yayın izni olmayan kaynakların dosyaları, sayıları, kuralları ve metni ayrı dosyada durur. Açık depoda bu dosya yoktur, o zaman yalnız izinli sürüm üretilir.

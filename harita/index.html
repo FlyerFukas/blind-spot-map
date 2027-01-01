@@ -20,85 +20,99 @@
 <meta property="og:image:alt" content="{{gorsel_aciklama}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{kok}}simge.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{{kok}}kutuphane/maplibre-gl.css">
+<link rel="preload" href="{{kok}}yazi/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{kok}}stil.css">
-<link rel="modulepreload" href="{{kok}}kutuphane/maplibre-gl.mjs">
 <script type="application/json" id="metin">{{metin}}</script>
 <script type="module" src="{{kok}}harita.js"></script>
 </head>
 <body>
+<!-- Dört işaret: sayfanın her yerinde aynı. Kayıt eskidikçe solar, kayıt yoksa içi boş kalır. -->
+<svg width="0" height="0" aria-hidden="true" class="tanim"><defs>
+  <g id="i-taze"><rect x="-7" y="-7" width="14" height="14" fill="transparent"/><circle r="6.2" class="m-hale"/><circle r="4" class="m-taze"/></g>
+  <g id="i-eski"><rect x="-7" y="-7" width="14" height="14" fill="transparent"/><circle r="5" class="m-eski"/></g>
+  <g id="i-cok_eski"><rect x="-7" y="-7" width="14" height="14" fill="transparent"/><circle r="5" class="m-cok_eski"/></g>
+  <g id="i-yok"><rect x="-7" y="-7" width="14" height="14" fill="transparent"/><circle r="4.2" class="m-yok"/></g>
+  <g id="i-tarihsiz"><rect x="-7" y="-7" width="14" height="14" fill="transparent"/><circle r="4.2" class="m-yok"/><circle r="1.5" class="m-orta"/></g>
+</defs></svg>
+
+<header class="ust">
+  <p class="ad" data-m="baslik"></p>
+  <a class="dil" id="dil" href="{{oteki_yol}}" hreflang="{{oteki_dil}}" lang="{{oteki_dil}}">{{oteki_ad}}</a>
+</header>
+
 <main>
-  <header class="giris">
-    <a class="dil" id="dil" href="{{oteki_yol}}" hreflang="{{oteki_dil}}" lang="{{oteki_dil}}">{{oteki_ad}}</a>
-    <h1 data-m="baslik"></h1>
+  <section class="takvim" aria-labelledby="manset">
     <!--taslak--><p class="taslak" data-m="taslak"></p><!--/taslak-->
-    <p class="soru" data-m="giris"></p>
-  </header>
-
-  <section class="gecis" aria-labelledby="gecis-baslik">
-    <h2 id="gecis-baslik" data-m="gecis_baslik"></h2>
-    <!--tam--><div class="dugmeler">
-      <button type="button" data-mod="w" aria-pressed="false"><span class="ad" data-m="mod_w"></span><span class="say" id="taze-w">0</span><span class="alt" data-m="mod_alt"></span></button>
-      <button type="button" data-mod="h" aria-pressed="true"><span class="ad" data-m="mod_h"></span><span class="say" id="taze-h">0</span><span class="alt" data-m="mod_alt"></span></button>
-    </div><!--/tam-->
-    <!--izinli--><div class="dugmeler">
-      <p><span class="ad" data-m="iz_kriz"></span><span class="say" id="kriz-say">0</span><span class="alt" data-m="iz_kriz_alt"></span></p>
-      <p class="koyu"><span class="ad" data-m="iz_taze"></span><span class="say" id="taze-w">0</span><span class="alt" data-m="iz_taze_alt"></span></p>
-    </div><!--/izinli-->
-    <p id="gecis-aciklama" aria-live="polite"></p>
-    <!--izinli--><p class="baska" data-m="iz_baska"></p><!--/izinli-->
-  </section>
-
-  <section class="harita-alani" aria-label="{{harita}}">
-    <div class="ulkeler" role="group" aria-label="{{ulkeye_git}}"></div>
-    <p class="telefon-not" data-m="telefon_not"></p>
-    <div id="harita"></div>
-    <p id="ipucu" hidden></p>
-    <p id="yukleniyor" data-m="yukleniyor"></p>
-  </section>
-
-  <section class="anahtar" aria-labelledby="anahtar-baslik">
-    <h2 id="anahtar-baslik" data-m="anahtar_baslik"></h2>
+    <h1 id="manset" data-m="manset_yok"></h1>
+    <p class="altyazi" data-m="altyazi"></p>
     <div class="yillar" role="group" aria-labelledby="yil-soru"><span id="yil-soru" data-m="yil_soru"></span></div>
-    <p class="kucuk" data-m="anahtar_not"></p>
-    <table id="tablo">
-      <thead>
-        <tr class="ayrac"><td></td><td></td><th colspan="3" scope="colgroup" id="kor-say"></th></tr>
-        <tr><td></td><th scope="col" data-m="sutun_taze"></th><th scope="col" data-m="sutun_eski"></th><th scope="col" data-m="sutun_cok_eski"></th><th scope="col" data-m="sutun_yok"></th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row" data-m="satir_kriz"></th></tr>
-        <tr><th scope="row" data-m="satir_alti"></th></tr>
-      </tbody>
-    </table>
-    <ul class="isaret">
-      <li><i class="kutu disi"></i><span data-m="isaret_disi"></span></li>
-      <li><i class="kutu acil"></i><span data-m="isaret_acil"></span></li>
-    </ul>
-    <p class="uyari" data-m="uyari"></p>
+    <div id="grafik"><p id="yukleniyor" data-m="yukleniyor"></p></div>
+    <ul class="isaretler" id="grafik-isaret"></ul>
+    <p class="sinir"><!--izinli--><span data-m="iz_baska"></span> <!--/izinli--><b data-m="karne_uyari_kisa"></b></p>
+    <details class="tablolar"><summary data-m="tablo_ac"></summary><div id="tablolar"></div></details>
+  </section>
+
+  <section class="kesif" id="kesif" aria-labelledby="kesif-baslik">
+    <h2 id="kesif-baslik" data-m="kesif_baslik"></h2>
+    <div class="ulkeler secim" role="group" aria-label="{{ulkeye_git}}"></div>
+    <p id="kesif-ozet" aria-live="polite"></p>
+    <p id="kesif-nufus" class="kucuk"></p>
+    <div class="suzgec">
+      <div class="secim gruplar" role="group" id="gruplar"></div>
+      <div class="haller" role="group" id="haller"></div>
+    </div>
+    <p class="kucuk" data-m="suz_not"></p>
+    <div class="ikili">
+      <div class="harita-kap" id="harita-kap">
+        <div id="harita"></div>
+        <div class="yakin-dugme" id="yakin-dugme"></div>
+        <div class="zemin" id="zemin"></div>
+      </div>
+      <div class="liste-kap">
+        <label class="ara"><span data-m="ara"></span><input type="search" id="ara" autocomplete="off" spellcheck="false"></label>
+        <p id="liste-say" class="kucuk" role="status"></p>
+        <div id="liste"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="anlam" aria-labelledby="anlam-baslik">
+    <h2 id="anlam-baslik" data-m="anlam_baslik"></h2>
+    <div class="iki">
+      <div><h3 data-m="soyler"></h3><ul><li data-m="soyler_1"></li><li data-m="soyler_2"></li><li data-m="soyler_3"></li></ul></div>
+      <div><h3 data-m="soylemez"></h3><ul><li data-m="soylemez_1"></li><li data-m="soylemez_2"></li><li data-m="soylemez_3"></li></ul></div>
+    </div>
   </section>
 
   <section class="sorular" aria-labelledby="soru-baslik">
-    <h2 id="soru-baslik" data-m="soru_baslik"></h2>
-    <p class="kucuk" data-m="soru_not"></p>
+    <div>
+      <h2 id="soru-baslik" data-m="soru_baslik"></h2>
+      <p class="kucuk" data-m="soru_not"></p>
+    </div>
+    <div>
     {{sorular}}
-  </section>
-
-  <section class="indir" aria-labelledby="indir-baslik">
-    <h2 id="indir-baslik" data-m="indir_baslik"></h2>
-    <p class="kucuk" data-m="indir_not"></p>
-    {{indirmeler}}
+    </div>
   </section>
 
   <section class="kaynaklar" aria-labelledby="kaynak-baslik">
-    <h2 id="kaynak-baslik" data-m="kaynak_baslik"></h2>
-    <dl id="kaynak-liste"></dl>
-    <h2 data-m="notlar_baslik"></h2>
-    <ul class="notlar" id="notlar"></ul>
+    <div class="indir">
+      <h2 data-m="indir_baslik"></h2>
+      <p class="kucuk" data-m="indir_not"></p>
+      {{indirmeler}}
+    </div>
+    <div>
+      <h2 id="kaynak-baslik" data-m="kaynak_baslik"></h2>
+      <dl id="kaynak-liste"></dl>
+    </div>
+    <div class="genis">
+      <h2 data-m="notlar_baslik"></h2>
+      <ul class="notlar" id="notlar"></ul>
+    </div>
   </section>
 </main>
 
 <aside id="karne" aria-label="{{karne_ad}}" tabindex="-1" hidden></aside>
+<p id="ipucu" hidden></p>
 <noscript><p class="hata" data-m="js_yok"></p></noscript>
 </body>
 </html>

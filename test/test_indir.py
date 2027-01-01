@@ -128,6 +128,13 @@ def test_grid3_sayfalari_toplar_kisi_adini_istemez(sahte):
     with pytest.raises(ortak.BozukVeri, match="3 satır sayıyor, 2 geldi"): kaynaklar.grid3("NGA")
 
 
+def test_nufus_izgarasi_yerine_gelen_web_sayfasi_kaydedilmez(sahte):
+    """JRC'nin sitesi kapalıyken bağlantı hata yerine bir web sayfası döndürüyor."""
+    sahte.cevap = lambda a: b"<!doctype html><html>" + b"x" * 102730
+    with pytest.raises(ortak.BozukVeri, match="TIFF değil, 102751 bayt"): kaynaklar.ghs_pop("hep")
+    assert not [y for y in sahte.kok.rglob("*") if y.is_file()]
+
+
 def test_yasak_sunucuya_istek_gitmez(sahte):
     yasak = ortak.GENEL["yasak_sunucular"]; assert yasak
     for a in [f"https://{on}{y}/v3/x" for y in yasak for on in ("api.", "")]:

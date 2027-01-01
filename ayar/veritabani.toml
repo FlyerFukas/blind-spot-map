@@ -15,6 +15,7 @@ fiyat_guncel_ay = 3           # yalnız pazar seçerken: son 3 aydan fiyatı ola
 kuraklik_ay = 4
 
 [kural]
+nufus_kucuk_km2 = 25          # bundan küçük bölgenin nüfus tahmini güvenilir sayılmaz. kaynaklar.toml'daki kucuk_km2 ile aynı, test bakar
 kriz_duzey = 3                # açlık düzeyi 3 ve üstü kriz. Yalnız yardım hesaba katılarak verilmiş düzey krizde sayılmaz
 pazar_km = 100                # bölgenin ortasına bundan uzak pazarın fiyatı bölgeye yazılmaz, "yok" sayılır. Uzaklaştıkça iki pazarın aynı aydaki
                               # fiyatı birbirine daha az benziyor. Gerekçenin zayıf olduğu ülkede ulkeler.toml'daki pazar_notu her fiyat satırına yazılır
@@ -114,6 +115,11 @@ dosya = "veri/izin_bekleyen/ham/fews_fiyat/fews_fiyat_{KOD}.csv"
 izin = "bekliyor"
 bulunmayabilir = true
 sutun = ["country_code", "market", "market_id", "product", "product_source", "source_organization", "source_document", "period_date", "price_type", "unit", "unit_type", "currency", "value", "common_unit", "common_unit_price", "longitude", "latitude"]
+[[ham]]                       # kod/temizle/nufus.py yazar: GHS-POP ızgarasının bölgelere toplanmış hali. Yıl kaynaklar.toml'da
+tablo = "nufus"
+dosya = "veri/acik/temiz/nufus/nufus_{KOD}.csv"
+izin = "açık"
+sutun = ["fnid", "nufus", "yil", "alan_km2", "veri_payi", "hucre"]
 [[ham]]
 tablo = "wfp"
 dosya = "veri/acik/ham/wfp/wfp_food_prices_{kod}.csv"

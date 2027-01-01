@@ -55,7 +55,7 @@ def cevir(s, en):
 def sorular(surum, kaynaklar):
     """Cevabı izni netleşmemiş dosyaya dayanan soru, o dosya sürüme girmiyorsa çıkmaz: karar sorunun kendi 'veri' listesinden verilir. ayar/yayin.toml'daki cikan_sorular da çıkar."""
     d = json.loads((K.KOK / "sorular/sorular.json").read_text(encoding="utf-8")); hepsi = d["sorular"]; en = oku(K.SITE / "sorular_en.toml")
-    acik = lambda s: surum == "tam" or (s["id"] not in oku(K.KOK / "ayar/yayin.toml").get("cikan_sorular", []) and not any("izin_bekleyen" in v["dosya"] for v in s["veri"]))
+    acik = lambda s: s["id"] not in K.B.get("cikan_sorular", []) if surum == "tam" else (s["id"] not in oku(K.KOK / "ayar/yayin.toml").get("cikan_sorular", []) and not any("izin_bekleyen" in v["dosya"] for v in s["veri"]))
     def turkce(s):
         """Onaylı metin. Çeviri dosyasında soru_tr varsa başlıkta o görünür, sayıları yine onaylı sorudan gelir."""
         a = alanlar(s); t = SAYI.findall(s["soru"]); g = en[s["id"]].get("soru_tr")
@@ -93,7 +93,7 @@ def sayfalar(surum, m, ayar, dosyalar, kaynaklar):
     for dil in DILLER:
         en = dil == "en"; t = m[dil]["metin"]; oteki = "tr" if en else "en"
         sabit = dict(gun=gun(K.OLCU_GUNU, dil), n=len(liste), toplam=toplam, kalan=toplam - len(liste), varsayilan=K.TAZE_YIL, fark=K.ESKI_YIL - K.TAZE_YIL)
-        ilk = sabit | dict(yil=K.TAZE_YIL, yil2=K.ESKI_YIL, yil_ad="years" if en else "yıl", son_yil=f"last {K.TAZE_YIL} years" if en else f"son {K.TAZE_YIL} yıl")
+        ilk = sabit | dict(kriz=K.BEKLENEN["kriz"], yil=K.TAZE_YIL, yil2=K.ESKI_YIL, yil_ad="years" if en else "yıl", son_yil=f"last {K.TAZE_YIL} years" if en else f"son {K.TAZE_YIL} yıl")
         # Yalnız sayfada harita.js'nin kullanacağı metinler gömülür, sabit sayılar şimdiden yerleştirilir.
         js = m[dil] | dict(metin={a: doldur(v, {x: sabit[x] for x in ("gun", "varsayilan", "fark", "toplam", "kalan")} if a in ("taslak", "soru_not") else {}) for a, v in t.items() if not a.startswith(("s_", "indir_"))}); js.pop("sutun")
         js["metin"]["soru_not"] = doldur(js["metin"]["soru_not"], dict(n=len(liste))); js["metin"]["soru_baslik"] = doldur(t["soru_baslik"], sabit)
