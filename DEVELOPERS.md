@@ -31,6 +31,7 @@ The folders at the top level:
 | Folder | What is inside |
 |---|---|
 | `docs/` | The built site, ready to serve |
+| `examples/` | A notebook that loads the data and draws two charts |
 | `harita/` | Source of the site: template, styles, JavaScript, all text in Turkish and English |
 | `kod/indir/` | Downloads the raw data and writes a small record (`.kunye.json`) next to each file |
 | `kod/birlestir/` | Joins hunger areas with water points and population, and builds the site |
@@ -127,7 +128,9 @@ These names can change with the site. For your own project use the CSV or GeoJSO
 - CSV: https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv
 - GeoJSON with area boundaries, 2.9 MB: https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson
 
-Both can be loaded straight from a web page on another domain. In Python:
+The quickest way in is the notebook [`examples/first-look.ipynb`](examples/first-look.ipynb), which you can also [open in Colab](https://colab.research.google.com/github/FlyerFukas/blind-spot-map/blob/main/examples/first-look.ipynb).
+
+Both files can be loaded straight from a web page on another domain. In Python:
 
 ```python
 import pandas as pd
@@ -229,10 +232,14 @@ Only countries with FEWS NET hunger data can work. Please open an issue first, b
 3. Add its name in both languages under `[ulke]` in `harita/metin.toml`.
 4. Put the name on the map: add the code with a longitude and latitude to `ETIKET` in `harita/harita.js`.
 5. Download with the country code: `python -X utf8 kod/indir/indir.py wpdx fews_aclik SSD`. The population grid covers the whole world, so `ghs_pop` does not have to be downloaded again.
-6. Build. It stops because the totals changed. Check the new counts, put them in `BEKLENEN` and build again.
-7. Look at the map and at the words "five" and "beş" in `harita/metin.toml`. Update the fixed counts in `test/test_yayin.py` (2589 areas, 772 in crisis) and run the tests.
+6. Make a drought table for the country, or the build stops with `FileNotFoundError`. We have no drought values for other countries, so this writes an empty one (change `SSD` in both places):
+   ```
+   python -X utf8 -c "import sys, csv; sys.path.insert(0, 'kod/birlestir'); import karne; csv.writer(open('veri/acik/temiz/kuraklik/kuraklik_SSD.csv', 'w', newline='')).writerows([['fnid', 'spei12', 'ay', 'ortusme']] + [[n, '', '', ''] for n in karne.bolgeler('SSD').fnid])"
+   ```
+7. Build. The first time takes a few minutes longer, because the population is added up. It stops because the totals changed. Check the new counts, put them in `BEKLENEN` and build again.
+8. Look at the map and at the words "five" and "beş" in `harita/metin.toml`. Update the fixed counts in `test/test_yayin.py` (2589 areas, 772 in crisis) and run the tests.
 
-We tried steps 1 to 6 with South Sudan up to the point where the build stops: the download took about 2 minutes, and the totals became 2,669 areas and 844 in crisis. How the finished map looks with a sixth country has not been checked.
+We tried steps 1 to 7 with South Sudan on 1 January 2027: the download took about 2 minutes, and the totals became 2,669 areas and 844 in crisis. The site was built with those numbers. How the finished map looks with a sixth country has not been checked.
 
 If WPdx has no records for the country, leave it out of `wpdx` in `SU` in `kaynaklar.py`, as is done for Somalia.
 

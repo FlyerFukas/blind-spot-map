@@ -67,7 +67,7 @@ Harita durağan bir sitedir. Noktalı yol isteğe bağlıdır: kendi bilgisayar�
 
 ## Üzerine ekle
 
-- **Veriyi kullan.** Sütun adları İngilizce tek bir [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) ya da [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson).
+- **Veriyi kullan.** Sütun adları İngilizce tek bir [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) ya da [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson). Tarayıcıda denemek için [örnek defteri Colab'da aç](https://colab.research.google.com/github/FlyerFukas/blind-spot-map/blob/main/examples/first-look.ipynb) (İngilizce).
 - **Siteyi değiştir.** [Metin](DEVELOPERS.md#change-the-text), [renk](DEVELOPERS.md#change-colours-and-layout) ve [tazelik sınırı](DEVELOPERS.md#change-the-freshness-limit) için kısa tarifler var.
 - **Yeni ülke ekle.** FEWS NET açlık verisi olan ülkelerde çalışır. [Adımlar](DEVELOPERS.md#add-a-country)
 

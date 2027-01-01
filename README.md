@@ -67,7 +67,7 @@ The map is a static site. The dotted path is optional: a database you can build 
 
 ## Build on it
 
-- **Use the data.** One [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) or [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson) with [English columns](DEVELOPERS.md#use-the-data-in-your-own-project).
+- **Use the data.** One [CSV](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.csv) or [GeoJSON](https://flyerfukas.github.io/blind-spot-map/indir/blind-spot-regions.geojson) with [English columns](DEVELOPERS.md#use-the-data-in-your-own-project). To try it in your browser, [open the notebook in Colab](https://colab.research.google.com/github/FlyerFukas/blind-spot-map/blob/main/examples/first-look.ipynb).
 - **Change the site.** Short recipes for [text](DEVELOPERS.md#change-the-text), [colours](DEVELOPERS.md#change-colours-and-layout) and the [freshness limit](DEVELOPERS.md#change-the-freshness-limit).
 - **Add a country.** It works where there is FEWS NET hunger data. [Steps](DEVELOPERS.md#add-a-country)
 
