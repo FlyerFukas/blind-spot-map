@@ -4,7 +4,7 @@ A map of where hunger is at crisis level but the shared water point records are 
 
 ### [Open the live map](https://flyerfukas.github.io/blind-spot-map/en/)
 
-[![Tests](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml/badge.svg)](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml) [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Live map](https://img.shields.io/badge/map-live-b5401f)](https://flyerfukas.github.io/blind-spot-map/en/)
+[![Tests](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml/badge.svg)](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml) [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Live map](https://img.shields.io/badge/map-live-b5401f)](https://flyerfukas.github.io/blind-spot-map/en/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25871405-blue)](https://doi.org/10.5281/zenodo.25871405)
 
 [Türkçe](README.tr.md)
 
@@ -101,4 +101,4 @@ Corrections, translations, code and ideas are welcome. Read [CONTRIBUTING.md](CO
   - Food prices: FEWS NET and WFP. District boundaries: OCHA and [geoBoundaries](https://www.geoboundaries.org/). Water points in Nigeria, in one question: GRID3.
   - Drought: derived from Copernicus ERA5-Drought data and transferred to the areas by us with geoBoundaries district boundaries. Boundaries for Ethiopia come from Open Africa and Code for Ethiopia, licence ODbL 1.0. Contains modified Copernicus information. Neither the European Commission nor ECMWF is responsible for this use.
 
-Full list, in Turkish: [KAYNAKLAR.md](KAYNAKLAR.md). None of these organisations has endorsed or supported this project. To cite the map, use "Cite this repository" on GitHub or [CITATION.cff](CITATION.cff).
+Full list, in Turkish: [KAYNAKLAR.md](KAYNAKLAR.md). None of these organisations has endorsed or supported this project. To cite the map, use "Cite this repository" on GitHub or [CITATION.cff](CITATION.cff). The DOI [10.5281/zenodo.25871405](https://doi.org/10.5281/zenodo.25871405) always leads to the latest version.

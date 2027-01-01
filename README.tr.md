@@ -4,7 +4,7 @@ Kenya, Etiyopya, Somali, Uganda ve Nijerya'da açlığın kriz düzeyinde olduğ
 
 ### [Canlı haritayı aç](https://flyerfukas.github.io/blind-spot-map/)
 
-[![Testler](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml/badge.svg)](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml) [![Kod lisansı: MIT](https://img.shields.io/badge/kod-MIT-blue)](LICENSE) [![Canlı harita](https://img.shields.io/badge/harita-canl%C4%B1-b5401f)](https://flyerfukas.github.io/blind-spot-map/)
+[![Testler](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml/badge.svg)](https://github.com/FlyerFukas/blind-spot-map/actions/workflows/tests.yml) [![Kod lisansı: MIT](https://img.shields.io/badge/kod-MIT-blue)](LICENSE) [![Canlı harita](https://img.shields.io/badge/harita-canl%C4%B1-b5401f)](https://flyerfukas.github.io/blind-spot-map/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25871405-blue)](https://doi.org/10.5281/zenodo.25871405)
 
 [English](README.md)
 
