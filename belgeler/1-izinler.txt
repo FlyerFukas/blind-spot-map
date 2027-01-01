@@ -43,7 +43,10 @@ EN ÇOK KARIŞTIRILAN BEŞ NOKTA
    geoBoundaries kullanan herkesten atıf ister, sayfada ikisi de var: geoboundaries.org bağlantısı
    ve Runfola ve ark. 2020 (https://doi.org/10.1371/journal.pone.0231866).
    Kaynak, geoBoundaries'in o sürümdeki künyesi: https://github.com/wmgeolab/geoBoundaries/blob/v6.0.0/releaseData/gbOpen/UGA/ADM2/geoBoundaries-UGA-ADM2-metaData.txt
-   Veritabanının okuduğu öteki dört ülkenin sınır iznine bakılmadı.
+   1 Ocak 2027: kuraklık değeri artık sayfada ve tabloda, beş ülkede de bölgelere bu sınırlarla
+   aktarıldı. İzinlerine geoBoundaries'in kendi sayfasından bakıldı: Kenya ve Uganda CC BY 3.0 IGO,
+   Somali ve Nijerya CC BY 4.0, Etiyopya ODbL 1.0. Hepsi atıfla kullanıma açık. Sınır yayımlanmıyor,
+   yalnız alan payıyla bulunan ortalama yayımlanıyor.
 
 5. GHS-POP R2023A (nüfus, 2025 tahmini). Sahibi Avrupa Komisyonu Ortak Araştırma Merkezi (JRC). İzni
    CC BY 4.0: ticari kullanım dahil serbest, ama kaynak, izin bağlantısı ve neyin değiştirildiği

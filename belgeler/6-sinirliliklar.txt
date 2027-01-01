@@ -47,6 +47,10 @@ NÜFUS HAKKINDA
   karnelerinde de yazıyla işaretlidir.
 - "Yaşayan görünmüyor" yazan beş bölgede gerçekten kimsenin yaşamadığı söylenemez, tahmin orada kimse
   göstermiyor.
+- Kuraklık değeri (SPEI-12) ürün kaybını ölçmez. İlçe düzeyindedir: Etiyopya'da 1.141 bölge için 74
+  ilçe değeri var. Nijerya'nın değerleri 2020'den beri çoğunlukla eksi ve
+  bağımsız yağış verisiyle (CHIRPS) uyuşmuyor, bu yüzden yayımlanmaz ve hesaba girmez.
+- Açlık, kuraklık ve kayıt eksikliğinin aynı yerde görülmesi birinin ötekine yol açtığını göstermez.
 - Nüfus yılı (2025) ile açlık gözleminin tarihi (Ekim 2026) aynı değildir.
 
 

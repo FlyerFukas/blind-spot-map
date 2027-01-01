@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{gorsel_aciklama}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c6c2e6">
 <link rel="icon" href="{{kok}}simge.svg" type="image/svg+xml">
 <link rel="preload" href="{{kok}}yazi/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{kok}}stil.css">
@@ -40,6 +41,7 @@
   <div class="ust-bag">
   <details class="menu" id="menu"><summary data-m="menu"></summary><nav aria-label="{{baslik}}"><ul>
     <li><a href="#kesif" data-m="m_kesif"></a></li>
+    <li><a href="#kiyas" data-m="kr_baslik"></a></li>
     <li><a href="#sorular" data-m="m_sorular"></a></li>
     <li><a href="#indir" data-m="indir_baslik"></a></li>
     <li><a href="#yapim" data-m="yapim_baslik"></a></li>
@@ -58,6 +60,16 @@
     <ul class="isaretler" id="grafik-isaret"></ul>
     <p class="sinir"><!--izinli--><span data-m="iz_baska"></span> <!--/izinli--><b data-m="karne_uyari_kisa"></b></p>
     <details class="tablolar"><summary data-m="tablo_ac"></summary><div id="tablolar"></div></details>
+  </section>
+
+  <section class="uclu" id="uclu" aria-labelledby="uclu-baslik">
+    <h2 id="uclu-baslik" data-m="uc_baslik"></h2>
+    <p class="altyazi" id="uclu-ozet"></p>
+    <div class="uclu-iki">
+      <ol id="uclu-adim"></ol>
+      <div><h3 data-m="uc_liste"></h3><ul id="uclu-liste"></ul><button type="button" class="daha" id="uclu-goster"></button></div>
+    </div>
+    <p class="sinir" data-m="uc_sinir"></p>
   </section>
 
   <section class="kesif" id="kesif" aria-labelledby="kesif-baslik">
@@ -81,6 +93,40 @@
         <p id="liste-say" class="kucuk" role="status"></p>
         <div id="liste"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="kiyas" id="kiyas" aria-labelledby="kiyas-baslik">
+    <h2 id="kiyas-baslik" data-m="kr_baslik"></h2>
+    <div class="secim sekme" role="tablist" aria-labelledby="kiyas-baslik" id="sekmeler">
+      <button type="button" role="tab" id="s-kayit" aria-controls="p-kayit" aria-selected="true" data-m="kr_kayit"></button>
+      <button type="button" role="tab" id="s-nufus" aria-controls="p-nufus" aria-selected="false" tabindex="-1" data-m="kr_nufus"></button>
+      <button type="button" role="tab" id="s-kurak" aria-controls="p-kurak" aria-selected="false" tabindex="-1" data-m="kr_kurak"></button>
+    </div>
+    <div class="paneller">
+    <div role="tabpanel" id="p-kayit" aria-labelledby="s-kayit">
+    <h3 data-m="ky_baslik"></h3>
+    <p class="altyazi" id="kiyas-ozet"></p>
+    <ul class="ky-anahtar"><li><svg viewBox="0 0 40 14" aria-hidden="true"><path class="ky-k" d="M0 7H40"/><circle class="ky-nokta" cx="20" cy="7" r="5.5"/></svg><span data-m="ky_kriz"></span></li><li><svg viewBox="0 0 40 14" aria-hidden="true"><path class="ky-n" d="M0 7H40"/><circle class="ky-nokta n" cx="20" cy="7" r="5"/></svg><span data-m="ky_alti"></span></li></ul>
+    <div class="ky-paneller" id="ky-paneller"></div>
+    <p class="sinir" data-m="ky_sinir"></p>
+    <details class="tablolar"><summary data-m="tablo_ac"></summary><div id="ky-tablo"></div></details>
+    </div>
+    <div role="tabpanel" id="p-nufus" aria-labelledby="s-nufus" hidden>
+      <h3 id="kn-baslik"></h3>
+      <p class="altyazi" id="kn-ozet"></p>
+      <ul class="ky-anahtar kn-anahtar"><li><i class="z-acil"></i><span data-m="z_acil"></span></li><li><i class="z-kriz"></i><span data-m="z_kriz"></span></li><li><i class="z-alti ince"></i><span data-m="z_alti"></span></li></ul>
+      <ul class="kn-liste" id="kn-liste"></ul>
+      <p class="sinir" data-m="kn_sinir"></p>
+    </div>
+    <div role="tabpanel" id="p-kurak" aria-labelledby="s-kurak" hidden>
+      <h3 data-m="kq_baslik"></h3>
+      <p class="altyazi" id="kq-ozet"></p>
+      <ul class="ky-anahtar"><li><svg viewBox="0 0 40 14" aria-hidden="true"><path class="kq-kutu" d="M6 7H34"/><circle class="ky-nokta" cx="20" cy="7" r="5"/></svg><span data-m="ky_kriz"></span></li><li><svg viewBox="0 0 40 14" aria-hidden="true"><path class="kq-kutu n" d="M6 7H34"/><circle class="ky-nokta n" cx="20" cy="7" r="5"/></svg><span data-m="ky_alti"></span></li></ul>
+      <div class="ky-ulkeler kq-liste"><ul id="kq-liste"></ul></div>
+      <p class="sinir" data-m="kq_sinir"></p>
+      <details class="tablolar"><summary data-m="tablo_ac"></summary><div id="kq-tablo"></div></details>
+    </div>
     </div>
   </section>
 

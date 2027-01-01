@@ -20,7 +20,9 @@ const krizde = HEPSI.filter(b => b.grup === 'k')
 let yil = ozet.varsayilan, ulke = null, grup = 'k', suz = null, secili = null, sayim, donus = null
 function sade(s) { return s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i') }
 
-const yilDeger = () => ({ nufus_yil: String(ozet.nufus?.yil ?? ''), yil, yil2: yil + ozet.cok_eski_farki, yil_ad: dil === 'tr' ? 'yıl' : yil === 1 ? 'year' : 'years', son_yil: dil === 'tr' ? `son ${yil} yıl` : yil === 1 ? 'last year' : `last ${yil} years` })
+/* Kuraklığın 12 ayı: ozet.kuraklik.ay son aydır. 2026-09 -> Ekim 2025, Eylül 2026 */
+const kuSon = ozet.kuraklik.ay, kuBas = (() => { const [y, a] = kuSon.split('-').map(Number); return a === 12 ? `${y}-01` : `${y - 1}-${String(a + 1).padStart(2, '0')}` })()
+const yilDeger = () => ({ kbas: ay(kuBas + '-01'), kson: ay(kuSon + '-01'), nufus_yil: String(ozet.nufus?.yil ?? ''), yil, yil2: yil + ozet.cok_eski_farki, yil_ad: dil === 'tr' ? 'yıl' : yil === 1 ? 'year' : 'years', son_yil: dil === 'tr' ? `son ${yil} yıl` : yil === 1 ? 'last year' : `last ${yil} years` })
 function t(ad, d = {}) {
   const h = { ...yilDeger(), ...d }
   return ((d.n === 1 && M.metin[ad + '_1']) || M.metin[ad]).replace(/\{(\w+)\}/g, (x, a) => a in h ? (typeof h[a] === 'number' ? sayi(h[a]) : h[a]) : x)
@@ -103,6 +105,104 @@ function takvimYaz() {
     <table class="yil-tablo"><caption>${M.metin.tablo_yil}</caption><thead><tr><th scope="col">${M.metin.t_yil}</th><th scope="col">${M.metin.t_bolge}</th></tr></thead><tbody>${y.map(([a, n]) => `<tr><th scope="row">${a}</th><td>${sayi(n)}</td></tr>`).join('')}<tr><th scope="row">${M.metin.l_yok}</th><td>${sayi(s.yok)}</td></tr>${s.tarihsiz ? `<tr><th scope="row">${M.metin.l_tarihsiz}</th><td>${sayi(s.tarihsiz)}</td></tr>` : ''}</tbody></table>`
 }
 
+/* ---------- Üçü bir arada: açlık krizde, son 12 ay ağır kurak, WPdx'te hiç kayıt yok ---------- */
+const agir = b => b.grup === 'k' && b.k.kurak != null && b.k.kurak <= ozet.kuraklik.agir, uclu = b => agir(b) && !b.k.su.wpdx.kayit
+const kisiler = l => l.reduce((a, b) => a + (b.k.nufus || 0), 0)
+const say2 = (g, h) => h === 'uclu' ? HEPSI.filter(b => b.grup === g && uclu(b) && (!ulke || b.ulke === ulke)).length : topla(g, h)
+const suzer = b => !suz || (suz === 'uclu' ? uclu(b) : halBul(b.k) === suz)
+function ucluKur() {
+  const adim = [krizde, krizde.filter(agir), krizde.filter(uclu)], son = adim[2], top = kisiler(adim[0]), uc = son.length
+  $('#uclu-ozet').textContent = t('uc_ozet', { kisi: yuvarla(kisiler(son), dil), som: son.filter(b => b.ulke === 'SOM').length, haric: ozet.kuraklik.haric.map(u => M.ulke[u]).join(', ') })
+  $('#uclu-adim').innerHTML = adim.map((l, i) => `<li><b>${t('uc_' + (i + 1))}</b><span>${t('uc_deger', { n: l.length, kisi: yuvarla(kisiler(l), dil) })}</span><div class="uclu-cubuk" aria-hidden="true"><i style="width:${(kisiler(l) / top * 100).toFixed(1)}%"></i></div></li>`).join('')
+  $('#uclu-liste').innerHTML = son.slice().sort((a, b) => (b.k.nufus || 0) - (a.k.nufus || 0)).slice(0, 5).map(b => `<li><button type="button" data-no="${b.no}"><span><b>${kacis(b.k.ad)}</b> <small>${M.ulke[b.ulke]}</small></span><span>${t('uc_kisi', { kisi: yuvarla(b.k.nufus, dil) })}</span></button></li>`).join('')
+  $('#uclu-liste').onclick = e => { const b = e.target.closest('button'); if (b) karneAc(b.dataset.no) }
+  $('#uclu-goster').textContent = t('uc_goster', { uc })
+  $('#uclu-goster').onclick = () => { ulkeSec(null); grup = 'k'; suz = 'uclu'; kesifYaz(); atla('kesif') }
+}
+
+/* ---------- Kıyas: N yıl geriye bakınca kaydı olan bölgelerin payı, krizde ve krizin altında ---------- */
+const GERI = 15, ISARET = 10, yuzde = x => dil === 'tr' ? `%${Math.round(x)}` : `${Math.round(x)}%`
+const kume = (u, g) => HEPSI.filter(b => b.grup === g && (!u || b.ulke === u))
+const pay = (u, g, n, haric = []) => { const b = kume(u, g).filter(x => !haric.includes(x.ulke)), sinir = `${olcu.slice(0, 4) - n}${olcu.slice(4)}`; return 100 * b.filter(x => x.gun && x.gun >= sinir).length / b.length }
+const yas = g => (new Date(olcu) - new Date(g)) / 31556952000
+let egri, satirlar = []
+function kiyasKur() {
+  const uler = Object.keys(ozet.ulkeler), fark = u => pay(u, 'n', ISARET) - pay(u, 'k', ISARET), hic = uler.filter(u => !HEPSI.some(b => b.ulke === u && b.gun)), olan = uler.filter(u => !hic.includes(u)).sort((a, b) => fark(b) - fark(a))
+  const liste = l => new Intl.ListFormat(dil === 'tr' ? 'tr' : 'en-GB', { type: 'conjunction' }).format(l.map(u => M.ulke[u])), cumle = (ad, l) => l.length ? ' ' + t(ad, { yer: liste(l) }) : ''
+  const tam = x => String(Math.round(x)), pan = $('#ky-paneller')
+  $('#kiyas-ozet').textContent = t('ky_ozet', { n: ISARET, a: tam(pay(null, 'k', ISARET)), b: tam(pay(null, 'n', ISARET)) }) + cumle('ky_geride', olan.filter(u => fark(u) >= 5)) + cumle('ky_ters', olan.filter(u => fark(u) <= -5)) + cumle('ky_hic', hic) + (hic.length === 1 ? ' ' + t('ky_haric', { a: tam(pay(null, 'k', ISARET, hic)), b: tam(pay(null, 'n', ISARET, hic)) }) : '')
+  const adet = u => t('ky_bolge', { k: kume(u, 'k').length, a: kume(u, 'n').length })
+  pan.innerHTML = `<div class="ky-egri"><h4>${M.metin.bes_ulke}</h4><p>${adet(null)}</p></div><div class="ky-ulkeler"><h4 id="ky-yil"></h4><ul>${olan.map(u => `<li><span class="ky-ad"><b>${M.ulke[u]}</b><small>${adet(u)}</small></span></li>`).join('')}${hic.map(u => `<li><span class="ky-ad"><b>${M.ulke[u]}</b><small>${adet(u)}</small></span><span class="ky-hic">${M.metin.l_yok}</span></li>`).join('')}</ul></div>`
+  const basamak = g => { const b = kume(null, g), y = b.filter(x => x.gun).map(x => yas(x.gun)).filter(x => x <= GERI).sort((p, q) => p - q); return y.map((x, i) => [x, 100 * (i + 1) / b.length]) }
+  const svg = yap('svg', { role: 'img', 'aria-label': t('ky_panel', { yer: M.metin.bes_ulke, n: ISARET, a: tam(pay(null, 'k', ISARET)), b: tam(pay(null, 'n', ISARET)) }) }); pan.firstChild.append(svg)
+  egri = { svg, k: basamak('k'), n: basamak('n') }; egri.ust = Math.ceil(Math.max(egri.k.at(-1)[1], egri.n.at(-1)[1]) / 20) * 20
+  satirlar = olan.map((u, i) => { const e = yap('svg', { role: 'img', 'aria-label': t('ky_panel', { yer: M.ulke[u], n: ISARET, a: tam(pay(u, 'k', ISARET)), b: tam(pay(u, 'n', ISARET)) }) }); pan.querySelectorAll('li')[i].append(e); return { u, svg: e } })
+  const gez = e => { const r = svg.getBoundingClientRect(); kiyasIsaret(Math.max(1, Math.min(GERI, Math.round((e.clientX - r.left) / r.width * GERI)))) }
+  svg.addEventListener('pointermove', gez); svg.addEventListener('pointerdown', gez); svg.addEventListener('pointerleave', e => e.pointerType === 'mouse' && kiyasIsaret(ISARET))
+  let w = 0; new ResizeObserver(e => { const y = Math.round(e[0].contentRect.width); if (y && y !== w) { w = y; kiyasCiz() } }).observe(pan)
+  const yillar = [3, 5, 10, 15]
+  $('#ky-tablo').innerHTML = `<table><caption>${M.metin.ky_tablo}</caption><thead><tr><td></td>${yillar.map(n => `<th scope="col">${t('ky_son', { n })}</th>`).join('')}</tr></thead><tbody>${[null, ...olan, ...hic].map(u => `<tr><th scope="row">${u ? M.ulke[u] : M.metin.bes_ulke}</th>${yillar.map(n => `<td>${tam(pay(u, 'k', n))} / ${tam(pay(u, 'n', n))}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+}
+function kiyasCiz() {
+  const { svg, k, n, ust } = egri, W = svg.parentNode.clientWidth, H = 306, alt = H - 26, X = x => x / GERI * W, Y = y => alt - y / ust * (alt - 20); Object.assign(egri, { X, Y, alt })
+  const yol = l => l.reduce((d, [x, y]) => d + `H${X(x).toFixed(1)}V${Y(y).toFixed(1)}`, `M0 ${alt}`) + `H${W}`
+  const geri = l => { let d = `V${Y(l.at(-1)[1]).toFixed(1)}`; for (let i = l.length - 1; i >= 0; i--) d += `H${X(l[i][0]).toFixed(1)}V${Y(i ? l[i - 1][1] : 0).toFixed(1)}`; return d + 'H0Z' }
+  nitelik(svg, { width: W, height: H, viewBox: `0 0 ${W} ${H}` })
+  svg.innerHTML = `<rect width="${W}" height="${H}" fill="transparent"/><path class="ky-aralik" d="${yol(n)}${geri(k)}"/>${[...Array(ust / 20).keys()].map(i => (i + 1) * 20).map(y => `<path class="ky-izgara" d="M0 ${Y(y)}H${W}"/><text x="0" y="${Y(y) - 5}">${yuzde(y)}</text>`).join('')}
+    <path class="ky-taban" d="M0 ${alt}H${W}"/>${[5, 10, 15].map(a => `<text x="${X(a)}" y="${H - 6}" text-anchor="${a === GERI ? 'end' : 'middle'}">${t('ky_eksen', { n: a })}</text>`).join('')}
+    <path class="ky-n" d="${yol(n)}"/><path class="ky-k" d="${yol(k)}"/><g class="ky-ust"></g>`
+  kiyasIsaret(ISARET)
+}
+function kiyasIsaret(n) {
+  $('#ky-yil').textContent = t('ky_isaret', { n })
+  const { svg, X, Y, alt } = egri, a = pay(null, 'k', n), b = pay(null, 'n', n), x = X(n), son = n > 12, yan = son ? 'end' : 'start', dx = son ? -10 : 10
+  svg.querySelector('.ky-ust').innerHTML = `<path class="ky-imlec" d="M${x} 20V${alt}"/><circle class="ky-nokta n" cx="${x}" cy="${Y(b)}" r="5"/><circle class="ky-nokta" cx="${x}" cy="${Y(a)}" r="5.5"/>
+    <text class="ky-deger n" x="${x + dx}" y="${Y(b) - 10}" text-anchor="${yan}">${yuzde(b)}</text>${Y(a) + 24 > alt ? '' : `<text class="ky-deger" x="${x + dx}" y="${Y(a) + 22}" text-anchor="${yan}">${yuzde(a)}</text>`}`
+  for (const { u, svg: e } of satirlar) {   // iki nokta: küçük olanın sayısı soluna, büyük olanınki sağına
+    const W = e.parentNode.clientWidth - e.previousElementSibling.offsetWidth - 12, k = pay(u, 'k', n), m = pay(u, 'n', n), Z = v => 46 + v / 100 * (W - 92), sol = k <= m, yakin = Math.round(k) === Math.round(m)
+    nitelik(e, { width: W, height: 34, viewBox: `0 0 ${W} 34` })
+    e.innerHTML = `<path class="ky-izgara" d="M46 17H${W - 46}"/><path class="ky-fark" d="M${Z(k)} 17H${Z(m)}"/><circle class="ky-nokta n" cx="${Z(m)}" cy="17" r="6"/><circle class="ky-nokta" cx="${Z(k)}" cy="17" r="6.5"/>
+      <text class="ky-deger" x="${Z(k) + (sol ? -12 : 12)}" y="23" text-anchor="${sol ? 'end' : 'start'}">${yuzde(k)}</text>${yakin ? '' : `<text class="ky-deger n" x="${Z(m) + (sol ? 12 : -12)}" y="23" text-anchor="${sol ? 'start' : 'end'}">${yuzde(m)}</text>`}`
+  }
+}
+
+/* ---------- Nüfus: ülke nüfusunun ne kadarı krizdeki bölgelerde yaşıyor (yığılmış çubuk) ---------- */
+function nufusKur() {
+  const s = Object.keys(ozet.ulkeler).map(u => { const l = HEPSI.filter(b => b.ulke === u), k = f => kisiler(l.filter(f)), top = kisiler(l), acil = k(b => b.k.aclik.duzey >= 4), kriz = k(b => b.k.aclik.duzey === 3); return { u, top, acil, kriz, pay: 100 * (acil + kriz) / top } }).sort((a, b) => b.pay - a.pay)
+  const tam = x => String(Math.round(x)), cok = s.slice().sort((a, b) => b.acil + b.kriz - a.acil - a.kriz)[0]
+  $('#kn-baslik').textContent = t('kn_baslik', { yer: M.ulke[s[0].u], a: tam(s[0].pay) })
+  $('#kn-ozet').textContent = t('kn_ozet', { b: tam(s[1].pay), cok: M.ulke[cok.u], kisi: yuvarla(cok.acil + cok.kriz, dil) })
+  $('#kn-liste').innerHTML = s.map(x => `<li><b>${M.ulke[x.u]}</b><span>${t('kn_satir', { a: tam(x.pay), kisi: yuvarla(x.acil + x.kriz, dil) })}</span><div class="kn-cubuk" aria-hidden="true">${[['acil', x.acil], ['kriz', x.kriz], ['alti', x.top - x.acil - x.kriz]].map(([z, n]) => n ? `<i class="z-${z}" style="flex:${(n / x.top).toFixed(4)} 1 0"></i>` : '').join('')}</div></li>`).join('')
+}
+
+/* ---------- Kuraklık: bölge değerlerinin dağılımı, krizde ve altında (kutu) ---------- */
+function kurakKur() {
+  const deger = (u, g) => HEPSI.filter(b => b.ulke === u && b.grup === g && b.k.kurak != null).map(b => b.k.kurak).sort((a, b) => a - b)
+  const q = (v, p) => { const i = (v.length - 1) * p, a = Math.floor(i); return v[a] + (i - a) * ((v[a + 1] ?? v[a]) - v[a]) }   // R'deki varsayılan yöntem (tür 7)
+  const s = Object.keys(ozet.ulkeler).filter(u => !ozet.kuraklik.haric.includes(u)).map(u => { const k = deger(u, 'k'), n = deger(u, 'n'); return { u, k, n, fark: q(k, .5) - q(n, .5) } }).sort((a, b) => a.fark - b.fark), ayri = s.filter(x => x.fark <= -.5)
+  const agirPay = g => { const l = HEPSI.filter(b => b.grup === g && b.k.kurak != null); return String(Math.round(100 * l.filter(b => b.k.kurak <= ozet.kuraklik.agir).length / l.length)) }, ond = x => x.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 1, minimumFractionDigits: 1 })
+  $('#kq-ozet').textContent = t(ayri.length ? 'kq_ozet' : 'kq_ozet_yok', { a: agirPay('k'), b: agirPay('n'), yer: ayri.map(x => M.ulke[x.u]).join(', ') })
+  $('#kq-liste').innerHTML = '<li class="kq-bas" aria-hidden="true"><span class="ky-ad"></span></li>' + s.map(x => `<li><span class="ky-ad"><b>${M.ulke[x.u]}</b><small>${t('ky_bolge', { k: x.k.length, a: x.n.length })}</small></span></li>`).join('')
+  $('#kq-tablo').innerHTML = `<table><caption>${M.metin.kq_tablo}</caption><tbody>${s.map(x => `<tr><th scope="row">${M.ulke[x.u]}</th><td>${ond(q(x.k, .5))} / ${ond(q(x.n, .5))}</td></tr>`).join('')}</tbody></table>`
+  const satir = $$('#kq-liste li'), ALT = -5, UST = 1
+  const svgler = [null, ...s].map((x, i) => { const e = yap('svg', x ? { role: 'img', 'aria-label': t('kq_satir', { yer: M.ulke[x.u], a: ond(q(x.k, .5)), b: ond(q(x.n, .5)) }) } : {}); satir[i].append(e); return e })
+  const ciz = () => svgler.forEach((e, i) => {
+    const W = e.parentNode.clientWidth - e.previousElementSibling.offsetWidth - 12, H = i ? 65 : 30, X = v => (Math.max(ALT, Math.min(UST, v)) - ALT) / (UST - ALT) * W, x = s[i - 1]; if (W < 40) return
+    nitelik(e, { width: W, height: H, viewBox: `0 0 ${W} ${H}` })
+    const zemin = `<rect class="kq-bolge" x="0" y="0" width="${X(ozet.kuraklik.agir)}" height="${H}"/><path class="ky-izgara" d="M${X(0)} ${i ? 0 : 22}V${H}"/>`
+    const kutu = (v, y, c) => `<path class="kq-uzun ${c}" d="M${X(q(v, .1))} ${y}H${X(q(v, .9))}"/><path class="kq-kutu ${c}" d="M${X(q(v, .25))} ${y}H${X(q(v, .75))}"/><circle class="ky-nokta ${c}" cx="${X(q(v, .5))}" cy="${y}" r="5.5"/>`
+    e.innerHTML = zemin + (x ? kutu(x.k, 22, '') + kutu(x.n, 45, 'n') : `<text x="${X(ozet.kuraklik.agir) - 8}" y="19" text-anchor="end">${M.metin.kq_esik}</text><text x="${X(0)}" y="17" text-anchor="middle">${M.metin.kq_eksen}</text>`)
+  })
+  let w = 0; new ResizeObserver(e => { const y = Math.round(e[0].contentRect.width); if (y && y !== w) { w = y; ciz() } }).observe($('#kq-liste'))
+}
+
+/* Sekmeler: ok tuşlarıyla gezilir, yalnız seçili olan Tab sırasındadır */
+function sekmeKur() {
+  const s = [...$$('#sekmeler [role=tab]')], sec = b => { for (const x of s) { const a = x === b; x.setAttribute('aria-selected', a); x.tabIndex = a ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !a } }
+  $('#sekmeler').onclick = e => { const b = e.target.closest('button'); if (b) sec(b) }
+  $('#sekmeler').onkeydown = e => { const i = s.indexOf(document.activeElement), y = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: s.length - 1 }[e.key]; if (y == null) return; e.preventDefault(); const b = s[(y + s.length) % s.length]; sec(b); b.focus() }
+}
+
 /* ---------- Harita: yalnız beş ülke. Zemin açlık düzeyi, nokta su kaydı. ---------- */
 const kap = $('#harita'); let H = null
 // Nijerya geniş ekranda sola yaklaştırılır, telefonda alta alınır. [boylam, enlem] kayması
@@ -139,7 +239,7 @@ function yerlestir() {
 }
 function haritaBoya() {
   if (!H) return
-  H.nokta.replaceChildren(...HEPSI.filter(b => b.grup === grup && (!ulke || b.ulke === ulke) && (!suz || halBul(b.k) === suz)).map(b => yap('use', { href: '#i-' + halBul(b.k), 'data-no': b.no })))
+  H.nokta.replaceChildren(...HEPSI.filter(b => b.grup === grup && (!ulke || b.ulke === ulke) && suzer(b)).map(b => yap('use', { href: '#i-' + halBul(b.k), 'data-no': b.no })))
   for (const u in H.zemin) H.zemin[u].classList.toggle('geri', !!ulke && ulke !== u)
   olcekle()
 }
@@ -200,13 +300,13 @@ $('#haller').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 $('#ara').oninput = () => { kadar = ILK; listeYaz() }
 
 function kesifYaz(odakGrup) {
-  if (suz && !topla(grup, suz)) suz = null
+  if (suz && !say2(grup, suz)) suz = null
   $$('button[data-ulke]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ulke === (ulke || '')))
   const bolge = topla('k') + topla('n'), taze = topla('k', 'taze'), hic = ulke && !ozet.kaynak_en_yeni[ulke].wpdx
   $('#kesif-ozet').textContent = `${t('a_kriz', { nerede: ulke ? M.ulke[ulke] : M.metin.bes_ulke, bolge, kriz: topla('k') })} ${hic ? t('a_w_hic') : t(taze ? 'a_taze_var' : 'a_taze_yok', { n: taze })}`
   const kisi = (ulke ? ozet.nufus?.ulkeler[ulke] : ozet.nufus?.hepsi)?.kriz; $('#kesif-nufus').textContent = kisi >= 100 ? t('a_nufus', { n: yuvarla(kisi, dil) }) : ''
   $('#gruplar').innerHTML = [['k', 'satir_kriz'], ['n', 'satir_alti']].map(([g, m]) => `<button type="button" data-grup="${g}" aria-pressed="${g === grup}">${M.metin[m].replace(/<small>.*/, '')} <b>${sayi(topla(g))}</b></button>`).join('')
-  $('#haller').innerHTML = gorunenHal(grup).map(h => `<button type="button" data-hal="${h}" aria-pressed="${h === suz}"${topla(grup, h) ? '' : ' disabled'}>${isaret(h)}${t('l_' + h)} <b>${sayi(topla(grup, h))}</b></button>`).join('')
+  $('#haller').innerHTML = [...gorunenHal(grup), ...(grup === 'k' ? ['uclu'] : [])].map(h => `<button type="button" data-hal="${h}" aria-pressed="${h === suz}"${say2(grup, h) ? '' : ' disabled'}>${h === 'uclu' ? M.metin.uc_suz : isaret(h) + t('l_' + h)} <b>${sayi(say2(grup, h))}</b></button>`).join('')
   if (odakGrup) $(`[data-grup=${odakGrup}]`).focus()
   haritaBoya(); listeYaz()
 }
@@ -223,7 +323,7 @@ function listeYaz() {
     l.querySelectorAll('button').forEach(b => b.onclick = () => { ulkeSec(b.dataset.ulke); $(`.ulkeler [data-ulke=${ulke}]`).focus({ preventScroll: true }) })
     return
   }
-  const sonuc = HEPSI.filter(b => (b.grup === grup || q && !suz) && (!ulke || b.ulke === ulke) && (!suz || halBul(b.k) === suz) && (!q || b.ara.includes(q))).sort((a, b) => b.k.aclik.duzey - a.k.aclik.duzey || a.k.ad.localeCompare(b.k.ad, dil))
+  const sonuc = HEPSI.filter(b => (b.grup === grup || q && !suz) && (!ulke || b.ulke === ulke) && suzer(b) && (!q || b.ara.includes(q))).sort((a, b) => b.k.aclik.duzey - a.k.aclik.duzey || a.k.ad.localeCompare(b.k.ad, dil))
   $('#liste-say').textContent = t('liste_say', { n: sonuc.length })
   l.innerHTML = !sonuc.length ? `<p class="bos">${M.metin.liste_bos}</p>` : `<ul class="bolge-liste">${sonuc.slice(0, kadar).map(({ no, k, gun: g }) => `<li><button type="button" data-no="${no}">${isaret(halBul(k))}<span class="a">${kacis(k.ad)}<small>${kacis([k.ust, !ulke && M.ulke[k.ulke]].filter(Boolean).join(', '))}</small></span><span class="t">${g ? ay(g) : k.su.wpdx.kayit ? M.metin.t_tarihsiz : M.metin.l_yok}<small>${t('duzey_kisa', { n: k.aclik.duzey })}</small></span></button></li>`).join('')}</ul>` +
     (sonuc.length > kadar ? `<button type="button" class="daha">${t('daha', { n: Math.min(ILK, sonuc.length - kadar) })}</button>` : '')
@@ -237,14 +337,16 @@ function hepsiniYaz() {
   $$('button[data-yil]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.yil === yil))
   takvimYaz(); kesifYaz(); notlariYaz(); adresYaz()
 }
+const esikSay = e => krizde.filter(b => b.k.kurak != null && b.k.kurak <= e && !b.k.su.wpdx.kayit).length
 function notlariYaz() {
-  const enYuksek = Math.max(...HEPSI.map(b => b.k.aclik.duzey)), d = { ...ozet.nufus, ...yilDeger(), gun: gun(olcu), varsayilan: ozet.varsayilan, fark: ozet.cok_eski_farki, kitlik: enYuksek < 5 ? M.metin.kitlik_yok : '',
+  const enYuksek = Math.max(...HEPSI.map(b => b.k.aclik.duzey)), d = { ...ozet.nufus, ...yilDeger(), gun: gun(olcu), varsayilan: ozet.varsayilan, fark: ozet.cok_eski_farki, e14: esikSay(-1.4), e16: esikSay(-1.6), kitlik: enYuksek < 5 ? M.metin.kitlik_yok : '',
     yardim_yer: Object.entries(sayim).filter(([, u]) => u.yardim).map(([k, u]) => t('yardim_say', { ad: M.ulke[k], n: u.yardim })).join(', ') }
   $('#notlar').innerHTML = M.notlar.filter(x => (ozet.nufus || !x.includes('{nufus_yil}')) && [...x.matchAll(/\{(\w+)\}/g)].every(y => y[1] in d)).map(x => `<li>${x.replace(/\{(\w+)\}/g, (y, a) => a in d ? (typeof d[a] === 'number' ? sayi(d[a]) : d[a]) : y)}</li>`).join('')
 }
 const enYeni = k => Object.values(ozet.kaynak_en_yeni).map(x => x[k]).filter(Boolean).sort().at(-1)
 $('#kaynak-liste').innerHTML = `<dt>${M.metin.k_aclik}: <a href="https://fews.net/">FEWS NET</a></dt><dd>${t('k_aclik_ne', { ay: ay(HEPSI[0].k.aclik.baslangic) })}</dd>` +
   (ozet.nufus ? `<dt>${M.metin.k_nufus}: <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP</a></dt><dd>${t('k_nufus_ne')}</dd>` : '') +
+  `<dt>${M.metin.kurak_baslik}: SPEI-12</dt><dd>${t('k_kurak_ne')}</dd>` +
   Object.entries(M.su).map(([k, v]) => `<dt>${M.metin.k_su}: <a href="${v.url}">${v.ad}</a></dt><dd>${v.ne} ${t('k_en_yeni', { gun: gun(enYeni(k)) })}</dd>`).join('') +
   (M.metin.k_baska ? `<dt>${M.metin.k_baska}</dt><dd>${M.metin.k_baska_ne}</dd>` : '') + `<dt>${M.metin.k_soru}</dt><dd>${M.metin.k_soru_ne}</dd><dd class="onay">${M.metin.k_onay}</dd>`
 
@@ -270,6 +372,11 @@ function karneAc(no, odak = true, gecmis = true) {
   secili = no; vurgula(no, 1); $('#ipucu').hidden = true; $$('.dolu .secili').forEach(e => e.classList.remove('secili')); noktalar.get(no)?.classList.add('secili')
   karneYaz(); const a = $('#karne'); a.hidden = false; a.scrollTop = 0; document.body.classList.add('karneli'); if (odak) a.focus({ preventScroll: true }); adresYaz(gecmis && ilkKez, { karne: 1 })
 }
+const kurakYaz = k => {
+  const d = k.kurak; if (d == null) return `<p>${M.metin[ozet.kuraklik.haric.includes(k.ulke) ? 'kurak_haric' : 'kurak_yok']}</p>`
+  const ad = d <= -2 ? 'asiri' : d <= ozet.kuraklik.agir ? 'agir' : d <= ozet.kuraklik.orta ? 'orta' : 'olagan'
+  return `<p>${t('kurak_' + ad)}</p><p class="k">${t('kurak_deger', { d: d.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-GB', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) })}</p>`
+}
 function karneYaz() {
   const k = karneler[secili], kriz = k.aclik.duzey >= KRIZ, h = halBul(k), S = M.su, w = k.su.wpdx
   const bas = M.metin[kriz ? (h === 'taze' ? 'h_kriz_taze' : 'h_kor') : (h === 'taze' ? 'h_alti_taze' : 'h_alti')]
@@ -283,6 +390,8 @@ function karneYaz() {
     <ol class="duzey">${[1, 2, 3, 4, 5].map(d => `<li class="d${d}"${d === k.aclik.duzey ? ' aria-current="true"' : ''}><b>${d}</b>${M.metin['duzey_' + d]}</li>`).join('')}</ol>
     <p class="k">${t('duzey_kaynak', { ay: ay(k.aclik.baslangic) })}</p>
     ${k.aclik.yardim_dahil ? `<p class="not">${M.metin.yardim}</p>` : ''}
+    <h3>${M.metin.kurak_baslik}</h3>
+    ${kurakYaz(k)}
     <h3>${M.metin.su_baslik}</h3>
     <table><thead><tr><th scope="col">${M.metin.t_kaynak}</th><th scope="col">${M.metin.t_kayit}</th><th scope="col">${M.metin.t_en_yeni}</th></tr></thead><tbody>${Object.entries(k.su).map(satir).join('')}</tbody></table>
     <p class="k">${w.kurum ? t('kurum_wpdx', { n: w.kurum }) : M.metin.kurum_yok}</p>
@@ -330,7 +439,7 @@ grafik.addEventListener('click', e => { const no = e.target.dataset?.no; if (no)
 
 /* ---------- Başla ---------- */
 const capa = document.getElementById(location.hash.slice(1)), ilk = adresOku(); sayim = say(karneler, sinirlar()); secili = ilk
-takvimKur(); hepsiniYaz(); takvimDiz()
+takvimKur(); ucluKur(); kiyasKur(); nufusKur(); kurakKur(); sekmeKur(); hepsiniYaz(); takvimDiz()
 if (ilk) karneAc(ilk, false, false); else if (capa?.closest('main')) capa.scrollIntoView()
 // 1,8 MB'lık sınır dosyası, harita ekrana yaklaşınca iner
 const basla = () => haritaKur().then(() => { if (ilkBolge) { vurgula(ilkBolge, 1); bolgeyeGit(ilkBolge) } document.documentElement.dataset.hazir = '1' })

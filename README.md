@@ -30,10 +30,15 @@ For every area the map puts two things side by side: how severe hunger is, and h
 
 WPdx is the shared, open database of water points. For 488 of the 772 areas in crisis it has no record at all, and 166 of those are in Somalia.
 
+**Where it overlaps.** In 388 of the 772 areas October 2025 to September 2026 was also severely dry. In 236 of those WPdx has no water record at all, and about 17 million people live there. 108 of the 236 are in Somalia. Nigeria is not in this count, because its drought values do not agree with independent rainfall data. Each area card shows hunger, drought, records and population together.
+
+**Are records worse in crisis areas?** Yes, overall: 18% of them have a record from the last 10 years, against 33% of the other areas. The gap shows in Kenya, Uganda and Nigeria, and Ethiopia shows the opposite. We tested this with two of our own R packages, [categorical-data-analysis](https://github.com/FlyerFukas/categorical-data-analysis) and [nonparametric-tests](https://github.com/FlyerFukas/nonparametric-tests): [script](kod/cozumleme/kiyas.R), [results in Turkish](kod/cozumleme/sonuc.txt). Without Somalia, which has no records, the shares are 22% and 34%. This does not show that one causes the other.
+
 ## What it does not show
 
-- **It does not show thirst or drought.** It shows the age of the records. No record does not mean no water, and a fresh record does not mean water is flowing today.
+- **It does not show thirst.** It shows the age of the records. No record does not mean no water, and a fresh record does not mean water is flowing today.
 - For water it looks only at WPdx. Data from some organisations is missing because permission was refused or is still pending.
+- The drought value (SPEI-12) does not measure crop loss. It comes from districts, so it is coarse in Ethiopia, and there is no value for Nigeria.
 - It does not say why people are hungry or how many they are, and it does not predict anything.
 - The population is an estimate, not a count. It is not reliable in areas smaller than 25 square kilometres, mostly towns.
 - It should not be used on its own to decide where aid goes.
@@ -47,8 +52,9 @@ flowchart TD
     F["FEWS NET<br/>hunger phases, area boundaries"] --> D
     W["WPdx<br/>water points"] --> D
     G["GHS-POP<br/>population grid"] --> D
+    K["Copernicus<br/>drought, SPEI-12"] --> D
     D["Download and check<br/>a record is kept for every file"]
-    D --> J["Join<br/>water points and people per area"]
+    D --> J["Join<br/>water points, people and drought per area"]
     J --> C{"Do the counts match<br/>the measured ones?"}
     C -- yes --> M["Map, table, GeoJSON"]
     C -- no --> S["Build stops"]
@@ -93,6 +99,6 @@ Corrections, translations, code and ideas are welcome. Read [CONTRIBUTING.md](CO
   - Population: [GHS-POP R2023A](https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE), 2025 estimate, European Commission Joint Research Centre, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We added the grid up by area, so the data has been changed.
   - [IPC](https://www.ipcinfo.org/) analyses, only in the optional database, not on the page: non-commercial use only, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/).
   - Food prices: FEWS NET and WFP. District boundaries: OCHA and [geoBoundaries](https://www.geoboundaries.org/). Water points in Nigeria, in one question: GRID3.
-  - Drought: contains modified Copernicus information. Neither the European Commission nor ECMWF is responsible for this use.
+  - Drought: derived from Copernicus ERA5-Drought data and transferred to the areas by us with geoBoundaries district boundaries. Boundaries for Ethiopia come from Open Africa and Code for Ethiopia, licence ODbL 1.0. Contains modified Copernicus information. Neither the European Commission nor ECMWF is responsible for this use.
 
 Full list, in Turkish: [KAYNAKLAR.md](KAYNAKLAR.md). None of these organisations has endorsed or supported this project. To cite the map, use "Cite this repository" on GitHub or [CITATION.cff](CITATION.cff).

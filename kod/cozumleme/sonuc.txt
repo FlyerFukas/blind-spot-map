@@ -1,0 +1,34 @@
+KIYAS SINAMASI, veri günü 2026-12-30 
+Bölge bir örneklem değil, beş ülkenin bütün bölgeleridir. Komşu bölgeler birbirine benzediği için p değerleri
+olduğundan küçük çıkar: yönü ve büyüklüğü okuyun, p'yi kanıt saymayın. Neden-sonuç göstermez.
+
+1) SON 10 YILDAN WPdx KAYDI OLAN BÖLGELER (1'den küçük: krizde daha az)
+Beş ülke             krizde %18   altında %33   odds oranı 0.43  [0.35, 0.53]
+Somali hariç          krizde %22   altında %34   odds oranı 0.56  [0.46, 0.70]
+KEN                    krizde %10   altında %34   odds oranı 0.21  [0.13, 0.33]
+ETH                    krizde %40   altında %29   odds oranı 1.62  [1.21, 2.16]
+UGA                    krizde %0    altında %47   odds oranı 0.02  [0.00, 0.41]
+NGA                    krizde %12   altında %35   odds oranı 0.24  [0.10, 0.58]
+Ülke sabit tutulunca (Mantel-Haenszel) ortak odds oranı 0.66  [0.53, 0.82]
+
+2) EKİM 2025 - EYLÜL 2026 ARASI AĞIR KURAK GEÇEN BÖLGELER (1'den büyük: krizde daha çok; Nijerya'nın değeri yok)
+Dört ülke            krizde %54   altında %55   odds oranı 0.96  [0.80, 1.14]
+KEN                    krizde %29   altında %13   odds oranı 2.86  [1.91, 4.29]
+ETH                    krizde %69   altında %66   odds oranı 1.14  [0.85, 1.54]
+UGA                    krizde %100  altında %76   odds oranı 14.47  [0.87, 241.57]
+SOM                    krizde %65   altında %48   odds oranı 2.01  [0.95, 4.28]
+Ülke sabit tutulunca (Mantel-Haenszel) ortak odds oranı 1.69  [1.35, 2.12]
+
+3) KAYDI OLAN BÖLGELERDE EN YENİ KAYDIN YAŞI, ortanca yıl (Mann-Whitney)
+KEN                    krizde 14.1  altında 5.8  p = 4.15e-08
+ETH                    krizde 8.5  altında 6.0  p = 3.69e-05
+UGA                    krizde 13.2  altında 10.2  p = 8.11e-05
+NGA                    krizde 11.5  altında 11.2  p = 0.111
+
+4) ÜÇÜ BİR ARADA: açlık krizde, 12 ay ağır kurak, WPdx'te hiç kayıt yok (Nijerya'nın kuraklık değeri yok)
+açlık krizde: 772 bölge, 60.9 milyon kişi 
++ ağır kurak: 388 bölge, 31.2 milyon kişi 
++ hiç kayıt yok: 236 bölge, 17.0 milyon kişi 
+  Somali'de: 108 bölge, 8.8 milyon kişi 
+  eşik -1.4 olsaydı: 266 bölge, 18.6 milyon kişi 
+  eşik -1.6 olsaydı: 197 bölge, 14.6 milyon kişi 

@@ -25,10 +25,12 @@ def ac():
     if "--sessiz" not in sys.argv: webbrowser.open("http://localhost:8765")
     s.serve_forever()
 
+def agir(k): return k.kurak is not None and k.kurak <= K.KURAK["agir"]
+
 def denetle(karneler, hepsi):
     """Sayılar beklenenle tutmazsa üretim durur. hepsi: bütün kaynaklar sürümde mi."""
     kr = [k for k in karneler if k.aclik.duzey >= K.KRIZ]; b = K.BEKLENEN; ulke = lambda f: {u: sum(f(k) for k in kr if k.ulke == u) for u in K.ULKELER}
-    w = Counter(k.hal_wpdx for k in kr); cikan = dict(bolge=len(karneler), kriz=len(kr), wpdx={h: w[h] for h in b["wpdx"]}, yardim_dahil=sum(k.aclik.yardim_dahil for k in karneler))
+    w = Counter(k.hal_wpdx for k in kr); cikan = dict(bolge=len(karneler), kriz=len(kr), wpdx={h: w[h] for h in b["wpdx"]}, yardim_dahil=sum(k.aclik.yardim_dahil for k in karneler), uclu=dict(agir=sum(agir(k) for k in kr), agir_kayitsiz=sum(agir(k) and not k.su["wpdx"].kayit for k in kr)))
     if hepsi: cikan |= dict(taze_hepsi=ulke(lambda k: k.hal_hepsi == "taze"), taze_toplu_haric=ulke(lambda k: k.hal_hepsi == "taze" and not k.taze_yalniz_toplu),
                             sinir_otesi=dict(bolge=sum(k.sinir_otesi is not None for k in kr), kuyu=sum(k.sinir_otesi.kuyu for k in kr if k.sinir_otesi)))
     if cikan != {a: b[a] for a in cikan}: raise SystemExit(f"SAYILAR TUTMUYOR, siteye yazılmadı.\nbeklenen {b}\nçıkan    {cikan}")
@@ -36,7 +38,7 @@ def denetle(karneler, hepsi):
 
 def kur(surum, kaynaklar, ayar, veri, ortak):
     """Bir sürümün bütün dosyaları: {yol: bayt}. Diske yazmadan önce denetlenir."""
-    import indirme, sayfa, sinir
+    import karne, indirme, sayfa, sinir
     karneler, kaynak_gun = veri; hepsi = "taze_hepsi" in K.BEKLENEN and set(kaynaklar) == set(K.SU); m = sayfa.metinler(surum, kaynaklar)
     print(surum, denetle(karneler, hepsi), flush=True)
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(); fc = lambda x: dict(type="FeatureCollection", features=x)
@@ -46,7 +48,7 @@ def kur(surum, kaynaklar, ayar, veri, ortak):
     bolge = fc([dict(type="Feature", properties=ozellik(k), geometry=g) for k, g in zip(karneler, ortak["geometri"])])
     # Hal yazılmaz: tazelik sınırına göre harita/hesap.js bulur, sayı iki yerde durmaz.
     karne = {k.no: k.model_dump(mode="json", exclude={"no": True, "hal_wpdx": True, "hal_hepsi": True, "taze_yalniz_toplu": True, "su": {"__all__": {"hal"}}}, exclude_none=True) for k in karneler}
-    ozet = dict(olcu_gunu=K.OLCU_GUNU, varsayilan=K.TAZE_YIL, cok_eski_farki=K.ESKI_YIL - K.TAZE_YIL, sinirlar={y: K.sinir(y) for y in ayar["tazelik"]}, toplu_en_az=K.TOPLU_EN_AZ, ulkeler=ortak["kutu"], kaynak_en_yeni=kaynak_gun, nufus=nufus_ozeti(karneler))
+    ozet = dict(olcu_gunu=K.OLCU_GUNU, varsayilan=K.TAZE_YIL, cok_eski_farki=K.ESKI_YIL - K.TAZE_YIL, sinirlar={y: K.sinir(y) for y in ayar["tazelik"]}, toplu_en_az=K.TOPLU_EN_AZ, ulkeler=ortak["kutu"], kaynak_en_yeni=kaynak_gun, nufus=nufus_ozeti(karneler), kuraklik=K.KURAK | dict(ay=indirme.KURAK_AY, haric=K.KURAK_HARIC))
     if not hepsi: ozet.pop("toplu_en_az")
     c = {"veri/bolgeler.json": j(bolge), "veri/karneler.json": j(karne), "veri/ozet.json": j(ozet), ".nojekyll": b""}
     c |= indirme.dosyalar(karneler, ortak["geometri"], m, surum)

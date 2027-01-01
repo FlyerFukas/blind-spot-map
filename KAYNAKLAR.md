@@ -23,8 +23,8 @@ Ham dosyalar depoda yok, yalnız künyeleri var. İzinlerin ayrıntısı [belgel
 | WFP gıda fiyatları | Fiyat | CC BY IGO, kaynak gösterilir |
 | IPC | Açlık, ayrı katman | Yayımlanır, yalnız ticari olmayan kullanımla: [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/), kaynak gösterilir, türevi aynı izinle paylaşılır. Sayfada kullanılmıyor, yalnız isteğe bağlı veritabanında ayrı katman. Haritanın renklerine ve bölge karnelerine girmiyor |
 | OCHA il ve ilçe sınırları | Yayındaki il ve ilçe sınırları | Kaynak gösterilir |
-| Copernicus, Kağıttaki Orman tabloları üzerinden | Kuraklık, yağış, sıcaklık | Değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir |
-| geoBoundaries | 7. sorunun hesabı ve veritabanında alan payı | İzni ülkeye göre değişiyor, sınırlar yayımlanmaz ve depoda yoktur. Veritabanının okuduğu öteki dört ülkenin sınır iznine bakılmadı. 7. sorudaki Uganda sınırı (6. sürüm, ADM2, 151 birim) kamu malı. geoBoundaries atıf ister: [Runfola ve ark. 2020](https://doi.org/10.1371/journal.pone.0231866) ya da [geoboundaries.org](https://www.geoboundaries.org/) bağlantısı |
+| Copernicus (ERA5-Drought), Kağıttaki Orman tabloları üzerinden | Bölge başına kuraklık (SPEI-12), sayfada ve indirilen tabloda. Yağış ve sıcaklık yalnız veritabanında | Yayımlanır. Değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir |
+| geoBoundaries | 7. sorunun hesabı ve kuraklık değerinin bölgelere aktarılması (alan payı) | İzni ülkeye göre değişiyor, sınırlar yayımlanmaz ve depoda yoktur. Beş ülkenin iznine 1 Ocak 2027'de geoBoundaries'in kendi sayfasından bakıldı: Kenya ve Uganda CC BY 3.0 IGO, Somali ve Nijerya CC BY 4.0, Etiyopya ODbL 1.0. 7. sorudaki Uganda sınırı (6. sürüm, ADM2, 151 birim) kamu malı. geoBoundaries atıf ister: [Runfola ve ark. 2020](https://doi.org/10.1371/journal.pone.0231866) ya da [geoboundaries.org](https://www.geoboundaries.org/) bağlantısı |
 
 ### GHS-POP nüfus ızgarası
 

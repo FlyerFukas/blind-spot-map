@@ -1,0 +1,20 @@
+{
+ "dosya": "kuraklik_SOM.csv",
+ "kaynak": "SPEI-12, Copernicus verisinden",
+ "ulke": "SOM",
+ "izin": {
+  "harita_ve_tablo": "Evet",
+  "ham_satirlar": "Evet",
+  "ticari": "Evet",
+  "sart": "Kaynağı Copernicus, 'değiştirilmiş Copernicus bilgisi içerir' ve 'Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir' yazılır"
+ },
+ "sinir": "İlçe değeri geoBoundaries (CGAZ, ADM2) ilçelerinden FEWS NET bölgelerine alan payıyla aktarıldı. Sınır izni CC BY 4.0 ve ODbL, ülkeye göre değişir. Sınırın kendisi burada yok.",
+ "satir": 199,
+ "bos": 1,
+ "sha256": "167024228770ee36dfa63526d72abe1ff4ff04cef8d6aa3f50751d4dccefa8c2",
+ "ham": {
+  "dosya": "spei12_SOM.csv",
+  "sha256": "220bbb144a3242d3881f085f3008e6b882e5424a7781656953b39e18948b77fe",
+  "indirme_zamani": "2026-12-30T23:14:50+03:00"
+ }
+}

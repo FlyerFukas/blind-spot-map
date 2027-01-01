@@ -30,10 +30,15 @@ Harita her bölge için iki bilgiyi yan yana koyar: açlığın düzeyi ve su no
 
 WPdx, su noktalarının ortak ve açık veritabanı. Krizdeki 772 bölgenin 488'i için hiç kaydı yok, bunların 166'sı Somali'de.
 
+**Nerede üst üste geliyor?** Krizdeki 772 bölgenin 388'inde Ekim 2025 ile Eylül 2026 arası ağır kurak geçti. Bunların 236'sında WPdx'te hiç su kaydı yok ve buralarda yaklaşık 17 milyon kişi yaşıyor. 236 bölgenin 108'i Somali'de. Nijerya bu sayıda yok, çünkü kuraklık değerleri bağımsız yağış verisiyle uyuşmuyor. Bölge karnesi açlığı, kuraklığı, kaydı ve nüfusu bir arada gösterir.
+
+**Krizdeki bölgelerin kaydı daha mı geride?** Genel olarak evet: son 10 yıldan kaydı olanların payı krizde yüzde 18, ötekilerde yüzde 33. Fark Kenya, Uganda ve Nijerya'da görülüyor, Etiyopya'da durum tersine. Bunu kendi R paketlerimizden ikisiyle sınadık, [categorical-data-analysis](https://github.com/FlyerFukas/categorical-data-analysis) ve [nonparametric-tests](https://github.com/FlyerFukas/nonparametric-tests): [betik](kod/cozumleme/kiyas.R), [sonuç](kod/cozumleme/sonuc.txt). Somali sayılmazsa oranlar yüzde 22 ve 34 olur. Bu sonuç, birinin ötekine yol açtığını göstermez.
+
 ## Ne gösteremez
 
-- **Susuzluğu ya da kuraklığı göstermez**, kaydın yaşını gösterir. Kayıt olmaması su yok demek değildir. Taze kayıt da suyun bugün aktığını göstermez.
+- **Susuzluğu göstermez**, kaydın yaşını gösterir. Kayıt olmaması su yok demek değildir. Taze kayıt da suyun bugün aktığını göstermez.
 - Su için yalnız WPdx'e bakar. Bazı kurumların verisi izin verilmediği ya da izin beklendiği için yok.
+- Kuraklık değeri (SPEI-12) ürün kaybını ölçmez. İlçelerden geldiği için Etiyopya'da kabadır, Nijerya için değer verilmiyor.
 - Açlığın nedenini ve kaç kişinin aç olduğunu söylemez, gelecek için tahmin yapmaz.
 - Nüfus sayım değil tahmindir. 25 kilometrekareden küçük bölgelerde, çoğu kasaba, güvenilir değildir.
 - Yardımın nereye gideceğine tek başına karar vermek için kullanılamaz.
@@ -47,6 +52,7 @@ flowchart TD
     F["FEWS NET<br/>açlık düzeyi, bölge sınırları"] --> D
     W["WPdx<br/>su noktaları"] --> D
     G["GHS-POP<br/>nüfus ızgarası"] --> D
+    K["Copernicus<br/>kuraklık, SPEI-12"] --> D
     D["İndir ve denetle<br/>her dosyanın künyesi tutulur"]
     D --> J["Birleştir<br/>bölge başına su noktası ve nüfus"]
     J --> C{"Sayılar ölçülenle<br/>tutuyor mu?"}
@@ -93,6 +99,6 @@ Düzeltme, çeviri, kod ve fikir gönderebilirsin, Türkçe de yazabilirsin. Yol
   - Nüfus: [GHS-POP R2023A](https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE), 2025 tahmini, Avrupa Komisyonu Ortak Araştırma Merkezi, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Izgarayı bölgelere topladık, yani veri değiştirildi.
   - [IPC](https://www.ipcinfo.org/) analizleri, sayfada değil, yalnız isteğe bağlı veritabanında: yalnız ticari olmayan kullanım, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/).
   - Gıda fiyatları: FEWS NET ve WFP. İlçe sınırları: OCHA ve [geoBoundaries](https://www.geoboundaries.org/). Nijerya'daki su noktaları, tek bir soruda: GRID3.
-  - Kuraklık: değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir.
+  - Kuraklık: Copernicus'un ERA5-Drought verisinden türetildi, geoBoundaries ilçe sınırlarıyla bölgelere biz aktardık. Etiyopya sınırları Open Africa ve Code for Ethiopia'dan, izni ODbL 1.0. Değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir.
 
 Tam liste: [kaynaklar](KAYNAKLAR.md), [izinler](belgeler/1-izinler.txt), [nasıl kaynak gösterilir](belgeler/2-kaynak-gosterimi.txt). Bu kurumların hiçbiri projeyi onaylamış ya da desteklemiş değildir. Haritaya atıf için: [CITATION.cff](CITATION.cff).

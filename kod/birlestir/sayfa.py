@@ -99,7 +99,7 @@ def sayfalar(surum, m, ayar, dosyalar, kaynaklar):
     for dil in DILLER:
         en = dil == "en"; t = m[dil]["metin"]; oteki = "tr" if en else "en"
         sabit = dict(gun=gun(K.OLCU_GUNU, dil), n=len(liste), toplam=toplam, kalan=toplam - len(liste), varsayilan=K.TAZE_YIL, fark=K.ESKI_YIL - K.TAZE_YIL)
-        ilk = sabit | dict(kriz=K.BEKLENEN["kriz"], yil=K.TAZE_YIL, yil2=K.ESKI_YIL, yil_ad="years" if en else "yıl", son_yil=f"last {K.TAZE_YIL} years" if en else f"son {K.TAZE_YIL} yıl")
+        ilk = sabit | dict(kriz=K.BEKLENEN["kriz"], uc=K.BEKLENEN["uclu"]["agir_kayitsiz"], yil=K.TAZE_YIL, yil2=K.ESKI_YIL, yil_ad="years" if en else "yıl", son_yil=f"last {K.TAZE_YIL} years" if en else f"son {K.TAZE_YIL} yıl")
         # Yalnız sayfada harita.js'nin kullanacağı metinler gömülür, sabit sayılar şimdiden yerleştirilir.
         js = m[dil] | dict(metin={a: doldur(v, {x: sabit[x] for x in ("gun", "varsayilan", "fark", "toplam", "kalan")} if a in ("taslak", "soru_not") else {}) for a, v in t.items() if not a.startswith(("s_", "indir_"))}); js.pop("sutun")
         js["metin"]["soru_not"] = doldur(js["metin"]["soru_not"], dict(n=len(liste))); js["metin"]["soru_baslik"] = doldur(t["soru_baslik"], sabit)

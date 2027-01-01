@@ -161,6 +161,7 @@ const crisis = areas.features.filter(a => a.properties.hunger_phase >= 3)
 | `wpdx_status_3y` | `fresh`, `old` (3 to 5 years), `very_old`, `no_record` or `undated` |
 | `population_estimate`, `population_year` | People living there, an estimate. Not the number of hungry people |
 | `population_unreliable` | `true` if the area is smaller than 25 square kilometres |
+| `drought_spei12`, `drought_month` | Drought value of 12 months (negative is dry, -1.5 and below is severe) and the month they end in. Empty for Nigeria. Does not measure crop loss |
 | `data_date` | The age of each record is counted back from this day |
 | `source` | Credit line |
 

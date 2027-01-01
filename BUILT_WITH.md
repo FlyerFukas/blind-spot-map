@@ -34,6 +34,9 @@ The course shows human approval with other frameworks. Here it is built with Lan
 | Source log | Each raw file gets a note with its address, licence, date, checksum and known faults | `kod/indir/ortak.py` |
 | Spatial join (GeoPandas) | Places each water point in its hunger area | `kod/birlestir/karne.py` |
 | Population grid | Adds up GHS-POP cells inside each area, using the finer grid along the borders | `kod/temizle/nufus.py` |
+| Drought per area | The SPEI-12 value of 12 months, moved from districts to hunger areas by share of land | `kod/temizle/kuraklik.py`, `kod/temizle/sql/5_iklim.sql` |
+| Colours | Combination 307 from Sanzo Wada's "A Dictionary of Color Combinations" (1930s), found with the [open dataset](https://github.com/mattdesl/dictionary-of-colour-combinations) by Matt DesLauriers and adjusted for contrast | `harita/stil.css` |
+| Statistical check in R | Tests whether the comparisons hold inside each country, with our own packages [categorical-data-analysis](https://github.com/FlyerFukas/categorical-data-analysis) and [nonparametric-tests](https://github.com/FlyerFukas/nonparametric-tests). They are installed separately and have their own licence (PolyForm Noncommercial) | `kod/cozumleme/kiyas.R` |
 | PostgreSQL and PostGIS | Optional database in Docker, in three layers: raw, cleaned, ready to read | `kod/veritabani/`, `kod/temizle/sql/` |
 | Tests with broken data | Data is damaged on purpose to see whether the database build stops | `test/test_veritabani.py` |
 | Data warnings | Rows that were dropped or corrected are listed in a view, so that answers can mention them | `kod/veritabani/sql/1b_uyarilar.sql` |

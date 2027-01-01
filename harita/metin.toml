@@ -121,8 +121,8 @@ en = "Column notes and sources (TXT)"
 tr = "Sütunlar ne demek?"
 en = "What do the columns mean?"
 [metin.indir_izin]
-tr = '''Veriyi kullanırken kaynakları belirtin. Açlık düzeyi ve bölge sınırları <a href="https://fews.net/">FEWS NET</a>'ten, su noktaları WPdx'ten, nüfus <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a>'dan (Avrupa Komisyonu JRC, CC BY 4.0) alındı; nüfusu bölgelere göre biz topladık. WPdx'ten gelen sütunlar aynı izinle paylaşılmalıdır (CC BY-SA 4.0). Sınırlar sadeleştirildiği için ölçüm yapmaya uygun değildir. Bu sayfanın metinleri bize aittir ve CC BY-NC 4.0 ile paylaşılır: adımızı yazarak, ticari olmayan amaçla kullanabilirsiniz.'''
-en = '''Please credit the sources when you use the data. Hunger phases and area boundaries come from <a href="https://fews.net/">FEWS NET</a>, water points from WPdx and population from <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a> (European Commission JRC, CC BY 4.0), which we added up by area. The WPdx columns must be shared under the same licence (CC BY-SA 4.0). The boundaries are simplified, so they are not suitable for measurement. The text on this page is our own and is shared under CC BY-NC 4.0: you may use it with credit, for non-commercial purposes.'''
+tr = '''Veriyi kullanırken kaynakları belirtin. Açlık düzeyi ve bölge sınırları <a href="https://fews.net/">FEWS NET</a>'ten, su noktaları WPdx'ten, nüfus <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a>'dan (Avrupa Komisyonu JRC, CC BY 4.0) alındı; nüfusu bölgelere göre biz topladık. Kuraklık değeri Copernicus'un ERA5-Drought verisinden türetildi, <a href="https://www.geoboundaries.org/">geoBoundaries</a> ilçe sınırlarıyla bölgelere aktarıldı; değiştirilmiş Copernicus bilgisi içerir, Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir. Etiyopya sınırları Open Africa ve Code for Ethiopia'dan, izni ODbL 1.0. WPdx'ten gelen sütunlar aynı izinle paylaşılmalıdır (CC BY-SA 4.0). Sınırlar sadeleştirildiği için ölçüm yapmaya uygun değildir. Bu sayfanın metinleri bize aittir ve CC BY-NC 4.0 ile paylaşılır: adımızı yazarak, ticari olmayan amaçla kullanabilirsiniz.'''
+en = '''Please credit the sources when you use the data. Hunger phases and area boundaries come from <a href="https://fews.net/">FEWS NET</a>, water points from WPdx and population from <a href="https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE">GHS-POP R2023A</a> (European Commission JRC, CC BY 4.0), which we added up by area. Drought values are derived from Copernicus ERA5-Drought data and were transferred to the areas with <a href="https://www.geoboundaries.org/">geoBoundaries</a> district boundaries; they contain modified Copernicus information, and neither the European Commission nor ECMWF is responsible for this use. Boundaries for Ethiopia come from Open Africa and Code for Ethiopia, licence ODbL 1.0. The WPdx columns must be shared under the same licence (CC BY-SA 4.0). The boundaries are simplified, so they are not suitable for measurement. The text on this page is our own and is shared under CC BY-NC 4.0: you may use it with credit, for non-commercial purposes.'''
 
 [metin.kaynak_baslik]
 tr = "Sayılar nereden geliyor?"
@@ -151,8 +151,8 @@ en = "Data from some organisations was not used, because permission was refused 
 tr = "Yalnız soruların cevaplarında"
 en = "Used only in the answers to questions"
 [metin.k_soru_ne]
-tr = '<a href="https://data.humdata.org/dataset/?organization=wfp">WFP</a> gıda fiyatları (CC BY IGO), <a href="https://data.humdata.org/organization/ocha-fiss">OCHA</a> ilçe sınırları, <a href="https://www.geoboundaries.org/">geoBoundaries.org</a> eski ilçe sınırları (yalnız Uganda kuraklık sorusunun hesabında; Uganda sınırı kamu malı, burada yayımlanmaz; <a href="https://doi.org/10.1371/journal.pone.0231866">Runfola ve ark. 2020</a>), <a href="https://grid3.org/">GRID3</a> su noktaları. Kuraklık değerleri değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir.'
-en = '<a href="https://data.humdata.org/dataset/?organization=wfp">WFP</a> food prices (CC BY IGO), <a href="https://data.humdata.org/organization/ocha-fiss">OCHA</a> district boundaries, <a href="https://www.geoboundaries.org/">geoBoundaries.org</a> older district boundaries (only to calculate the Uganda drought question; the Uganda boundaries are in the public domain and are not published here; <a href="https://doi.org/10.1371/journal.pone.0231866">Runfola et al. 2020</a>), <a href="https://grid3.org/">GRID3</a> water points. Drought values contain modified Copernicus information. Neither the European Commission nor ECMWF is responsible for this use.'
+tr = '<a href="https://data.humdata.org/dataset/?organization=wfp">WFP</a> gıda fiyatları (CC BY IGO), <a href="https://data.humdata.org/organization/ocha-fiss">OCHA</a> ilçe sınırları, <a href="https://www.geoboundaries.org/">geoBoundaries.org</a> eski ilçe sınırları (Uganda kuraklık sorusunun hesabında; Uganda sınırı kamu malı, burada yayımlanmaz; <a href="https://doi.org/10.1371/journal.pone.0231866">Runfola ve ark. 2020</a>), <a href="https://grid3.org/">GRID3</a> su noktaları. Kuraklık değerleri değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir.'
+en = '<a href="https://data.humdata.org/dataset/?organization=wfp">WFP</a> food prices (CC BY IGO), <a href="https://data.humdata.org/organization/ocha-fiss">OCHA</a> district boundaries, <a href="https://www.geoboundaries.org/">geoBoundaries.org</a> older district boundaries (to calculate the Uganda drought question; the Uganda boundaries are in the public domain and are not published here; <a href="https://doi.org/10.1371/journal.pone.0231866">Runfola et al. 2020</a>), <a href="https://grid3.org/">GRID3</a> water points. Drought values contain modified Copernicus information. Neither the European Commission nor ECMWF is responsible for this use.'
 [metin.k_onay]
 tr = "Bu kurumların hiçbiri bu haritayı onaylamış ya da desteklemiş değildir."
 en = "None of these organisations has endorsed or supported this map."
@@ -336,6 +336,166 @@ en = "No record at all"
 [metin.l_tarihsiz]
 tr = "Kaydın tarihi bilinmiyor"
 en = "Record undated"
+
+# --- Kıyas: krizdeki bölgeler ile ötekiler. Sayıları harita.js hesaplar. ---
+# --- Üçü bir arada: açlık krizde, son 12 ay ağır kurak, WPdx'te hiç kayıt yok. {uc} sayısını kod doldurur. ---
+[metin.uc_baslik]
+tr = "{uc} bölgede açlık, kuraklık ve kayıt eksikliği bir arada"
+en = "In {uc} areas, hunger, drought and missing records overlap"
+[metin.uc_ozet]
+tr = "Bu bölgelerde yaklaşık {kisi} kişi yaşıyor. {som} tanesi Somali'de; WPdx'te Somali'nin hiç kaydı yok. Kuraklık değeri güvenilir bulunmadığı için {haric} ikinci basamaktan sonra hesaba girmedi."
+en = "About {kisi} people live in these areas. {som} of them are in Somalia, for which WPdx has no records at all. {haric} is left out from the second step on, because its drought values are not reliable."
+[metin.uc_1]
+tr = "Açlık krizde"
+en = "Hunger is at crisis level"
+[metin.uc_2]
+tr = "Üstelik {kbas} ile {kson} arası ağır kurak geçti"
+en = "And {kbas} to {kson} was severely dry"
+[metin.uc_3]
+tr = "Üstelik WPdx'te hiç su kaydı yok"
+en = "And WPdx has no water record at all"
+[metin.uc_deger]
+tr = "{n} bölge, yaklaşık {kisi} kişi yaşıyor"
+en = "{n} areas, home to about {kisi} people"
+[metin.uc_liste]
+tr = "Bunların en kalabalıkları"
+en = "The most populous of these"
+[metin.uc_goster]
+tr = "{uc} bölgenin hepsini haritada göster"
+en = "Show all {uc} areas on the map"
+[metin.uc_suz]
+tr = "Açlık, kuraklık ve kayıt eksikliği bir arada"
+en = "Hunger, drought and missing records together"
+[metin.uc_kisi]
+tr = "yaklaşık {kisi} kişi"
+en = "about {kisi} people"
+[metin.uc_sinir]
+tr = "Bu bölgelere susuz diyemeyiz: kayıt olmaması su olmadığını göstermez. Kuraklık değeri de ürün kaybını ölçmez. Kişi sayısı bölgede yaşayan herkestir, aç kişi sayısı değildir. Liste, bilgi toplamaya nereden başlanabileceğini gösterir."
+en = "We cannot say these areas lack water: a missing record does not show that. Nor does the drought value measure crop loss. The population counts everyone living there, not the number of hungry people. The list shows where collecting information could start."
+[metin.kurak_baslik]
+tr = "Kuraklık"
+en = "Drought"
+[metin.kurak_asiri]
+tr = "{kbas} ile {kson} arası aşırı kurak geçti."
+en = "{kbas} to {kson} was extremely dry."
+[metin.kurak_agir]
+tr = "{kbas} ile {kson} arası ağır kurak geçti."
+en = "{kbas} to {kson} was severely dry."
+[metin.kurak_orta]
+tr = "{kbas} ile {kson} arası kurak geçti."
+en = "{kbas} to {kson} was moderately dry."
+[metin.kurak_olagan]
+tr = "{kbas} ile {kson} arasında belirgin bir kuraklık görünmüyor."
+en = "{kbas} to {kson} shows no marked drought."
+[metin.kurak_yok]
+tr = "Bu bölgenin kuraklık değeri bilinmiyor."
+en = "The drought value for this area is not known."
+[metin.kurak_haric]
+tr = "Bu ülkenin kuraklık değerini vermiyoruz. Kaynaktaki değerler bağımsız yağış verisiyle uyuşmuyor."
+en = "We do not give a drought value for this country. The values in the source do not agree with independent rainfall data."
+[metin.kurak_deger]
+tr = "SPEI-12 değeri {d}. Eksi kurak demektir. Sonraki aylarda yağan yağmuru içermez."
+en = "SPEI-12 value {d}. Negative means dry. Rain in later months is not included."
+[metin.k_kurak_ne]
+tr = '''SPEI-12, 12 ayın yağışı ile buharlaşması arasındaki farkı uzun dönem ortalamasıyla karşılaştırır. Copernicus'un ERA5-Drought verisinden türetildi, {kbas} ile {kson} arasını kapsar. -1,5 ve altını ağır kuraklık saydık. İlçe değerlerini bölgelere alan payıyla biz aktardık, ilçe sınırları <a href="https://www.geoboundaries.org/">geoBoundaries.org</a>. Etiyopya sınırları Open Africa ve Code for Ethiopia'dan, izni ODbL 1.0. Değiştirilmiş Copernicus bilgisi içerir. Avrupa Komisyonu ile ECMWF bu kullanımdan sorumlu değildir.'''
+en = '''SPEI-12 compares 12 months of rainfall minus evaporation with the long-term average. It is derived from the Copernicus ERA5-Drought data and covers {kbas} to {kson}. We count -1.5 and below as severe drought. We transferred district values to the areas by share of land, using district boundaries from <a href="https://www.geoboundaries.org/">geoBoundaries.org</a>. Boundaries for Ethiopia come from Open Africa and Code for Ethiopia, licence ODbL 1.0. Contains modified Copernicus information. Neither the European Commission nor ECMWF is responsible for this use.'''
+
+# --- Üç karşılaştırma, sekmeli. Sayıları harita.js hesaplar. ---
+[metin.kr_baslik]
+tr = "Üç karşılaştırma"
+en = "Three comparisons"
+[metin.kr_kayit]
+tr = "Su kayıtları"
+en = "Water records"
+[metin.kr_nufus]
+tr = "Nüfus"
+en = "Population"
+[metin.kr_kurak]
+tr = "Kuraklık"
+en = "Drought"
+[metin.kn_baslik]
+tr = "{yer}: nüfusun yüzde {a} kadarı krizdeki bölgelerde yaşıyor"
+en = "In {yer}, {a}% of people live in areas in crisis"
+[metin.kn_ozet]
+tr = "Öteki ülkelerde bu pay yüzde {b} ya da daha az. Kişi sayısına bakınca sıra değişiyor: en kalabalık grup yaklaşık {kisi} kişiyle {cok}."
+en = "In the other countries the share is {b}% or less. By number of people the order changes: the largest group is in {cok}, about {kisi} people."
+[metin.kn_satir]
+tr = "Krizde yüzde {a}, yaklaşık {kisi} kişi"
+en = "{a}% in crisis, about {kisi} people"
+[metin.kn_sinir]
+tr = "Kalın bölüm, açlığın kriz ya da acil durum düzeyinde olduğu bölgelerde yaşayan herkesi gösterir. Bu, aç kişi sayısı değildir."
+en = "The thick part shows everyone living in areas where hunger is at crisis or emergency level. It is not the number of hungry people."
+[metin.kq_baslik]
+tr = "Kuraklık yalnız krizdeki bölgelerde değil"
+en = "Drought is not limited to crisis areas"
+[metin.kq_ozet]
+tr = "{kbas} ile {kson} arası ağır kurak geçen bölgelerin payı krizde yüzde {a}, krizin altında yüzde {b}. Krizdeki bölgelerin belirgin biçimde daha kurak olduğu ülke: {yer}."
+en = "{kbas} to {kson} was severely dry in {a}% of areas in crisis and in {b}% of those below crisis. Crisis areas are clearly drier in {yer}."
+[metin.kq_ozet_yok]
+tr = "{kbas} ile {kson} arası ağır kurak geçen bölgelerin payı krizde yüzde {a}, krizin altında yüzde {b}."
+en = "{kbas} to {kson} was severely dry in {a}% of areas in crisis and in {b}% of those below crisis."
+[metin.kq_esik]
+tr = "ağır kurak"
+en = "severely dry"
+[metin.kq_eksen]
+tr = "olağan"
+en = "normal"
+[metin.kq_satir]
+tr = "{yer}. Kuraklık değerinin ortancası krizde {a}, krizin altında {b}. Eksi kurak demektir."
+en = "{yer}. Median drought value: {a} in crisis, {b} below crisis. Negative means dry."
+[metin.kq_sinir]
+tr = "Sola gidildikçe daha kurak. Nokta ortadaki bölgeyi, kalın bölüm bölgelerin ortadaki yarısını, ince çizgi yüzde 80'ini gösterir. Nijerya'nın değerleri bağımsız yağış verisiyle uyuşmadığı için burada yok."
+en = "Further left is drier. The dot is the middle area, the thick part covers the middle half of the areas, and the thin line covers 80% of them. Nigeria is not shown, because its values do not agree with independent rainfall data."
+[metin.kq_tablo]
+tr = "Kuraklık değeri (SPEI-12), ortanca (krizde / krizin altında)"
+en = "Drought value (SPEI-12), median (in crisis / below crisis)"
+
+[metin.ky_baslik]
+tr = "Krizdeki bölgelerin su kayıtları daha geride"
+en = "Water records lag behind in crisis areas"
+[metin.ky_ozet]
+tr = "Son {n} yıldan WPdx kaydı olan bölgelerin payı krizde yüzde {a}, krizin altında yüzde {b}."
+en = "In crisis, {a}% of areas have a WPdx record from the last {n} years. Below crisis, {b}% do."
+[metin.ky_geride]
+tr = "Fark şu ülkelerde görülüyor: {yer}."
+en = "The gap appears in {yer}."
+[metin.ky_ters]
+tr = "{yer} bunun tersini gösteriyor."
+en = "{yer} shows the opposite."
+[metin.ky_hic]
+tr = "WPdx'te {yer} için hiç kayıt yok."
+en = "WPdx has no records at all for {yer}."
+[metin.ky_haric]
+tr = "Bu ülke sayılmazsa oranlar yüzde {a} ve yüzde {b} olur."
+en = "Without it, the shares are {a}% and {b}%."
+[metin.ky_kriz]
+tr = "Açlık krizde"
+en = "In hunger crisis"
+[metin.ky_alti]
+tr = "Krizin altında"
+en = "Below crisis"
+[metin.ky_isaret]
+tr = "Ülke ülke, son {n} yıl"
+en = "By country, last {n} years"
+en_1 = "By country, last year"
+[metin.ky_bolge]
+tr = "{k} krizde, {a} altında"
+en = "{k} in crisis, {a} below"
+[metin.ky_eksen]
+tr = "{n} yıl"
+en = "{n} years"
+[metin.ky_panel]
+tr = "{yer}. Son {n} yıldan kaydı olan bölgelerin payı krizde yüzde {a}, krizin altında yüzde {b}."
+en = "{yer}. Areas with a record from the last {n} years: {a}% in crisis, {b}% below crisis."
+[metin.ky_sinir]
+tr = "Çizgiler, geriye doğru kaç yıla bakılırsa bölgelerin yüzde kaçında kayıt bulunduğunu; satırlar aynı oranı ülke ülke gösterir. İkisinin aynı yerde görülmesi, açlığın kayıtları azalttığını ya da kayıt eksikliğinin açlığa yol açtığını göstermez."
+en = "The lines show what share of areas has a record as you look further back in time; the rows show the same share for each country. Finding the two in the same places does not show that hunger reduces record keeping, or that missing records cause hunger."
+[metin.ky_tablo]
+tr = "Kaydı olan bölgelerin payı, yüzde olarak (krizde / krizin altında)"
+en = "Share of areas with a record, in percent (in crisis / below crisis)"
+[metin.ky_son]
+tr = "Son {n} yıl"
+en = "Last {n} years"
 
 # --- Yeni tasarım: ülke ve bölge ---
 [metin.kesif_baslik]
@@ -553,6 +713,9 @@ en = "GRID3 has a separate list of water points for Nigeria. Its latest record i
 tr = "Bazı bölgelerde ({yardim_yer}) açlık düzeyi, dağıtılan yardım hesaba katılarak belirlendi. Yardım olmasaydı düzeyin kaç olacağı bilinmediği için bu bölgeler ötekilerle doğrudan karşılaştırılamaz. Bölge karnesi bu durumu belirtir."
 en = "In some areas ({yardim_yer}) the hunger phase takes food aid into account. What the phase would be without that aid is not known, so these areas cannot be compared directly with the others. Their report cards say so."
 [[not]]
+tr = "Kuraklık değeri bölge içindeki farkları göstermez. Etiyopya'da 1.141 bölge için yalnız 74 ilçe değeri var. Nijerya'nın değerleri bağımsız yağış verisiyle uyuşmadığı için kullanılmadı. Sonuç eşiğe de bağlıdır: ağır kuraklık sınırı -1,5 yerine -1,4 olsaydı üç koşulu birden taşıyan {e14} bölge, -1,6 olsaydı {e16} bölge çıkardı."
+en = "The drought value does not show differences within an area. In Ethiopia, 1,141 areas share only 74 district values. Values for Nigeria were not used, because they do not agree with independent rainfall data. The result also depends on the limit: with -1.4 instead of -1.5 for severe drought, {e14} areas would meet all three conditions, and with -1.6, {e16} would."
+[[not]]
 tr = "Açlık ölçeğinde 5. düzeyin adı Kıtlık'tır. Bu ad FEWS NET'in ölçeğinden gelir; harita kıtlık ilan etmez. {kitlik}"
 en = "Phase 5 on the hunger scale is called Famine. The name comes from the FEWS NET scale; this map does not declare famine. {kitlik}"
 [[not]]
@@ -656,6 +819,16 @@ tr = "true ise bölge 25 kilometrekareden küçük, çoğu kasaba: nüfus tahmin
 en = "true if the area is smaller than 25 square kilometres, mostly towns: the population estimate is not reliable."
 [[sutun]]
 dosya = "ana"
+ad = "drought_spei12"
+tr = "12 ayın kuraklık değeri (SPEI-12): eksi kurak, artı yağışlı. -1,5 ve altı ağır ya da aşırı kurak sayılır. İlçe düzeyindeki değer bölgeye alan payıyla aktarıldı. Ürün kaybını ölçmez. Boşsa bilinmiyor. Nijerya boş bırakıldı, değerleri bağımsız yağış verisiyle uyuşmuyor."
+en = "Drought value for 12 months (SPEI-12): negative is dry, positive is wet. -1.5 and below counts as severe or extreme drought. District values were transferred to areas by share of land. It does not measure crop loss. Empty means not known. Nigeria is left empty, because its values do not agree with independent rainfall data."
+[[sutun]]
+dosya = "ana"
+ad = "drought_month"
+tr = "Kuraklık değerindeki 12 ayın bittiği ay."
+en = "The month in which the 12 months of the drought value end."
+[[sutun]]
+dosya = "ana"
 ad = "data_date"
 tr = "Kayıtların yaşı bu tarihe göre hesaplandı."
 en = "The age of each record is counted back from this day."
@@ -717,6 +890,10 @@ en = { ad = "Number check", aciklama = "For every number an agent writes, code l
 [[yapim.baslik.madde]]
 tr = { ad = "Yalnız okuma izni", aciklama = "Ajan veritabanını okur, hiçbir şeyi değiştiremez." }
 en = { ad = "Read-only access", aciklama = "The agent can read the database but cannot change anything." }
+
+[[yapim.baslik.madde]]
+tr = { ad = "İstatistik sınaması", aciklama = "Kıyasları GitHub'da yayımladığımız R paketleriyle sınar." }
+en = { ad = "Statistical check", aciklama = "Tests the comparisons with the R packages we publish on GitHub." }
 
 [[yapim.baslik]]
 tr = "Ajanlar: deneysel, 40 sınav sorusunun 10'unu doğru cevapladı"

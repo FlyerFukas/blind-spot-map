@@ -35,9 +35,12 @@ B = tomllib.loads(BEKLEYEN_AYAR.read_text(encoding="utf-8")) if BEKLEYEN_AYAR.ex
 TOPLU_GUN, TOPLU_EN_AZ = (B.get("toplu", {}).get(a) for a in ("toplu_gun", "toplu_en_az"))
 KURUMSUZ, IZLEME = (tuple(B.get("su_turu", {}).get(a, ())) for a in ("kurumsuz", "izleme"))   # kurum adı yazmayan kaynak; aynı kuyuya yeniden yeniden bakan kaynak
 
+KURAK_HARIC = ("NGA",)   # Nijerya'nın SPEI değerleri 2020'den beri hep eksi, bağımsız yağış verisi (CHIRPS) 2026 için bunu desteklemiyor: değer yayımlanmaz
+KURAK = dict(agir=-1.5, orta=-1.0)   # SPEI-12 eşikleri (Dünya Meteoroloji Örgütü'nün SPI sınıfları): -1,5 ve altı ağır ya da aşırı kurak, -1 ve altı orta
+
 SU = {  # kaynak: ülke -> dosya
     "wpdx": {u: ACIK / f"wpdx/wpdx_{u}.csv" for u in ULKELER if u != "SOM"},   # Somali'nin WPdx kaydı yok
 } | {k: {u: BEKLEYEN / y for u, y in d.items()} for k, d in B.get("su_dosya", {}).items()}
 
 # 30.12.2026 verisiyle beklenen sayılar. Tutmazsa üretim durur, siteye yazılmaz. Veri yenilenince farkın nedeni bulunur, sonra burası değişir.
-BEKLENEN = dict(bolge=2589, kriz=772, wpdx=dict(taze=0, eski=24, cok_eski=260, yok=488), yardim_dahil=30) | B.get("beklenen", {})
+BEKLENEN = dict(bolge=2589, kriz=772, wpdx=dict(taze=0, eski=24, cok_eski=260, yok=488), yardim_dahil=30, uclu=dict(agir=388, agir_kayitsiz=236)) | B.get("beklenen", {})

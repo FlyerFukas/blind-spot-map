@@ -5,7 +5,7 @@ from typing import Literal, Optional, Union
 import geopandas as gp, pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 import kaynaklar as K
-sys.path.insert(0, str(K.KOK / "kod/temizle")); import nufus as N   # bölge başına nüfus, tablo yoksa hesaplar
+sys.path.insert(0, str(K.KOK / "kod/temizle")); import kuraklik as Q, nufus as N   # bölge başına kuraklık ve nüfus
 if K.B: import bekleyen_su   # yayın izni olmayan kaynakların okunması, açık depoda yoktur
 
 GUN = pd.Timestamp(K.OLCU_GUNU)
@@ -46,6 +46,7 @@ class Karne(Sabit):
     kusak: Optional[str]        # geçim bölgesi, Etiyopya'da yok
     nufus: Optional[int] = Field(ge=0)   # bölgede yaşayan kişi, tahmin (yılı K.NUFUS_YIL). Boşsa bilinmiyor, 0 ise ızgarada yaşayan görünmüyor
     nufus_guvensiz: Optional[Literal[True]] = None   # yalnız doğruysa yazılır: bölge çok küçük, nüfus tahmini güvenilir değil
+    kurak: Optional[float] = None   # SPEI-12, son 12 ay: eksi kurak, artı yağışlı. Ürün kaybını ölçmez
     aclik: Aclik
     su: dict[Literal[tuple(K.SU)], SuKaynagi]
     hal_wpdx: Hal
@@ -97,7 +98,7 @@ def ulke_karneleri(u, izinli=tuple(K.SU), f=None):
         n = noktalar(kaynak, u); en_yeni[kaynak] = n.t.max()
         j = n.sjoin(f[["fnid", "geometry"]], predicate="within"); g = j.groupby("fnid")
         ozet[kaynak] = pd.DataFrame(dict(kayit=g.size(), t=g.t.max(), kurum=g.kurum.nunique(), kuyu=g.kuyu.nunique(), tek=j[~j.toplu].groupby("fnid").t.max()))
-    cikti = []; nufus = N.oku(u); assert set(nufus) == set(f.fnid), f"{u}: nüfus tablosu ile bölgeler ayrı"
+    cikti = []; kurak = Q.oku(u); assert set(kurak) == set(f.fnid), f"{u}: kuraklık tablosu ile bölgeler ayrı"; nufus = N.oku(u); assert set(nufus) == set(f.fnid), f"{u}: nüfus tablosu ile bölgeler ayrı"
     for r in f.itertuples():
         su = {}
         for kaynak, o in ozet.items():
@@ -110,6 +111,6 @@ def ulke_karneleri(u, izinli=tuple(K.SU), f=None):
         taze = lambda x: not pd.isna(x) and x >= once(K.TAZE_YIL)
         ad, ust, kusak = yer(u, r.geographic_unit_full_name, r.geographic_unit_name)
         bos = lambda x: None if pd.isna(x) else x.date()
-        cikti.append(Karne(no=r.fnid, ulke=u, ad=ad, ust=ust, kusak=kusak, nufus=nufus[r.fnid][0], nufus_guvensiz=nufus[r.fnid][1] or None, su=su, taze_yalniz_toplu=True if taze(t) and not taze(tek) else None, tek_en_yeni=None if bos(tek) == bos(t) else bos(tek) or "yok", sinir_otesi=otesi.get(r.fnid), hal_wpdx=su["wpdx"].hal, hal_hepsi=hal(sum(s.kayit for s in su.values()), t) if len(izinli) > 1 else None,
+        cikti.append(Karne(no=r.fnid, ulke=u, ad=ad, ust=ust, kusak=kusak, nufus=nufus[r.fnid][0], nufus_guvensiz=nufus[r.fnid][1] or None, kurak=None if u in K.KURAK_HARIC else kurak[r.fnid][0], su=su, taze_yalniz_toplu=True if taze(t) and not taze(tek) else None, tek_en_yeni=None if bos(tek) == bos(t) else bos(tek) or "yok", sinir_otesi=otesi.get(r.fnid), hal_wpdx=su["wpdx"].hal, hal_hepsi=hal(sum(s.kayit for s in su.values()), t) if len(izinli) > 1 else None,
                            aclik=Aclik(duzey=int(r.value), baslangic=r.projection_start.date(), bitis=r.projection_end.date(), yardim_dahil=bool(r.is_allowing_for_assistance))))
     return f, cikti, en_yeni
