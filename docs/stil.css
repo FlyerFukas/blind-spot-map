@@ -91,6 +91,7 @@ small{font-size:inherit}
 #grafik svg{display:block;overflow:visible}
 .yazilar p{position:absolute;line-height:1.3;font-size:1.125rem}
 .yazilar b{font-size:1.375rem;font-weight:750}
+@media (max-width:1240px){.yazilar p{font-size:1rem}.yazilar b{font-size:1.1875rem}}
 .serit rect{fill:var(--kagit);transition:x .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1)}
 .sifir{fill:var(--taze);font-weight:760;dominant-baseline:central;letter-spacing:-.04em}
 .bos-sifir{fill:none;stroke:var(--taze)}
