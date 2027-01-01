@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this map or its code, please cite it. The data keeps the terms of its own sources, see KAYNAKLAR.md."
 title: "Blind Spot Map"
-abstract: "A map of five African countries that puts hunger levels (FEWS NET) next to the age of water point records (WPdx), to show where hunger is at crisis level and the records are old or missing."
+abstract: "A map of five African countries that puts hunger levels (FEWS NET) next to the age of water point records (WPdx), to show where hunger is at crisis level and the records are old or missing. The MIT licence covers the code only. Data and documents keep the terms listed in the README."
 type: software
 authors:
   - given-names: Furkan
@@ -10,7 +10,8 @@ authors:
 license: MIT
 url: "https://flyerfukas.github.io/blind-spot-map/en/"
 repository-code: "https://github.com/FlyerFukas/blind-spot-map"
-date-released: "2026-12-31"
+version: 1.1.0
+date-released: "2027-01-01"
 keywords:
   - food security
   - water points
